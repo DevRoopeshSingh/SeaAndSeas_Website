@@ -1210,27 +1210,65 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
   color: #166534 !important;
 }
 
-/* Signature upload dropzone inside dark signature card */
+/* Signature upload dropzone inside signature card (High-Contrast & Accessible) */
 .signature-component-card .file-upload-box {
-  background: rgba(255, 255, 255, 0.06) !important;
-  border: 2px dashed rgba(255, 255, 255, 0.3) !important;
+  background: #ffffff !important;
+  border: 2px dashed #94a3b8 !important;
+  border-radius: 6px !important;
+  padding: 22px 20px !important;
+  transition: all 0.2s ease !important;
 }
 
 .signature-component-card .file-upload-box:hover {
-  background: rgba(255, 255, 255, 0.12) !important;
-  border-color: var(--brand-lime, #a7db28) !important;
+  background: #eff6ff !important;
+  border-color: var(--brand-blue, #2458a6) !important;
+}
+
+.signature-component-card .file-upload-box:focus-visible {
+  outline: 2px solid var(--brand-blue, #2458a6) !important;
+  outline-offset: 3px !important;
+  border-color: var(--brand-blue, #2458a6) !important;
+  background: #eff6ff !important;
+}
+
+.signature-component-card .file-upload-box.dragover {
+  border-color: var(--brand-royal, #183358) !important;
+  background: #e0f2fe !important;
 }
 
 .signature-component-card .file-upload-box span {
-  color: #ffffff !important;
+  color: #0f172a !important;
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
 }
 
 .signature-component-card .file-upload-box span svg {
-  stroke: #ffffff !important;
+  stroke: var(--brand-blue, #2458a6) !important;
+  width: 18px !important;
+  height: 18px !important;
 }
 
 .signature-component-card .file-upload-box small {
-  color: rgba(255, 255, 255, 0.7) !important;
+  color: #475569 !important;
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  display: block !important;
+  margin-top: 4px !important;
+}
+
+.signature-component-card .file-upload-box.has-file {
+  border-color: #16a34a !important;
+  background: #f0fdf4 !important;
+}
+
+.signature-component-card .file-upload-box.has-file span {
+  color: #15803d !important;
+}
+
+.signature-component-card .file-upload-box.has-file small {
+  color: #166534 !important;
 }
 
 /* ---------------- OFFICE USE SECTION ---------------- */
