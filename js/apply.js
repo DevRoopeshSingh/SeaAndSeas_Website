@@ -9,7 +9,7 @@
 
   // Constants & Storage Keys
   const STORAGE_KEY = 'seaandseas_rps01a_draft';
-  const TOTAL_STEPS = 7;
+  const TOTAL_STEPS = 8;
   let currentStep = 1;
   let schema = null;
   let isSubmitting = false;
@@ -90,7 +90,8 @@
     'Position & Personal',
     'Family & Medical',
     'Travel & Academics',
-    'CDC & STCW',
+    'Flag Documents & Licences',
+    'STCW & Certifications',
     'Sea Service (10 Yrs)',
     'Technical Experience',
     'Bank & Declaration'
@@ -101,7 +102,7 @@
      ========================================================================== */
   document.addEventListener('DOMContentLoaded', async () => {
     try {
-      const response = await fetch('/js/application-schema.json?v=20261007');
+      const response = await fetch('/js/application-schema.json?v=20261110_2');
       if (!response.ok) throw new Error('Schema unavailable');
       schema = await response.json();
       Object.entries(schema.fields).forEach(([name, spec]) => {
@@ -215,8 +216,8 @@
       }
     }
 
-    // Step 7: Strict Signature Verification (when enabled)
-    if (appSettings.enable_applicant_signature && stepIndex === 7 && typeof window !== 'undefined' && window.SignaturePad) {
+    // Step 8: Strict Signature Verification (when enabled)
+    if (appSettings.enable_applicant_signature && stepIndex === 8 && typeof window !== 'undefined' && window.SignaturePad) {
       const sigData = document.getElementById('signatureData')?.value?.trim();
       if (!signatureVerified && !sigData) {
         const sigCard = document.getElementById('signatureCard');
@@ -861,8 +862,8 @@
       // Check CV Attachment
       const cvFileInput = document.getElementById('cvFile');
       if (!cvFileInput || !cvFileInput.files || cvFileInput.files.length === 0) {
-        showAlert('⚠️ Please attach your Curriculum Vitae (CV) in Step 7 before submitting.', 'error');
-        showStep(7);
+        showAlert('⚠️ Please attach your Curriculum Vitae (CV) in Step 8 before submitting.', 'error');
+        showStep(8);
         return;
       }
 
@@ -880,7 +881,7 @@
       if (appSettings.enable_applicant_signature && typeof window !== 'undefined' && window.SignaturePad) {
         const sigData = document.getElementById('signatureData')?.value?.trim();
         if (!signatureVerified && !sigData) {
-          showStep(7);
+          showStep(8);
           showAlert('⚠️ An official seafarer signature is required. Please draw or upload your signature before submitting.', 'error');
           return;
         }

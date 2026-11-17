@@ -42,7 +42,7 @@
       if(to&&data[k]&&data[to]&&data[k]>data[to])errors[to]='End/expiry must be after start/issue.';
     }
     if((!step||step===1)&&data.dob>=today)errors.dob='Birth date must be in the past.';
-    if(!step||step===7){if(data.signature_date>today)errors.signature_date='Signature date cannot be in the future.';if((data.digital_signature_name||'').trim().toLowerCase()!==(data.full_name||'').trim().toLowerCase())errors.digital_signature_name='Type the same full name as your personal details.';}
+    if(!step||step===8){if(data.signature_date>today)errors.signature_date='Signature date cannot be in the future.';if((data.digital_signature_name||'').trim().toLowerCase()!==(data.full_name||'').trim().toLowerCase())errors.digital_signature_name='Type the same full name as your personal details.';}
     for(const[group,s]of Object.entries(schema.repeats)){
       if(step&&s.step!==step)continue;
       let entries;try{entries=typeof data[s.key]==='string'?JSON.parse(data[s.key]):data[s.key]||[];}catch{entries=null;}
@@ -58,7 +58,7 @@
       });
     }
     if(!step||step===3)if(data.us_visa_type&&data.us_visa_type!=='None')for(const k of['us_visa_no','us_visa_poi','us_visa_doi','us_visa_doe'])if(!data[k])errors[k]='Complete U.S. visa details.';
-    if(!step||step===7)if(data.nri_account_no)for(const k of['nri_account_type','nri_holder_name','nri_bank_name','nri_ifsc_swift'])if(!data[k])errors[k]='Complete NRI account details.';
+    if(!step||step===8)if(data.nri_account_no)for(const k of['nri_account_type','nri_holder_name','nri_bank_name','nri_ifsc_swift'])if(!data[k])errors[k]='Complete NRI account details.';
     return errors;
   }
   root.ApplicationValidation={error,validate,seaDuration};

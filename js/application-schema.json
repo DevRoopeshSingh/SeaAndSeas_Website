@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "template": "NEW-APPLICATION-FORMAT-1.docx",
-  "sha256": "15dae4a73c23f81722bfa948a49739c5edd947b1319841263b23f2f5fdc51f63",
+  "template": "NEW-8-Page APPLICATION FORMAT.docx",
+  "sha256": "d6082c289737892fe14abaa1f15a1d010238f7743efa295170cf635c669178b3",
   "fields": {
     "position_applied": {
       "label": "position applied",
@@ -2826,7 +2826,7 @@
     },
     "stcw_pssr_no": {
       "label": "stcw pssr no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -2840,7 +2840,7 @@
     },
     "stcw_pssr_doi": {
       "label": "stcw pssr doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -2854,7 +2854,7 @@
     },
     "stcw_pssr_doe": {
       "label": "stcw pssr doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -2868,7 +2868,7 @@
     },
     "stcw_pssr_by": {
       "label": "stcw pssr by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -2882,7 +2882,7 @@
     },
     "stcw_pst_no": {
       "label": "stcw pst no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -2896,7 +2896,7 @@
     },
     "stcw_pst_doi": {
       "label": "stcw pst doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -2910,7 +2910,7 @@
     },
     "stcw_pst_doe": {
       "label": "stcw pst doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -2924,7 +2924,7 @@
     },
     "stcw_pst_by": {
       "label": "stcw pst by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -2938,7 +2938,7 @@
     },
     "stcw_fpff_no": {
       "label": "stcw fpff no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -2952,7 +2952,7 @@
     },
     "stcw_fpff_doi": {
       "label": "stcw fpff doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -2966,7 +2966,7 @@
     },
     "stcw_fpff_doe": {
       "label": "stcw fpff doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -2980,7 +2980,7 @@
     },
     "stcw_fpff_by": {
       "label": "stcw fpff by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -2994,7 +2994,7 @@
     },
     "stcw_efa_no": {
       "label": "stcw efa no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3008,7 +3008,7 @@
     },
     "stcw_efa_doi": {
       "label": "stcw efa doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3022,7 +3022,7 @@
     },
     "stcw_efa_doe": {
       "label": "stcw efa doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3036,7 +3036,7 @@
     },
     "stcw_efa_by": {
       "label": "stcw efa by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3050,7 +3050,7 @@
     },
     "stcw_stsdsd_no": {
       "label": "stcw stsdsd no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3064,7 +3064,7 @@
     },
     "stcw_stsdsd_doi": {
       "label": "stcw stsdsd doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3078,7 +3078,7 @@
     },
     "stcw_stsdsd_doe": {
       "label": "stcw stsdsd doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3092,7 +3092,7 @@
     },
     "stcw_stsdsd_by": {
       "label": "stcw stsdsd by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3106,7 +3106,7 @@
     },
     "stcw_ref_pssr_no": {
       "label": "stcw ref pssr no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3120,7 +3120,7 @@
     },
     "stcw_ref_pssr_doi": {
       "label": "stcw ref pssr doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3134,7 +3134,7 @@
     },
     "stcw_ref_pssr_doe": {
       "label": "stcw ref pssr doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3148,7 +3148,7 @@
     },
     "stcw_ref_pssr_by": {
       "label": "stcw ref pssr by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3162,7 +3162,7 @@
     },
     "stcw_ref_pst_no": {
       "label": "stcw ref pst no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3176,7 +3176,7 @@
     },
     "stcw_ref_pst_doi": {
       "label": "stcw ref pst doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3190,7 +3190,7 @@
     },
     "stcw_ref_pst_doe": {
       "label": "stcw ref pst doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3204,7 +3204,7 @@
     },
     "stcw_ref_pst_by": {
       "label": "stcw ref pst by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3218,7 +3218,7 @@
     },
     "stcw_ref_fpff_no": {
       "label": "stcw ref fpff no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3232,7 +3232,7 @@
     },
     "stcw_ref_fpff_doi": {
       "label": "stcw ref fpff doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3246,7 +3246,7 @@
     },
     "stcw_ref_fpff_doe": {
       "label": "stcw ref fpff doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3260,7 +3260,7 @@
     },
     "stcw_ref_fpff_by": {
       "label": "stcw ref fpff by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3274,7 +3274,7 @@
     },
     "stcw_ref_efa_no": {
       "label": "stcw ref efa no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3288,7 +3288,7 @@
     },
     "stcw_ref_efa_doi": {
       "label": "stcw ref efa doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3302,7 +3302,7 @@
     },
     "stcw_ref_efa_doe": {
       "label": "stcw ref efa doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3316,7 +3316,7 @@
     },
     "stcw_ref_efa_by": {
       "label": "stcw ref efa by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3330,7 +3330,7 @@
     },
     "stcw_ref_stsdsd_no": {
       "label": "stcw ref stsdsd no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3344,7 +3344,7 @@
     },
     "stcw_ref_stsdsd_doi": {
       "label": "stcw ref stsdsd doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3358,7 +3358,7 @@
     },
     "stcw_ref_stsdsd_doe": {
       "label": "stcw ref stsdsd doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3372,7 +3372,7 @@
     },
     "stcw_ref_stsdsd_by": {
       "label": "stcw ref stsdsd by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3386,7 +3386,7 @@
     },
     "stcw_pscrb_no": {
       "label": "stcw pscrb no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3400,7 +3400,7 @@
     },
     "stcw_pscrb_doi": {
       "label": "stcw pscrb doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3414,7 +3414,7 @@
     },
     "stcw_pscrb_doe": {
       "label": "stcw pscrb doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3428,7 +3428,7 @@
     },
     "stcw_pscrb_by": {
       "label": "stcw pscrb by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3442,7 +3442,7 @@
     },
     "stcw_pssr_amend_no": {
       "label": "stcw pssr amend no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3456,7 +3456,7 @@
     },
     "stcw_pssr_amend_doi": {
       "label": "stcw pssr amend doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3470,7 +3470,7 @@
     },
     "stcw_pssr_amend_doe": {
       "label": "stcw pssr amend doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3484,7 +3484,7 @@
     },
     "stcw_pssr_amend_by": {
       "label": "stcw pssr amend by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3498,7 +3498,7 @@
     },
     "stcw_aff_no": {
       "label": "stcw aff no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3512,7 +3512,7 @@
     },
     "stcw_aff_doi": {
       "label": "stcw aff doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3526,7 +3526,7 @@
     },
     "stcw_aff_doe": {
       "label": "stcw aff doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3540,7 +3540,7 @@
     },
     "stcw_aff_by": {
       "label": "stcw aff by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3554,7 +3554,7 @@
     },
     "stcw_mfa_no": {
       "label": "stcw mfa no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3568,7 +3568,7 @@
     },
     "stcw_mfa_doi": {
       "label": "stcw mfa doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3582,7 +3582,7 @@
     },
     "stcw_mfa_doe": {
       "label": "stcw mfa doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3596,7 +3596,7 @@
     },
     "stcw_mfa_by": {
       "label": "stcw mfa by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3610,7 +3610,7 @@
     },
     "stcw_watchkeeping_no": {
       "label": "stcw watchkeeping no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3624,7 +3624,7 @@
     },
     "stcw_watchkeeping_doi": {
       "label": "stcw watchkeeping doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3638,7 +3638,7 @@
     },
     "stcw_watchkeeping_doe": {
       "label": "stcw watchkeeping doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3652,7 +3652,7 @@
     },
     "stcw_watchkeeping_by": {
       "label": "stcw watchkeeping by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3666,7 +3666,7 @@
     },
     "stcw_ab_deck_no": {
       "label": "stcw ab deck no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3680,7 +3680,7 @@
     },
     "stcw_ab_deck_doi": {
       "label": "stcw ab deck doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3694,7 +3694,7 @@
     },
     "stcw_ab_deck_doe": {
       "label": "stcw ab deck doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3708,7 +3708,7 @@
     },
     "stcw_ab_deck_by": {
       "label": "stcw ab deck by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3722,7 +3722,7 @@
     },
     "stcw_ab_eng_no": {
       "label": "stcw ab eng no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3736,7 +3736,7 @@
     },
     "stcw_ab_eng_doi": {
       "label": "stcw ab eng doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3750,7 +3750,7 @@
     },
     "stcw_ab_eng_doe": {
       "label": "stcw ab eng doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3764,7 +3764,7 @@
     },
     "stcw_ab_eng_by": {
       "label": "stcw ab eng by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3778,7 +3778,7 @@
     },
     "stcw_cook_no": {
       "label": "stcw cook no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3792,7 +3792,7 @@
     },
     "stcw_cook_doi": {
       "label": "stcw cook doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3806,7 +3806,7 @@
     },
     "stcw_cook_doe": {
       "label": "stcw cook doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3820,7 +3820,7 @@
     },
     "stcw_cook_by": {
       "label": "stcw cook by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3834,7 +3834,7 @@
     },
     "stcw_welder_no": {
       "label": "stcw welder no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3848,7 +3848,7 @@
     },
     "stcw_welder_doi": {
       "label": "stcw welder doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3862,7 +3862,7 @@
     },
     "stcw_welder_doe": {
       "label": "stcw welder doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3876,7 +3876,7 @@
     },
     "stcw_welder_by": {
       "label": "stcw welder by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3890,7 +3890,7 @@
     },
     "stcw_fitter_no": {
       "label": "stcw fitter no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3904,7 +3904,7 @@
     },
     "stcw_fitter_doi": {
       "label": "stcw fitter doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3918,7 +3918,7 @@
     },
     "stcw_fitter_doe": {
       "label": "stcw fitter doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3932,7 +3932,7 @@
     },
     "stcw_fitter_by": {
       "label": "stcw fitter by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3946,7 +3946,7 @@
     },
     "stcw_eto_no": {
       "label": "stcw eto no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -3960,7 +3960,7 @@
     },
     "stcw_eto_doi": {
       "label": "stcw eto doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3974,7 +3974,7 @@
     },
     "stcw_eto_doe": {
       "label": "stcw eto doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -3988,7 +3988,7 @@
     },
     "stcw_eto_by": {
       "label": "stcw eto by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4002,7 +4002,7 @@
     },
     "stcw_yf_no": {
       "label": "stcw yf no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4016,7 +4016,7 @@
     },
     "stcw_yf_doi": {
       "label": "stcw yf doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4030,7 +4030,7 @@
     },
     "stcw_yf_doe": {
       "label": "stcw yf doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4044,7 +4044,7 @@
     },
     "stcw_yf_by": {
       "label": "stcw yf by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4058,7 +4058,7 @@
     },
     "stcw_bosiet_no": {
       "label": "stcw bosiet no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4072,7 +4072,7 @@
     },
     "stcw_bosiet_doi": {
       "label": "stcw bosiet doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4086,7 +4086,7 @@
     },
     "stcw_bosiet_doe": {
       "label": "stcw bosiet doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4100,7 +4100,7 @@
     },
     "stcw_bosiet_by": {
       "label": "stcw bosiet by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4114,7 +4114,7 @@
     },
     "stcw_opito_no": {
       "label": "stcw opito no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4128,7 +4128,7 @@
     },
     "stcw_opito_doi": {
       "label": "stcw opito doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4142,7 +4142,7 @@
     },
     "stcw_opito_doe": {
       "label": "stcw opito doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4156,7 +4156,7 @@
     },
     "stcw_opito_by": {
       "label": "stcw opito by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4170,7 +4170,7 @@
     },
     "stcw_h2s_no": {
       "label": "stcw h2s no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4184,7 +4184,7 @@
     },
     "stcw_h2s_doi": {
       "label": "stcw h2s doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4198,7 +4198,7 @@
     },
     "stcw_h2s_doe": {
       "label": "stcw h2s doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4212,7 +4212,7 @@
     },
     "stcw_h2s_by": {
       "label": "stcw h2s by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4226,7 +4226,7 @@
     },
     "stcw_huet_no": {
       "label": "stcw huet no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4240,7 +4240,7 @@
     },
     "stcw_huet_doi": {
       "label": "stcw huet doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4254,7 +4254,7 @@
     },
     "stcw_huet_doe": {
       "label": "stcw huet doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4268,7 +4268,7 @@
     },
     "stcw_huet_by": {
       "label": "stcw huet by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4282,7 +4282,7 @@
     },
     "stcw_other_no": {
       "label": "stcw other no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4296,7 +4296,7 @@
     },
     "stcw_other_doi": {
       "label": "stcw other doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4310,7 +4310,7 @@
     },
     "stcw_other_doe": {
       "label": "stcw other doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4324,7 +4324,7 @@
     },
     "stcw_other_by": {
       "label": "stcw other by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4338,7 +4338,7 @@
     },
     "other_basic_no": {
       "label": "other basic no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4352,7 +4352,7 @@
     },
     "other_basic_doi": {
       "label": "other basic doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4366,7 +4366,7 @@
     },
     "other_basic_doe": {
       "label": "other basic doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4380,7 +4380,7 @@
     },
     "other_basic_by": {
       "label": "other basic by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4394,7 +4394,7 @@
     },
     "other_stsdsd_no": {
       "label": "other stsdsd no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4408,7 +4408,7 @@
     },
     "other_stsdsd_doi": {
       "label": "other stsdsd doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4422,7 +4422,7 @@
     },
     "other_stsdsd_doe": {
       "label": "other stsdsd doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4436,7 +4436,7 @@
     },
     "other_stsdsd_by": {
       "label": "other stsdsd by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4450,7 +4450,7 @@
     },
     "other_pscrb_no": {
       "label": "other pscrb no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4464,7 +4464,7 @@
     },
     "other_pscrb_doi": {
       "label": "other pscrb doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4478,7 +4478,7 @@
     },
     "other_pscrb_doe": {
       "label": "other pscrb doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4492,7 +4492,7 @@
     },
     "other_pscrb_by": {
       "label": "other pscrb by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4506,7 +4506,7 @@
     },
     "other_frb_no": {
       "label": "other frb no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4520,7 +4520,7 @@
     },
     "other_frb_doi": {
       "label": "other frb doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4534,7 +4534,7 @@
     },
     "other_frb_doe": {
       "label": "other frb doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4548,7 +4548,7 @@
     },
     "other_frb_by": {
       "label": "other frb by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4562,7 +4562,7 @@
     },
     "other_aff_no": {
       "label": "other aff no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4576,7 +4576,7 @@
     },
     "other_aff_doi": {
       "label": "other aff doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4590,7 +4590,7 @@
     },
     "other_aff_doe": {
       "label": "other aff doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4604,7 +4604,7 @@
     },
     "other_aff_by": {
       "label": "other aff by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4618,7 +4618,7 @@
     },
     "other_mfa_no": {
       "label": "other mfa no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4632,7 +4632,7 @@
     },
     "other_mfa_doi": {
       "label": "other mfa doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4646,7 +4646,7 @@
     },
     "other_mfa_doe": {
       "label": "other mfa doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4660,7 +4660,7 @@
     },
     "other_mfa_by": {
       "label": "other mfa by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4674,7 +4674,7 @@
     },
     "other_gmdss_no": {
       "label": "other gmdss no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4688,7 +4688,7 @@
     },
     "other_gmdss_doi": {
       "label": "other gmdss doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4702,7 +4702,7 @@
     },
     "other_gmdss_doe": {
       "label": "other gmdss doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4716,7 +4716,7 @@
     },
     "other_gmdss_by": {
       "label": "other gmdss by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4730,7 +4730,7 @@
     },
     "other_sso_no": {
       "label": "other sso no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4744,7 +4744,7 @@
     },
     "other_sso_doi": {
       "label": "other sso doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4758,7 +4758,7 @@
     },
     "other_sso_doe": {
       "label": "other sso doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4772,7 +4772,7 @@
     },
     "other_sso_by": {
       "label": "other sso by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4786,7 +4786,7 @@
     },
     "other_lrtm_no": {
       "label": "other lrtm no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4800,7 +4800,7 @@
     },
     "other_lrtm_doi": {
       "label": "other lrtm doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4814,7 +4814,7 @@
     },
     "other_lrtm_doe": {
       "label": "other lrtm doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4828,7 +4828,7 @@
     },
     "other_lrtm_by": {
       "label": "other lrtm by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4842,7 +4842,7 @@
     },
     "other_mea_no": {
       "label": "other mea no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4856,7 +4856,7 @@
     },
     "other_mea_doi": {
       "label": "other mea doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4870,7 +4870,7 @@
     },
     "other_mea_doe": {
       "label": "other mea doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4884,7 +4884,7 @@
     },
     "other_mea_by": {
       "label": "other mea by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4898,7 +4898,7 @@
     },
     "other_arpa_no": {
       "label": "other arpa no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4912,7 +4912,7 @@
     },
     "other_arpa_doi": {
       "label": "other arpa doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4926,7 +4926,7 @@
     },
     "other_arpa_doe": {
       "label": "other arpa doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4940,7 +4940,7 @@
     },
     "other_arpa_by": {
       "label": "other arpa by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4954,7 +4954,7 @@
     },
     "other_radar_no": {
       "label": "other radar no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -4968,7 +4968,7 @@
     },
     "other_radar_doi": {
       "label": "other radar doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4982,7 +4982,7 @@
     },
     "other_radar_doe": {
       "label": "other radar doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -4996,7 +4996,7 @@
     },
     "other_radar_by": {
       "label": "other radar by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5010,7 +5010,7 @@
     },
     "other_ecdis_no": {
       "label": "other ecdis no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5024,7 +5024,7 @@
     },
     "other_ecdis_doi": {
       "label": "other ecdis doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5038,7 +5038,7 @@
     },
     "other_ecdis_doe": {
       "label": "other ecdis doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5052,7 +5052,7 @@
     },
     "other_ecdis_by": {
       "label": "other ecdis by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5066,7 +5066,7 @@
     },
     "other_isps_no": {
       "label": "other isps no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5080,7 +5080,7 @@
     },
     "other_isps_doi": {
       "label": "other isps doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5094,7 +5094,7 @@
     },
     "other_isps_doe": {
       "label": "other isps doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5108,7 +5108,7 @@
     },
     "other_isps_by": {
       "label": "other isps by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5122,7 +5122,7 @@
     },
     "other_brm_no": {
       "label": "other brm no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5136,7 +5136,7 @@
     },
     "other_brm_doi": {
       "label": "other brm doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5150,7 +5150,7 @@
     },
     "other_brm_doe": {
       "label": "other brm doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5164,7 +5164,7 @@
     },
     "other_brm_by": {
       "label": "other brm by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5178,7 +5178,7 @@
     },
     "other_btm_no": {
       "label": "other btm no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5192,7 +5192,7 @@
     },
     "other_btm_doi": {
       "label": "other btm doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5206,7 +5206,7 @@
     },
     "other_btm_doe": {
       "label": "other btm doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5220,7 +5220,7 @@
     },
     "other_btm_by": {
       "label": "other btm by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5234,7 +5234,7 @@
     },
     "other_ers_no": {
       "label": "other ers no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5248,7 +5248,7 @@
     },
     "other_ers_doi": {
       "label": "other ers doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5262,7 +5262,7 @@
     },
     "other_ers_doe": {
       "label": "other ers doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5276,7 +5276,7 @@
     },
     "other_ers_by": {
       "label": "other ers by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5290,7 +5290,7 @@
     },
     "other_erm_no": {
       "label": "other erm no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5304,7 +5304,7 @@
     },
     "other_erm_doi": {
       "label": "other erm doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5318,7 +5318,7 @@
     },
     "other_erm_doe": {
       "label": "other erm doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5332,7 +5332,7 @@
     },
     "other_erm_by": {
       "label": "other erm by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5346,7 +5346,7 @@
     },
     "other_lchs_no": {
       "label": "other lchs no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5360,7 +5360,7 @@
     },
     "other_lchs_doi": {
       "label": "other lchs doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5374,7 +5374,7 @@
     },
     "other_lchs_doe": {
       "label": "other lchs doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5388,7 +5388,7 @@
     },
     "other_lchs_by": {
       "label": "other lchs by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5402,7 +5402,7 @@
     },
     "other_medcare_no": {
       "label": "other medcare no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5416,7 +5416,7 @@
     },
     "other_medcare_doi": {
       "label": "other medcare doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5430,7 +5430,7 @@
     },
     "other_medcare_doe": {
       "label": "other medcare doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5444,7 +5444,7 @@
     },
     "other_medcare_by": {
       "label": "other medcare by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5458,7 +5458,7 @@
     },
     "other_sat_no": {
       "label": "other sat no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5472,7 +5472,7 @@
     },
     "other_sat_doi": {
       "label": "other sat doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5486,7 +5486,7 @@
     },
     "other_sat_doe": {
       "label": "other sat doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5500,7 +5500,7 @@
     },
     "other_sat_by": {
       "label": "other sat by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5514,7 +5514,7 @@
     },
     "other_hv_no": {
       "label": "other hv no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5528,7 +5528,7 @@
     },
     "other_hv_doi": {
       "label": "other hv doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5542,7 +5542,7 @@
     },
     "other_hv_doe": {
       "label": "other hv doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5556,7 +5556,7 @@
     },
     "other_hv_by": {
       "label": "other hv by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5570,7 +5570,7 @@
     },
     "other_nav_watch_no": {
       "label": "other nav watch no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5584,7 +5584,7 @@
     },
     "other_nav_watch_doi": {
       "label": "other nav watch doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5598,7 +5598,7 @@
     },
     "other_nav_watch_doe": {
       "label": "other nav watch doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5612,7 +5612,7 @@
     },
     "other_nav_watch_by": {
       "label": "other nav watch by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5626,7 +5626,7 @@
     },
     "other_eng_watch_no": {
       "label": "other eng watch no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5640,7 +5640,7 @@
     },
     "other_eng_watch_doi": {
       "label": "other eng watch doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5654,7 +5654,7 @@
     },
     "other_eng_watch_doe": {
       "label": "other eng watch doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5668,7 +5668,7 @@
     },
     "other_eng_watch_by": {
       "label": "other eng watch by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5682,7 +5682,7 @@
     },
     "other_ab_deck_no": {
       "label": "other ab deck no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5696,7 +5696,7 @@
     },
     "other_ab_deck_doi": {
       "label": "other ab deck doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5710,7 +5710,7 @@
     },
     "other_ab_deck_doe": {
       "label": "other ab deck doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5724,7 +5724,7 @@
     },
     "other_ab_deck_by": {
       "label": "other ab deck by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5738,7 +5738,7 @@
     },
     "other_ab_eng_no": {
       "label": "other ab eng no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5752,7 +5752,7 @@
     },
     "other_ab_eng_doi": {
       "label": "other ab eng doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5766,7 +5766,7 @@
     },
     "other_ab_eng_doe": {
       "label": "other ab eng doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5780,7 +5780,7 @@
     },
     "other_ab_eng_by": {
       "label": "other ab eng by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5794,7 +5794,7 @@
     },
     "stcw_ecdis_no": {
       "label": "stcw ecdis no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5803,7 +5803,7 @@
     },
     "stcw_ecdis_doi": {
       "label": "stcw ecdis doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5812,7 +5812,7 @@
     },
     "stcw_ecdis_doe": {
       "label": "stcw ecdis doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5821,7 +5821,7 @@
     },
     "stcw_ecdis_by": {
       "label": "stcw ecdis by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5830,7 +5830,7 @@
     },
     "stcw_gmdss_no": {
       "label": "stcw gmdss no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5839,7 +5839,7 @@
     },
     "stcw_gmdss_doi": {
       "label": "stcw gmdss doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5848,7 +5848,7 @@
     },
     "stcw_gmdss_doe": {
       "label": "stcw gmdss doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5857,7 +5857,7 @@
     },
     "stcw_gmdss_by": {
       "label": "stcw gmdss by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5866,7 +5866,7 @@
     },
     "stcw_hv_no": {
       "label": "stcw hv no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5875,7 +5875,7 @@
     },
     "stcw_hv_doi": {
       "label": "stcw hv doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5884,7 +5884,7 @@
     },
     "stcw_hv_doe": {
       "label": "stcw hv doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5893,7 +5893,7 @@
     },
     "stcw_hv_by": {
       "label": "stcw hv by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5902,7 +5902,7 @@
     },
     "stcw_offshore_no": {
       "label": "stcw offshore no",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5911,7 +5911,7 @@
     },
     "stcw_offshore_doi": {
       "label": "stcw offshore doi",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5920,7 +5920,7 @@
     },
     "stcw_offshore_doe": {
       "label": "stcw offshore doe",
-      "step": 4,
+      "step": 5,
       "type": "date",
       "max": 120,
       "required": false,
@@ -5929,7 +5929,7 @@
     },
     "stcw_offshore_by": {
       "label": "stcw offshore by",
-      "step": 4,
+      "step": 5,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5966,7 +5966,7 @@
     },
     "deck_bulk_cargo": {
       "label": "deck bulk cargo",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5980,7 +5980,7 @@
     },
     "deck_product_cargo": {
       "label": "deck product cargo",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -5994,7 +5994,7 @@
     },
     "deck_chemical_cargo": {
       "label": "deck chemical cargo",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6008,7 +6008,7 @@
     },
     "deck_tanker_pumps": {
       "label": "deck tanker pumps",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6022,7 +6022,7 @@
     },
     "eng_automation_type": {
       "label": "eng automation type",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6036,7 +6036,7 @@
     },
     "eng_cranes_type": {
       "label": "eng cranes type",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6050,7 +6050,7 @@
     },
     "eng_grabs_type": {
       "label": "eng grabs type",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6064,7 +6064,7 @@
     },
     "eto_automation_type": {
       "label": "eto automation type",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6078,7 +6078,7 @@
     },
     "eto_nor_system": {
       "label": "eto nor system",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6092,7 +6092,7 @@
     },
     "eto_hydraulics_type": {
       "label": "eto hydraulics type",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6106,7 +6106,7 @@
     },
     "eto_plc_type": {
       "label": "eto plc type",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6120,7 +6120,7 @@
     },
     "trading_areas": {
       "label": "trading areas",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": true,
@@ -6134,7 +6134,7 @@
     },
     "cdi_details": {
       "label": "cdi details",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6148,7 +6148,7 @@
     },
     "cdi_inspection": {
       "label": "cdi inspection",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6166,7 +6166,7 @@
     },
     "psc_inspections": {
       "label": "psc inspections",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6180,7 +6180,7 @@
     },
     "oil_major_inspections": {
       "label": "oil major inspections",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6194,7 +6194,7 @@
     },
     "drydock_experience": {
       "label": "drydock experience",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6208,7 +6208,7 @@
     },
     "drydock_vessel_1": {
       "label": "drydock vessel 1",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6223,7 +6223,7 @@
     },
     "drydock_nature_1": {
       "label": "drydock nature 1",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6238,7 +6238,7 @@
     },
     "drydock_vessel_2": {
       "label": "drydock vessel 2",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6253,7 +6253,7 @@
     },
     "drydock_nature_2": {
       "label": "drydock nature 2",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6268,7 +6268,7 @@
     },
     "drydock_vessel_3": {
       "label": "drydock vessel 3",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6283,7 +6283,7 @@
     },
     "drydock_nature_3": {
       "label": "drydock nature 3",
-      "step": 6,
+      "step": 7,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6298,7 +6298,7 @@
     },
     "bank_post_salary": {
       "label": "bank post salary",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6312,7 +6312,7 @@
     },
     "bank_account_type": {
       "label": "bank account type",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6326,7 +6326,7 @@
     },
     "bank_holder_name": {
       "label": "bank holder name",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": true,
@@ -6340,7 +6340,7 @@
     },
     "bank_name": {
       "label": "bank name",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": true,
@@ -6354,7 +6354,7 @@
     },
     "bank_account_no": {
       "label": "bank account no",
-      "step": 7,
+      "step": 8,
       "type": "account",
       "max": 34,
       "required": true,
@@ -6368,7 +6368,7 @@
     },
     "bank_address": {
       "label": "bank address",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6382,7 +6382,7 @@
     },
     "bank_ifsc": {
       "label": "bank ifsc",
-      "step": 7,
+      "step": 8,
       "type": "ifsc",
       "max": 120,
       "required": true,
@@ -6396,7 +6396,7 @@
     },
     "bank_date_joining": {
       "label": "bank date joining",
-      "step": 7,
+      "step": 8,
       "type": "date",
       "max": 120,
       "required": false,
@@ -6410,7 +6410,7 @@
     },
     "nri_account_type": {
       "label": "nri account type",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6429,7 +6429,7 @@
     },
     "nri_holder_name": {
       "label": "nri holder name",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6443,7 +6443,7 @@
     },
     "nri_bank_name": {
       "label": "nri bank name",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6457,7 +6457,7 @@
     },
     "nri_account_no": {
       "label": "nri account no",
-      "step": 7,
+      "step": 8,
       "type": "account",
       "max": 34,
       "required": false,
@@ -6471,7 +6471,7 @@
     },
     "nri_bank_address": {
       "label": "nri bank address",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": false,
@@ -6485,7 +6485,7 @@
     },
     "nri_ifsc_swift": {
       "label": "nri ifsc swift",
-      "step": 7,
+      "step": 8,
       "type": "bank_code",
       "max": 120,
       "required": false,
@@ -6499,7 +6499,7 @@
     },
     "last_drawn_wages": {
       "label": "last drawn wages",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": true,
@@ -6508,7 +6508,7 @@
     },
     "expected_wages": {
       "label": "expected wages",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": true,
@@ -6517,7 +6517,7 @@
     },
     "signature_place": {
       "label": "signature place",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": true,
@@ -6526,7 +6526,7 @@
     },
     "signature_date": {
       "label": "signature date",
-      "step": 7,
+      "step": 8,
       "type": "date",
       "max": 120,
       "required": true,
@@ -6535,7 +6535,7 @@
     },
     "digital_signature_name": {
       "label": "digital signature name",
-      "step": 7,
+      "step": 8,
       "type": "text",
       "max": 120,
       "required": true,
@@ -6544,7 +6544,7 @@
     },
     "declaration_truth": {
       "label": "declaration truth",
-      "step": 7,
+      "step": 8,
       "type": "consent",
       "max": 120,
       "required": true,
@@ -6553,7 +6553,7 @@
     },
     "declaration_social_media": {
       "label": "declaration social media",
-      "step": 7,
+      "step": 8,
       "type": "consent",
       "max": 120,
       "required": true,
@@ -6562,7 +6562,7 @@
     },
     "declaration_zero_fee": {
       "label": "declaration zero fee",
-      "step": 7,
+      "step": 8,
       "type": "consent",
       "max": 120,
       "required": true,
@@ -6641,7 +6641,7 @@
     },
     "sea_service": {
       "key": "sea_service_json",
-      "step": 5,
+      "step": 6,
       "max": 10,
       "table": 7,
       "start": 3,
@@ -6665,7 +6665,7 @@
     },
     "certificates": {
       "key": "certificates_json",
-      "step": 4,
+      "step": 5,
       "max": 20,
       "table": 6,
       "start": 28,

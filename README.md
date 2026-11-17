@@ -44,7 +44,8 @@ Seaandseas/
 ├── submit_application.php  # Full application processing and quick CV intake
 ├── api.php                 # Staff authentication, search, review and downloads
 ├── download_application.php # Expiring applicant Word download
-├── NEW-APPLICATION-FORMAT-1.docx # Pinned original application template
+├── NEW-8-Page APPLICATION FORMAT.docx # Pinned 8-page application template
+├── NEW-APPLICATION-FORMAT-1.docx # Historical 7/8-page application template
 ├── css/                    # Homepage and applicant styles
 ├── js/                     # Browser code, shared validation and field schema
 ├── image/                  # Photography, logos and membership assets
@@ -64,7 +65,7 @@ Production database, CVs, generated documents and staff sessions belong in `APPL
 
 ## Local development and application processing
 
-The complete `/apply` workflow runs on **PHP 8.2+**, with a private PDO SQLite database and table-mapped DOCX generation from `NEW-APPLICATION-FORMAT-1.docx`. Production supports PHP-only Plesk hosting; Node is used only for development tests. The older Node prototype is not the deployment entry point.
+The complete `/apply` workflow runs on **PHP 8.2+**, with a private PDO SQLite database and table-mapped DOCX generation from `NEW-8-Page APPLICATION FORMAT.docx`. Production supports PHP-only Plesk hosting; Node is used only for development tests. The older Node prototype is not the deployment entry point.
 
 Configure `APP_ENV=local`, `APPLICATION_PRIVATE_DIR`, `ADMIN_USERNAME` and `ADMIN_PASSWORD_HASH` as described in the [setup and end-to-end testing guide](docs/application-setup.md). Private storage must be outside the web document root. There is no default staff password. For missing local settings, `php scripts/configure-local-admin.php --local` creates only the missing settings and prints a generated password once; it preserves existing credentials/mail settings and refuses explicitly non-local configuration. Never run that setup script on production.
 

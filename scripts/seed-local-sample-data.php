@@ -26,7 +26,11 @@ try {
         echo "Cleaned existing applications and audit records.\n";
     }
 
-    $templateDocx = __DIR__ . '/../NEW-APPLICATION-FORMAT-1.docx';
+    $templateName = function_exists('app_schema') ? (app_schema()['template'] ?? 'NEW-8-Page APPLICATION FORMAT.docx') : 'NEW-8-Page APPLICATION FORMAT.docx';
+    $templateDocx = __DIR__ . '/../' . $templateName;
+    if (!is_file($templateDocx)) {
+        $templateDocx = __DIR__ . '/../NEW-APPLICATION-FORMAT-1.docx';
+    }
     $hasTemplate = is_file($templateDocx) && is_readable($templateDocx);
 
     // Minimal valid 1-page PDF stream generator

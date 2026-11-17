@@ -176,9 +176,11 @@ header.nav.solid {
 
 /* ---------------- APPLICATION HERO ---------------- */
 .apply-hero {
-  background: linear-gradient(180deg, var(--midnight) 0%, var(--navy-deep) 100%);
+  background: 
+    linear-gradient(180deg, rgba(11, 25, 44, 0.92) 0%, rgba(16, 35, 60, 0.95) 100%),
+    url('../hero-ship.jpg') center 35% / cover no-repeat;
   color: var(--white);
-  padding: 36px 0 28px 0;
+  padding: 38px 0 30px 0;
   border-bottom: 1px solid var(--line-dark);
   position: relative;
   overflow: hidden;
@@ -1121,6 +1123,114 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
   font-weight: 700;
   color: var(--brand-royal);
   margin: 16px 0 24px 0;
+}
+
+/* ---------------- APPLICATION CV & FILE UPLOAD DROPZONE (HIGH CONTRAST & ACCESSIBLE) ---------------- */
+.apply-container .file-upload-box,
+.apply-card .file-upload-box {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  background: #f8fafc !important;
+  border: 2px dashed #94a3b8 !important;
+  border-radius: 6px !important;
+  padding: 24px 20px !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  min-height: 105px !important;
+  box-sizing: border-box !important;
+}
+
+.apply-container .file-upload-box:hover,
+.apply-card .file-upload-box:hover {
+  border-color: var(--brand-blue, #2458a6) !important;
+  background: #f0f7ff !important;
+}
+
+.apply-container .file-upload-box:focus-visible,
+.apply-card .file-upload-box:focus-visible {
+  outline: 2px solid var(--brand-blue, #2458a6) !important;
+  outline-offset: 3px !important;
+  border-color: var(--brand-blue, #2458a6) !important;
+  background: #eff6ff !important;
+}
+
+.apply-container .file-upload-box.dragover,
+.apply-card .file-upload-box.dragover {
+  border-color: var(--brand-royal, #183358) !important;
+  background: #e0f2fe !important;
+  transform: scale(1.01) !important;
+}
+
+.apply-container .file-upload-box.has-file,
+.apply-card .file-upload-box.has-file {
+  border-color: #16a34a !important;
+  border-style: solid !important;
+  background: #f0fdf4 !important;
+}
+
+.apply-container .file-upload-box span,
+.apply-card .file-upload-box span {
+  font-family: 'Inter', -apple-system, sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #0f172a !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+.apply-container .file-upload-box span svg,
+.apply-card .file-upload-box span svg {
+  stroke: var(--brand-blue, #2458a6) !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0 !important;
+}
+
+.apply-container .file-upload-box.has-file span,
+.apply-card .file-upload-box.has-file span {
+  color: #15803d !important;
+}
+
+.apply-container .file-upload-box small,
+.apply-card .file-upload-box small {
+  font-family: 'IBM Plex Mono', monospace !important;
+  font-size: 11.5px !important;
+  color: #475569 !important;
+  display: block !important;
+}
+
+.apply-container .file-upload-box.has-file small,
+.apply-card .file-upload-box.has-file small {
+  color: #166534 !important;
+}
+
+/* Signature upload dropzone inside dark signature card */
+.signature-component-card .file-upload-box {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 2px dashed rgba(255, 255, 255, 0.3) !important;
+}
+
+.signature-component-card .file-upload-box:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: var(--brand-lime, #a7db28) !important;
+}
+
+.signature-component-card .file-upload-box span {
+  color: #ffffff !important;
+}
+
+.signature-component-card .file-upload-box span svg {
+  stroke: #ffffff !important;
+}
+
+.signature-component-card .file-upload-box small {
+  color: rgba(255, 255, 255, 0.7) !important;
 }
 
 /* ---------------- OFFICE USE SECTION ---------------- */

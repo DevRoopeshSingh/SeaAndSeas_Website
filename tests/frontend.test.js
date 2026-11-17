@@ -153,11 +153,11 @@ check('Father and Mother relationships survive row removal, autosave and reload'
 });
 
 check('Blank sea history passes navigation, while populated incomplete records fail',()=>{
-  const page=browser();assert.equal(page.app.validateStep(5),true);
+  const page=browser();assert.equal(page.app.validateStep(6),true);
   page.document.querySelector('[name="sea_vessel_1"]').value='Test Vessel';
-  assert.equal(page.app.validateStep(5),false);
+  assert.equal(page.app.validateStep(6),false);
   for(const[key,value]of Object.entries({sea_owner_1:'Test Owner',sea_rank_1:'Deck Cadet',sea_from_1:'2025-01-31',sea_to_1:'2025-03-01'}))page.document.querySelector('[name="'+key+'"]').value=value;
-  assert.equal(page.app.validateStep(5),true);
+  assert.equal(page.app.validateStep(6),true);
 });
 
 check('Success keeps filled bio-data for print and blocks further saving or submitting',()=>{
