@@ -12,7 +12,8 @@ const files = [
   'submit_application.php', 'api.php', 'download_application.php',
   'NEW-8-Page APPLICATION FORMAT.docx', 'NEW-APPLICATION-FORMAT-1.docx', 'logo11.png', 'hero-ship.jpg', 'IMFLogo.png', 'maccia.jpg',
   'scripts/application-preflight.php', 'scripts/recover-applications.php',
-  'scripts/send-application-notifications.php', 'uploads/.htaccess', 'uploads/index.html'
+  'scripts/send-application-notifications.php', 'uploads/.htaccess', 'uploads/index.html',
+  'js/facefinder'
 ];
 function includeDirectory(directory, extensions) {
   for (const entry of fs.readdirSync(directory, {withFileTypes: true})) {
