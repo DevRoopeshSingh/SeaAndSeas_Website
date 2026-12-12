@@ -130,6 +130,195 @@ async function main(){
  const expiredHash=crypto.createHash('sha256').update(maxResult.body.downloadUrl.split('token=')[1]).digest('hex');
  spawnSync('php',['-r',"$d=new PDO('sqlite:'.$argv[1]);$s=$d->prepare('UPDATE applications SET download_expires=1 WHERE download_hash=?');$s->execute([$argv[2]]);",path.join(temp,'private','applications.sqlite'),expiredHash]);
  const expired=await fetch('http://127.0.0.1:'+port+maxResult.body.downloadUrl);check('Expired capability cannot download',()=>assert.equal(expired.status,404));
+
+ // RBAC, User Management, Password Lifecycle, Soft-Delete, Purge & 30-Day Auto-Purge Tests
+ function makeClient(){
+  let c='';let t='';
+  return async(route,body=null)=>{
+   const r=await fetch('http://127.0.0.1:'+port+'/api/'+route,{
+    method:body!==null?'POST':'GET',
+    headers:{...(c?{Cookie:c}:{}),...(body!==null?{'Content-Type':'application/json','X-CSRF-Token':t}:{})},
+    ...(body!==null?{body:JSON.stringify(body)}:{})
+   });
+   const scList=typeof r.headers.getSetCookie==='function'?r.headers.getSetCookie():[];
+   const latestCookie=scList.length?scList[scList.length-1]:r.headers.get('set-cookie');
+   if(latestCookie)c=latestCookie.split(';')[0];
+   const parsed=await r.json();if(parsed?.csrf)t=parsed.csrf;
+   return {status:r.status,body:parsed};
+  };
+ }
+ const superClient=makeClient();
+ const superLogin=await superClient('admin/login',{username:'teststaff',password:'Test-only-Password-938!'});
+ const superMe=await superClient('admin/me');
+ check('Env root admin authenticates as superintendent_admin with full capabilities',()=>{
+  assert.equal(superLogin.status,200);
+  assert.equal(superMe.body.role,'superintendent_admin');
+  assert.equal(superMe.body.capabilities.manage_users,true);
+  assert.equal(superMe.body.capabilities.delete_applications,true);
+ });
+
+ const createdOfficer=await superClient('admin/users',{name:'Priya Menon',username:'officer1@seasshipping.test',role:'crewing_officer',status:'active'});
+ const createdAuditor=await superClient('admin/users',{name:'Capt. S. Nair',username:'auditor1@seasshipping.test',role:'auditor',status:'active'});
+ check('Superintendent Admin can create crewing_officer and auditor with one-time temporary passwords',()=>{
+  assert.equal(createdOfficer.status,200,JSON.stringify(createdOfficer.body));
+  assert.ok(createdOfficer.body.temporaryPassword.length>=10);
+  assert.equal(createdOfficer.body.user.forcePasswordChange,true);
+  assert.equal(createdAuditor.status,200,JSON.stringify(createdAuditor.body));
+  assert.equal(createdAuditor.body.user.role,'auditor');
+ });
+
+ const selfDemote=await superClient('admin/users/'+(await superClient('admin/users')).body.users.find(u=>u.username==='teststaff').id+'/update',{role:'auditor',status:'disabled'});
+ check('Superintendent Admin cannot demote or disable own account',()=>assert.equal(selfDemote.status,422));
+
+ const officerClient=makeClient();
+ const officerLogin=await officerClient('admin/login',{username:'officer1@seasshipping.test',password:createdOfficer.body.temporaryPassword});
+ check('Temporary password login sets forcePasswordChange and blocks roster until updated',async()=>{
+  assert.equal(officerLogin.status,200);
+  assert.equal(officerLogin.body.forcePasswordChange,true);
+ });
+ const blockedApps=await officerClient('admin/applications');
+ check('Forced password change blocks protected admin routes before completion',()=>{
+  assert.equal(blockedApps.status,403);
+  assert.equal(blockedApps.body.code,'PASSWORD_CHANGE_REQUIRED');
+ });
+ const weakChange=await officerClient('admin/change-password',{currentPassword:createdOfficer.body.temporaryPassword,newPassword:'weak',confirmPassword:'weak'});
+ const wrongCur=await officerClient('admin/change-password',{currentPassword:'WrongPass123!',newPassword:'OfficerStrong#2026',confirmPassword:'OfficerStrong#2026'});
+ const okChange=await officerClient('admin/change-password',{currentPassword:createdOfficer.body.temporaryPassword,newPassword:'OfficerStrong#2026',confirmPassword:'OfficerStrong#2026'});
+ check('Password change validates current password and strength rules before unlocking',()=>{
+  assert.equal(weakChange.status,422);
+  assert.equal(wrongCur.status,422);
+  assert.equal(okChange.status,200);
+  assert.equal(okChange.body.forcePasswordChange,false);
+ });
+ const officerApps=await officerClient('admin/applications');
+ const officerStatus=await officerClient('admin/applications/'+id+'/status',{status:'under_review'});
+ check('Crewing Officer can view roster and update application status',()=>{
+  assert.equal(officerApps.status,200);
+  assert.equal(officerStatus.status,200);
+ });
+ const officerDenied=[
+  await officerClient('admin/settings'),
+  await officerClient('admin/settings',{enable_applicant_photo:true}),
+  await officerClient('admin/users'),
+  await officerClient('admin/audit'),
+  await officerClient('admin/applications?archived=1'),
+  await officerClient('admin/applications/'+id+'/delete',{confirmRef:detail.body.application.refNumber,reason:'Duplicate Entry',mode:'archive'})
+ ];
+ check('Crewing Officer is denied settings, user management, audit log, archive view, and deletion',()=>{
+  for(const res of officerDenied)assert.equal(res.status,403);
+ });
+
+ const auditorClient=makeClient();
+ await auditorClient('admin/login',{username:'auditor1@seasshipping.test',password:createdAuditor.body.temporaryPassword});
+ await auditorClient('admin/change-password',{currentPassword:createdAuditor.body.temporaryPassword,newPassword:'AuditorStrong#2026',confirmPassword:'AuditorStrong#2026'});
+ const auditorApps=await auditorClient('admin/applications');
+ const auditorDetail=await auditorClient('admin/applications/'+id);
+ const auditorDenied=[
+  await auditorClient('admin/applications/'+id+'/status',{status:'rejected'}),
+  await auditorClient('admin/settings',{enable_applicant_photo:true}),
+  await auditorClient('admin/users'),
+  await auditorClient('admin/audit'),
+  await auditorClient('admin/applications/'+id+'/delete',{confirmRef:detail.body.application.refNumber,reason:'Duplicate Entry',mode:'archive'})
+ ];
+ check('Auditor has read-only access and receives 403 on all write/delete/admin endpoints',()=>{
+  assert.equal(auditorApps.status,200);
+  assert.equal(auditorDetail.status,200);
+  for(const res of auditorDenied)assert.equal(res.status,403);
+ });
+
+ const disableAuditor=await superClient('admin/users/'+createdAuditor.body.user.id+'/update',{status:'disabled'});
+ const auditorAfterDisable=await auditorClient('admin/applications');
+ const auditorBlockedLogin=await makeClient()('admin/login',{username:'auditor1@seasshipping.test',password:'AuditorStrong#2026'});
+ check('Disabling user immediately invalidates active session and blocks re-login',()=>{
+  assert.equal(disableAuditor.status,200);
+  assert.equal(auditorAfterDisable.status,401);
+  assert.equal(auditorBlockedLogin.status,403);
+ });
+
+ const resetOfficer=await superClient('admin/users/'+createdOfficer.body.user.id+'/reset-password',{});
+ const officerAfterReset=await officerClient('admin/applications');
+ check('Admin password reset forces password change immediately on active user',()=>{
+  assert.equal(resetOfficer.status,200);
+  assert.ok(resetOfficer.body.temporaryPassword.length>=10);
+  assert.equal(officerAfterReset.status,403);
+  assert.equal(officerAfterReset.body.code,'PASSWORD_CHANGE_REQUIRED');
+ });
+
+ const purgeTarget=await submit(sample());
+ const purgeTargetRef=purgeTarget.body.refNumber;
+ const purgeTargetId=JSON.parse(spawnSync('php',['-r',"$d=new PDO('sqlite:'.$argv[1]);$s=$d->prepare('SELECT id FROM applications WHERE ref_number=?');$s->execute([$argv[2]]);echo json_encode($s->fetchColumn());",path.join(temp,'private','applications.sqlite'),purgeTargetRef],{encoding:'utf8'}).stdout);
+ const activeBeforeArchive=(await superClient('admin/applications?search='+encodeURIComponent(purgeTargetRef))).body.stats.total;
+ const badRefDel=await superClient('admin/applications/'+purgeTargetId+'/delete',{confirmRef:'WRONG-REF',reason:'Test / QA Submission',mode:'archive'});
+ const badReasonDel=await superClient('admin/applications/'+purgeTargetId+'/delete',{confirmRef:purgeTargetRef,reason:'Invalid Reason',mode:'archive'});
+ const archivedRes=await superClient('admin/applications/'+purgeTargetId+'/delete',{confirmRef:purgeTargetRef,reason:'Test / QA Submission',note:'QA lifecycle check',mode:'archive'});
+ const activeAfterArchive=await superClient('admin/applications?search='+encodeURIComponent(purgeTargetRef));
+ const archivedList=await superClient('admin/applications?archived=1&search='+encodeURIComponent(purgeTargetRef));
+ const archivedPublicDl=await fetch('http://127.0.0.1:'+port+purgeTarget.body.downloadUrl);
+ check('Archive confirmation validates Ref/reason, updates active KPI totals, and blocks public link',()=>{
+  assert.equal(activeBeforeArchive,1);
+  assert.equal(badRefDel.status,422);
+  assert.equal(badReasonDel.status,422);
+  assert.equal(archivedRes.status,200);
+  assert.equal(activeAfterArchive.body.total,0);
+  assert.equal(activeAfterArchive.body.stats.total,0);
+  assert.equal(archivedList.body.total,1);
+  assert.equal(archivedList.body.items[0].deleteReason,'Test / QA Submission: QA lifecycle check');
+  assert.equal(archivedPublicDl.status,404);
+ });
+
+ const restoredRes=await superClient('admin/applications/'+purgeTargetId+'/restore',{});
+ const activeAfterRestore=await superClient('admin/applications?search='+encodeURIComponent(purgeTargetRef));
+ check('Restoring archived application returns it to active roster and KPI counts',()=>{
+  assert.equal(restoredRes.status,200);
+  assert.equal(activeAfterRestore.body.total,1);
+  assert.equal(activeAfterRestore.body.stats.total,1);
+ });
+
+ const directPurgeNoAck=await superClient('admin/applications/'+purgeTargetId+'/delete',{confirmRef:purgeTargetRef,reason:'Duplicate Entry',mode:'purge',confirmPermanent:false});
+ const directPurgeOk=await superClient('admin/applications/'+purgeTargetId+'/delete',{confirmRef:purgeTargetRef,reason:'Duplicate Entry',mode:'purge',confirmPermanent:true});
+ check('Permanent purge removes DB row and files while preserving audit entry',()=>{
+  assert.equal(directPurgeNoAck.status,422);
+  assert.equal(directPurgeOk.status,200);
+  assert.ok(!fs.existsSync(path.join(temp,'private','files',purgeTargetId)));
+  const remain=JSON.parse(spawnSync('php',['-r',"$d=new PDO('sqlite:'.$argv[1]);$s=$d->prepare('SELECT COUNT(*) FROM applications WHERE id=?');$s->execute([$argv[2]]);echo $s->fetchColumn();",path.join(temp,'private','applications.sqlite'),purgeTargetId],{encoding:'utf8'}).stdout);
+  assert.equal(remain,0);
+ });
+
+ const expiredApp=await submit(sample());
+ const recentApp=await submit(sample());
+ const expiredAppRef=expiredApp.body.refNumber;
+ const recentAppRef=recentApp.body.refNumber;
+ const dbSqlite=path.join(temp,'private','applications.sqlite');
+ const lookupId=ref=>JSON.parse(spawnSync('php',['-r',"$d=new PDO('sqlite:'.$argv[1]);$s=$d->prepare('SELECT id FROM applications WHERE ref_number=?');$s->execute([$argv[2]]);echo json_encode($s->fetchColumn());",dbSqlite,ref],{encoding:'utf8'}).stdout);
+ const expiredAppId=lookupId(expiredAppRef);
+ const recentAppId=lookupId(recentAppRef);
+ await superClient('admin/applications/'+expiredAppId+'/delete',{confirmRef:expiredAppRef,reason:'Test / QA Submission',mode:'archive'});
+ await superClient('admin/applications/'+recentAppId+'/delete',{confirmRef:recentAppRef,reason:'Test / QA Submission',mode:'archive'});
+ spawnSync('php',['-r',"$d=new PDO('sqlite:'.$argv[1]);$d->prepare('UPDATE applications SET deleted_at=? WHERE id=?')->execute([gmdate('c',time()-31*86400),$argv[2]]);$d->prepare('UPDATE applications SET deleted_at=? WHERE id=?')->execute([gmdate('c',time()-10*86400),$argv[3]]);",dbSqlite,expiredAppId,recentAppId],{encoding:'utf8'});
+ const sweepCli=spawnSync('php',['scripts/purge-expired-applications.php'],{cwd:root,env:{...process.env,APP_ENV:'local',APPLICATION_PRIVATE_DIR:path.join(temp,'private')},encoding:'utf8'});
+ check('30-day auto-purge permanently deletes >=30d archived records and spares newer/active ones',()=>{
+  assert.equal(sweepCli.status,0,sweepCli.stderr);
+  assert.match(sweepCli.stdout,/Purged 1 expired archived application/);
+  assert.ok(!fs.existsSync(path.join(temp,'private','files',expiredAppId)));
+  assert.ok(fs.existsSync(path.join(temp,'private','files',recentAppId)));
+ });
+ const purgeNoAck=await superClient('admin/applications/'+recentAppId+'/purge',{confirmRef:recentAppRef,confirmPermanent:false});
+ const purgeArchivedOk=await superClient('admin/applications/'+recentAppId+'/purge',{confirmRef:recentAppRef,note:'Manual archive cleanup',confirmPermanent:true});
+ check('Manual purge from archive requires confirmation and deletes remaining record and files',()=>{
+  assert.equal(purgeNoAck.status,422);
+  assert.equal(purgeArchivedOk.status,200);
+  assert.ok(!fs.existsSync(path.join(temp,'private','files',recentAppId)));
+ });
+
+ const auditResp=await superClient('admin/audit');
+ check('Audit trail records RBAC, password, archive, restore, manual purge and auto-purge events',()=>{
+  assert.equal(auditResp.status,200);
+  const evNames=new Set(auditResp.body.events.map(e=>e.event));
+  for(const required of['user_created','user_updated','password_reset','password_changed','application_archived','application_restored','application_purged','auto_purged']){
+   assert.ok(evNames.has(required),required);
+  }
+ });
+
  const stopped=new Promise(r=>server.once('exit',r));server.kill();await stopped;
  const deployment=path.join(temp,'deployment');fs.mkdirSync(deployment);
  for(const file of['includes','phpmailer','scripts','migrations','js','submit_application.php','api.php','download_application.php','apply.html'])fs.cpSync(path.join(root,file),path.join(deployment,file),{recursive:true});
