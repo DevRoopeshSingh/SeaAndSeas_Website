@@ -185,6 +185,16 @@
     return Math.min(99, Math.max(10, Math.round(prob * 100)));
   }
 
+  function getLuminanceStats(data) {
+    let sumLum = 0;
+    const count = data.length / 4;
+    if (!count) return 255;
+    for (let i = 0; i < data.length; i += 4) {
+      sumLum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+    }
+    return sumLum / count;
+  }
+
   function checkBackgroundCorners(img) {
     try {
       if (typeof document === 'undefined') return { valid: true };
@@ -199,27 +209,19 @@
       ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
 
-      // Sample top-left corner (0..12, 0..12) and top-right corner (108..120, 0..12)
-      const tlData = ctx.getImageData(0, 0, 12, 12).data;
-      const trData = ctx.getImageData(108, 0, 12, 12).data;
+      // Sample both outer top corners and inset upper-side studio backdrop areas so
+      // standard studio vignette portraits (e.g. blue/grey backdrops) are not falsely rejected.
+      const tlLum = getLuminanceStats(ctx.getImageData(0, 0, 12, 12).data);
+      const trLum = getLuminanceStats(ctx.getImageData(108, 0, 12, 12).data);
+      const mlLum = getLuminanceStats(ctx.getImageData(14, 18, 14, 16).data);
+      const mrLum = getLuminanceStats(ctx.getImageData(92, 18, 14, 16).data);
+      const maxBgLum = Math.max(tlLum, trLum, mlLum, mrLum);
 
-      function getLuminanceStats(data) {
-        let sumLum = 0;
-        const count = data.length / 4;
-        for (let i = 0; i < data.length; i += 4) {
-          sumLum += 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-        }
-        return sumLum / count;
-      }
-
-      const tlLum = getLuminanceStats(tlData);
-      const trLum = getLuminanceStats(trData);
-
-      // Reject pitch dark, black, or heavily tinted background (passport photos require light/white)
-      if (tlLum < 55 && trLum < 55) {
+      // Only reject truly pitch-dark / unlit backgrounds across all backdrop sample zones
+      if (maxBgLum < 25) {
         return {
           valid: false,
-          error: 'Dark or heavily tinted background detected. Passport photos require a plain light or white background.'
+          error: 'Pitch-dark background detected. Please upload a clear passport photograph taken in good lighting.'
         };
       }
     } catch (e) {

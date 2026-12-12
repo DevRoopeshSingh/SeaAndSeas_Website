@@ -321,5 +321,43 @@ check('SignaturePad supports silent init, undo(), and returns strokeCount/inkPer
   assert.notEqual(res.engineUnavailable,true);
   passes++;
   console.log('PASS FaceDetectorEngine initializes offline from embedded cascade without fetch');
+
+  // Verify vignette studio backdrop handling vs pitch-dark background rejection
+  const vignetteCtx={
+    fillStyle:'',fillRect:()=>{},drawImage:()=>{},
+    getImageData:(x,y,w,h)=>{
+      const out=new Uint8ClampedArray(w*h*4);
+      const isOuterCorner=(y<15&&(x<15||x>=100));
+      const [r,g,b]=isOuterCorner?[20,42,58]:[45,105,130];
+      for(let i=0;i<w*h;i++){out[i*4]=r;out[i*4+1]=g;out[i*4+2]=b;out[i*4+3]=255;}
+      return {data:out};
+    }
+  };
+  const pitchBlackCtx={
+    fillStyle:'',fillRect:()=>{},drawImage:()=>{},
+    getImageData:(x,y,w,h)=>{
+      const out=new Uint8ClampedArray(w*h*4);
+      for(let i=0;i<w*h;i++){out[i*4]=10;out[i*4+1]=10;out[i*4+2]=10;out[i*4+3]=255;}
+      return {data:out};
+    }
+  };
+  let activeBgCtx=vignetteCtx;
+  const bgTestCtx=vm.createContext({
+    window:{FaceDetector:class{async detect(){return [{boundingBox:{x:45,y:40,width:90,height:95}}];}}},
+    fetch:async()=>{throw new Error('offline');},
+    atob:b64=>Buffer.from(b64,'base64').toString('binary'),
+    Int8Array,Float32Array,Uint8Array,DataView,ArrayBuffer,Math,console,
+    document:{createElement:()=>({width:120,height:120,getContext:()=>activeBgCtx})}
+  });
+  bgTestCtx.window.window=bgTestCtx.window;
+  vm.runInContext(fs.readFileSync(path.join(root,'js/face-detector.js'),'utf8'),bgTestCtx,{filename:'js/face-detector.js'});
+  const studioRes=await bgTestCtx.window.FaceDetectorEngine.verifyPassportPhoto({naturalWidth:180,naturalHeight:220});
+  assert.equal(studioRes.verified,true);
+  activeBgCtx=pitchBlackCtx;
+  const darkRes=await bgTestCtx.window.FaceDetectorEngine.verifyPassportPhoto({naturalWidth:180,naturalHeight:220});
+  assert.equal(darkRes.verified,false);
+  passes++;
+  console.log('PASS Studio vignette backdrops pass while pitch-dark backgrounds are rejected');
+
   console.log('\n'+passes+' frontend regression checks passed.');
 })().catch(err=>{console.error(err);process.exitCode=1;});
