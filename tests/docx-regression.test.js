@@ -118,6 +118,24 @@ async function main(){
 
  for(const name of Object.keys(source.files).filter(name=>!source.files[name].dir&&name!=='word/document.xml'))assert.deepEqual(await maxDocument.zip.file(name).async('nodebuffer'),await source.file(name).async('nodebuffer'),name);
  check('Logos, styles, relationships and legal declaration remain unchanged',()=>{assert.deepEqual(declaration(maxDocument.document),declaration(original));assert.deepEqual(declarationBlock(maxDocument.document),declarationBlock(original));});
+ check('Section break before Landscape Sea Service avoids duplicate page break and Page 7->8 avoids spacer spillover',()=>{
+  const body=children(empty.document.documentElement,'body')[0];
+  const nodes=Array.from(body.childNodes).filter(n=>n.nodeType===1);
+  const tbl6Idx=nodes.findIndex(n=>n.localName==='tbl'&&cellText(n).includes('OTHER FLAGS'));
+  const tbl7Idx=nodes.findIndex(n=>n.localName==='tbl'&&cellText(n).includes('PREVIOUS SEA SERVICE'));
+  assert.ok(tbl6Idx>=0&&tbl7Idx>tbl6Idx);
+  for(const mid of nodes.slice(tbl6Idx+1,tbl7Idx)){
+   const pageBreaks=Array.from(mid.getElementsByTagNameNS(wordNamespace,'br')).filter(b=>b.getAttributeNS(wordNamespace,'type')==='page');
+   assert.equal(pageBreaks.length,0);
+  }
+  const tbl9Idx=nodes.findIndex(n=>n.localName==='tbl'&&cellText(n).includes('FOR OFFICE USE ONLY'));
+  const wagesIdx=nodes.findIndex(n=>n.localName==='p'&&cellText(n).includes('Last Drawn Wages:'));
+  assert.ok(tbl9Idx>=0&&wagesIdx>tbl9Idx);
+  assert.equal(wagesIdx-tbl9Idx,2);
+  const tbl6Rows=children(nodes[tbl6Idx],'tr');
+  const tbl6Height=tbl6Rows.reduce((s,r)=>{const h=r.getElementsByTagNameNS(wordNamespace,'trHeight')[0];return s+(h?parseInt(h.getAttributeNS(wordNamespace,'val')||'0',10):260);},0);
+  assert.ok(tbl6Height<=9000,'Table 6 height too tall: '+tbl6Height);
+ });
  console.log('\n'+passes+' DOCX regression checks passed.');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>fs.rmSync(temp,{recursive:true,force:true}));

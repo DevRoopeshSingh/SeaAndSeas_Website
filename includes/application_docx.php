@@ -39,6 +39,23 @@ function app_write_text(DOMNode $container,string $text): void {
     // Preserve template exact row heights and flow to keep document pagination compact.
 }
 function app_format_date(string $v): string {return $v!==''?(new DateTimeImmutable($v))->format('d-M-Y'):'';}
+function app_insert_page_break(DOMDocument $doc,DOMNode $body,DOMNode $before): void {
+    $p=$doc->createElementNS(APP_WORD_NS,'w:p');
+    $r=$doc->createElementNS(APP_WORD_NS,'w:r');
+    $br=$doc->createElementNS(APP_WORD_NS,'w:br');
+    $br->setAttributeNS(APP_WORD_NS,'w:type','page');
+    $r->appendChild($br);$p->appendChild($r);
+    $body->insertBefore($p,$before);
+}
+function app_compact_spacer(DOMDocument $doc,DOMNode $p): void {
+    if($p->nodeType!==XML_ELEMENT_NODE||$p->localName!=='p'||trim($p->textContent)!=='')return;
+    $pPr=app_children($p,'pPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:pPr');
+    if(!$pPr->parentNode)$p->insertBefore($pPr,$p->firstChild);
+    $sp=app_children($pPr,'spacing')[0]??$doc->createElementNS(APP_WORD_NS,'w:spacing');
+    $sp->setAttributeNS(APP_WORD_NS,'w:before','0');$sp->setAttributeNS(APP_WORD_NS,'w:after','0');
+    $sp->setAttributeNS(APP_WORD_NS,'w:line','100');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','exact');
+    if(!$sp->parentNode)$pPr->appendChild($sp);
+}
 function app_fill_slots(DOMNode $paragraph,array $values): void {
     $slot=0;
     foreach($paragraph->getElementsByTagNameNS(APP_WORD_NS,'t')as$t){
@@ -143,10 +160,11 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             if($c->nodeType===XML_ELEMENT_NODE&&$c->localName==='p'&&trim($c->textContent)==='')$between01[]=$c;
         }
         foreach(array_slice($between01,1)as$p)$body->removeChild($p);
+        if(isset($between01[0]))app_compact_spacer($doc,$between01[0]);
         // Page 1: Tables 0 & 1. Place a clean page break between Table 1 and Table 2.
         for($n=$tables[1]->nextSibling;$n&&$n!==$tables[2];$n=$next){$next=$n->nextSibling;$body->removeChild($n);}
-        $pbP1=$doc->createElementNS(APP_WORD_NS,'w:p');$pbR1=$doc->createElementNS(APP_WORD_NS,'w:r');$pbBr1=$doc->createElementNS(APP_WORD_NS,'w:br');
-        $pbBr1->setAttributeNS(APP_WORD_NS,'w:type','page');$pbR1->appendChild($pbBr1);$pbP1->appendChild($pbR1);$body->insertBefore($pbP1,$tables[2]);
+        app_insert_page_break($doc,$body,$tables[2]);
+        for($n=$tables[2]->nextSibling;$n&&$n!==$tables[4];$n=$n->nextSibling)app_compact_spacer($doc,$n);
         // Page 2: Tables 2, 3, 4. Ensure Medical History and Travel Documents utilize available space cleanly.
         $t2Rows=app_children($tables[2],'tr');
         if(isset($t2Rows[6]))foreach(app_children($t2Rows[6],'trPr')as$tp)foreach(app_children($tp,'trHeight')as$th){$th->setAttributeNS(APP_WORD_NS,'w:val','580');$th->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');}
@@ -169,19 +187,16 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
         }
         // Place a clean page break between Table 4 and Table 5.
         for($n=$tables[4]->nextSibling;$n&&$n!==$tables[5];$n=$next){$next=$n->nextSibling;$body->removeChild($n);}
-        $pbP2=$doc->createElementNS(APP_WORD_NS,'w:p');$pbR2=$doc->createElementNS(APP_WORD_NS,'w:r');$pbBr2=$doc->createElementNS(APP_WORD_NS,'w:br');
-        $pbBr2->setAttributeNS(APP_WORD_NS,'w:type','page');$pbR2->appendChild($pbBr2);$pbP2->appendChild($pbR2);$body->insertBefore($pbP2,$tables[5]);
+        app_insert_page_break($doc,$body,$tables[5]);
         // Pages 3 & 4: Table 5. Clean up spacer paragraphs between Table 5 and Table 6 and place page break so Table 6 starts directly on Page 5.
         for($n=$tables[5]->nextSibling;$n&&$n!==$tables[6];$n=$next){$next=$n->nextSibling;$body->removeChild($n);}
-        $pbP5=$doc->createElementNS(APP_WORD_NS,'w:p');$pbR5=$doc->createElementNS(APP_WORD_NS,'w:r');$pbBr5=$doc->createElementNS(APP_WORD_NS,'w:br');
-        $pbBr5->setAttributeNS(APP_WORD_NS,'w:type','page');$pbR5->appendChild($pbBr5);$pbP5->appendChild($pbR5);$body->insertBefore($pbP5,$tables[6]);
+        app_insert_page_break($doc,$body,$tables[6]);
         // The original floating landscape table starts under the header logo.
-        // Preserve clean flow: unfloat Table 7, remove redundant page breaks, and tighten margins.
+        // Unfloat Table 7 and strip all page breaks between Table 6 and Table 7 because nextPage sectPr already breaks to Page 6.
         foreach(iterator_to_array($tables[7]->getElementsByTagNameNS(APP_WORD_NS,'tblpPr'))as$p)$p->parentNode->removeChild($p);
-        for($node=$tables[7]->previousSibling;$node;$node=$node->previousSibling){
+        for($node=$tables[7]->previousSibling;$node&&$node!==$tables[6];$node=$node->previousSibling){
             if($node->localName==='p'){
                 foreach(iterator_to_array($node->getElementsByTagNameNS(APP_WORD_NS,'br'))as$br)if($br->getAttributeNS(APP_WORD_NS,'type')==='page')$br->parentNode->removeChild($br);
-                break;
             }
         }
         $t7ColWidths=[800,2050,1500,800,1100,900,900,1100,850,1050,1250,1250,950,1506];
@@ -289,11 +304,18 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
         }
         foreach($doc->getElementsByTagNameNS(APP_WORD_NS,'sectPr')as$i=>$section){
             $size=app_children($section,'pgSz')[0]??null;
+            $margin=app_children($section,'pgMar')[0]??null;
+            if(!$margin)continue;
             if($size?->getAttributeNS(APP_WORD_NS,'orient')==='landscape'){
-                $margin=app_children($section,'pgMar')[0];$margin->setAttributeNS(APP_WORD_NS,'w:top','480');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','360');
+                $margin->setAttributeNS(APP_WORD_NS,'w:top','360');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','284');
+                $margin->setAttributeNS(APP_WORD_NS,'w:header','360');$margin->setAttributeNS(APP_WORD_NS,'w:footer','289');
             } else if($i===0){
-                // Preserve template header clearance (header1.xml logo height) while keeping compact bottom room
-                $margin=app_children($section,'pgMar')[0];$margin->setAttributeNS(APP_WORD_NS,'w:top','634');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','600');$margin->setAttributeNS(APP_WORD_NS,'w:header','720');$margin->setAttributeNS(APP_WORD_NS,'w:footer','288');
+                $margin->setAttributeNS(APP_WORD_NS,'w:top','360');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','360');
+                $margin->setAttributeNS(APP_WORD_NS,'w:header','360');$margin->setAttributeNS(APP_WORD_NS,'w:footer','200');
+            } else {
+                // Keep compact header clearance on Pages 7 & 8 so Section 2 fits in 2 pages cleanly
+                $margin->setAttributeNS(APP_WORD_NS,'w:top','360');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','180');
+                $margin->setAttributeNS(APP_WORD_NS,'w:header','360');$margin->setAttributeNS(APP_WORD_NS,'w:footer','288');
             }
         }
         $values=[];
@@ -338,12 +360,16 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             }
         }
         $body=$doc->getElementsByTagNameNS(APP_WORD_NS,'body')->item(0);$paragraphs=app_children($body,'p');
-        $foundWages=false;$foundSignature=false;$sigSlotParagraph=null;
+        $foundWages=false;$foundSignature=false;$sigSlotParagraph=null;$wagesParagraph=null;$declParagraph=null;
         foreach($paragraphs as$i=>$p){$text=app_doc_text($p);
             if(str_contains($text,'Last Drawn Wages:')&&str_contains($text,'Expected Wages:')){
                 // One underscore in the expected-wage slot is split into its own run.
                 foreach($p->getElementsByTagNameNS(APP_WORD_NS,'t')as$t)if($t->textContent==='Wages: _')$t->textContent='Wages: ';
                 app_fill_slots($p,[$data['last_drawn_wages'],$data['expected_wages']]);$foundWages=true;
+                $wagesParagraph=$p;
+            }
+            if(trim($text)==='DECLARATION'&&!$declParagraph){
+                $declParagraph=$p;
             }
             if(str_contains($text,'RECEIVED BY')){
                 $foundSignature=true;
@@ -351,6 +377,29 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             }
         }
         if(!$foundWages||!$foundSignature)throw new RuntimeException('Missing wage/signature slots.');
+        // Replace the 30 manual blank Enter paragraphs between Table 9 and Last Drawn Wages with one deterministic Page 8 break.
+        if($wagesParagraph){
+            for($n=$tables[9]->nextSibling;$n&&$n!==$wagesParagraph;$n=$next){
+                $next=$n->nextSibling;
+                if($n->nodeType===XML_ELEMENT_NODE&&$n->localName==='p'&&trim($n->textContent)==='')$body->removeChild($n);
+            }
+            app_insert_page_break($doc,$body,$wagesParagraph);
+        }
+        // Keep Page 8 bank + declaration + signature together by collapsing duplicate empty spacers before DECLARATION.
+        if($wagesParagraph&&$declParagraph){
+            $prevEmpty=false;
+            for($n=$wagesParagraph->nextSibling;$n&&$n!==$declParagraph;$n=$next){
+                $next=$n->nextSibling;
+                $isEmpty=($n->nodeType===XML_ELEMENT_NODE&&$n->localName==='p'&&trim($n->textContent)==='');
+                if($isEmpty){
+                    if($prevEmpty)$body->removeChild($n);
+                    else app_compact_spacer($doc,$n);
+                    $prevEmpty=true;
+                } else {
+                    $prevEmpty=false;
+                }
+            }
+        }
         // Format Table 5 across Pages 3 and 4: utilize unused bottom space on Page 4 with 9pt text and comfortable 340 dxa row height
         $isPage4=false;
         foreach(app_children($tables[5],'tr')as$row){
@@ -399,14 +448,14 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                 }
             }
         }
-        // Format Table 6 onto Page 5 with comfortable row heights and clean cell spacing so multi-line course labels are fully visible
+        // Format Table 6 onto Page 5 with compact row heights so all 28+ courses stay on Page 5 cleanly
         foreach(app_children($tables[6],'tr')as$row){
             $txt=app_doc_text($row);
             $isMulti=str_contains($txt,'BRIDGE RESOURCE')||str_contains($txt,'BRIDGE TEAM')||str_contains($txt,'ENGINE ROOM')||str_contains($txt,'HIGH VOLTAGE')||str_contains($txt,'RATING FORMING')||str_contains($txt,'LEADERSHIP')||str_contains($txt,'SECURITY AWARENESS')||str_contains($txt,'RADAR NAVIGATION');
             $trPr=app_children($row,'trPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:trPr');
             if(!$trPr->parentNode)$row->insertBefore($trPr,$row->firstChild);
             $trH=app_children($trPr,'trHeight')[0]??$doc->createElementNS(APP_WORD_NS,'w:trHeight');
-            $trH->setAttributeNS(APP_WORD_NS,'w:val',$isMulti?'460':'320');$trH->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');
+            $trH->setAttributeNS(APP_WORD_NS,'w:val',$isMulti?'380':'260');$trH->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');
             if(!$trH->parentNode)$trPr->appendChild($trH);
             foreach(app_children($row,'tc')as$tc){
                 $tcPr=app_children($tc,'tcPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcPr');
@@ -418,8 +467,8 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                     $pPr=app_children($p,'pPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:pPr');
                     if(!$pPr->parentNode)$p->insertBefore($pPr,$p->firstChild);
                     $sp=app_children($pPr,'spacing')[0]??$doc->createElementNS(APP_WORD_NS,'w:spacing');
-                    $sp->setAttributeNS(APP_WORD_NS,'w:before','20');$sp->setAttributeNS(APP_WORD_NS,'w:after','20');
-                    $sp->setAttributeNS(APP_WORD_NS,'w:line','220');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');
+                    $sp->setAttributeNS(APP_WORD_NS,'w:before','10');$sp->setAttributeNS(APP_WORD_NS,'w:after','10');
+                    $sp->setAttributeNS(APP_WORD_NS,'w:line','210');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');
                     if(!$sp->parentNode)$pPr->appendChild($sp);
                     $rPr=app_children($pPr,'rPr')[0]??null;
                     if($rPr){
