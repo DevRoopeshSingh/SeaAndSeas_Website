@@ -16,6 +16,7 @@
   let isCompleted = false;
   let photoVerified = false;
   let signatureVerified = false;
+  let cvInvalidAttempt = false;
   let currentSigPad = null;
   let appSettings = {
     enable_applicant_photo: false,
@@ -232,9 +233,137 @@
     });
   }
 
+  function validateCvSelection(file) {
+    if (!file) {
+      return { ok: false, reason: cvInvalidAttempt ? 'invalid' : 'missing' };
+    }
+    const tooBig = file.size > 10 * 1024 * 1024;
+    const badExt = !/\.(pdf|doc|docx)$/i.test(file.name);
+    if (tooBig || badExt) {
+      return { ok: false, reason: 'invalid' };
+    }
+    return { ok: true };
+  }
+
+  function validateStep8(currentContainer) {
+    const checklist = [];
+    const checkedKeys = new Set();
+    let firstTarget = null;
+    let firstFocus = null;
+    let fieldCount = 0;
+    let firstSchemaMsg = '';
+
+    const recordTarget = (visualEl, focusEl) => {
+      if (!firstTarget && visualEl) firstTarget = visualEl;
+      if (!firstFocus && focusEl && focusEl.type !== 'hidden') firstFocus = focusEl;
+    };
+
+    const labelFor = (input, key) => {
+      if (key === 'declaration_truth') return 'True & Accurate Disclosure consent';
+      if (key === 'declaration_social_media') return 'Social Media & Grievance consent';
+      if (key === 'declaration_zero_fee') return 'Confirmation of Zero Fees consent';
+      const inputId = input?.id || input?.getAttribute?.('id');
+      const lbl = inputId ? document.querySelector(`label[for="${inputId}"]`) : null;
+      if (lbl) return lbl.textContent.replace(/\s*\*\s*$/, '').replace(/\s+/g, ' ').trim();
+      return schema?.fields?.[key]?.label || key.replaceAll('_', ' ');
+    };
+
+    if (schema) {
+      const errors = ApplicationValidation.validate(collectData(), schema, 8);
+      for (const [key, msg] of Object.entries(errors)) {
+        if (key === 'cv_file') continue;
+        const input = form.querySelector(`[name="${key}"]`);
+        checkedKeys.add(key);
+        fieldCount++;
+        if (!firstSchemaMsg) firstSchemaMsg = msg;
+        if (input) {
+          input.classList.add('field-invalid');
+          input.setAttribute('aria-invalid', 'true');
+          recordTarget(input, input);
+        }
+        checklist.push(labelFor(input, key));
+      }
+    }
+
+    if (currentContainer) {
+      currentContainer.querySelectorAll('input[required], select[required], textarea[required]').forEach((input) => {
+        if (input.name === 'cv_file' || input.id === 'cvFile' || (input.name && checkedKeys.has(input.name))) return;
+        const ok = input.type === 'checkbox'
+          ? input.checked
+          : Boolean(input.value.trim() && input.checkValidity());
+        if (!ok) {
+          fieldCount++;
+          input.classList.add('field-invalid');
+          input.setAttribute('aria-invalid', 'true');
+          recordTarget(input, input);
+          checklist.push(labelFor(input, input.name || input.id));
+        }
+      });
+    }
+
+    // Check CV upload
+    const cvFileInput = document.getElementById('cvFile');
+    const fileDropBox = document.getElementById('fileDropBox');
+    const cvCheck = validateCvSelection(cvFileInput?.files && cvFileInput.files[0]);
+    const cvMissingOrInvalid = !cvCheck.ok;
+    if (cvMissingOrInvalid) {
+      (fileDropBox || cvFileInput)?.classList.add('field-invalid');
+      cvFileInput?.setAttribute('aria-invalid', 'true');
+      checklist.push(cvCheck.reason === 'invalid' ? 'Valid CV / Resume (PDF, DOC, or DOCX up to 10 MB)' : 'CV / Resume file');
+      recordTarget(fileDropBox || cvFileInput, cvFileInput);
+    }
+
+    // Check official signature when enabled
+    let sigMissing = false;
+    if (appSettings.enable_applicant_signature) {
+      const sigCard = document.getElementById('signatureCard');
+      const sigDataInput = document.getElementById('signatureData');
+      const sigData = sigDataInput?.value?.trim();
+      if (!signatureVerified || !sigData) {
+        sigMissing = true;
+        sigCard?.classList.add('field-invalid');
+        sigDataInput?.setAttribute('aria-invalid', 'true');
+        checklist.push('Signature not verified');
+        const sigFocus = document.getElementById('tabDrawSig') || document.getElementById('signatureFile');
+        recordTarget(sigCard, sigFocus);
+      }
+    }
+
+    if (fieldCount === 0 && !cvMissingOrInvalid && !sigMissing) {
+      hideAlert();
+      return true;
+    }
+
+    let message;
+    if (fieldCount === 0 && cvMissingOrInvalid && !sigMissing) {
+      message = cvCheck.reason === 'invalid'
+        ? 'Unsupported CV format or file exceeds 10 MB. Please upload a PDF, DOC, or DOCX file up to 10 MB.'
+        : 'Please upload your CV / Resume (PDF, DOC, or DOCX, max 10 MB) before submitting Form RPS 01-A.';
+    } else if (fieldCount === 0 && !cvMissingOrInvalid && sigMissing) {
+      message = 'Please draw and verify your signature in the signature box before submitting Form RPS 01-A.';
+    } else if (checklist.length > 1 || cvMissingOrInvalid || sigMissing) {
+      message = `Submission stopped: please attach your CV/Resume, verify your signature, and complete all required (*) fields marked below.\nMissing: ${checklist.join('; ')}`;
+    } else {
+      message = firstSchemaMsg || '⚠️ Please complete all required (*) fields marked below.';
+    }
+
+    showAlert(message, 'error');
+    if (firstTarget && typeof firstTarget.scrollIntoView === 'function') {
+      firstTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (firstFocus && typeof firstFocus.focus === 'function') {
+      firstFocus.focus();
+    }
+    return false;
+  }
+
   function validateStep(stepIndex) {
     const currentContainer = document.querySelector(`.step-content[data-step="${stepIndex}"]`);
     clearStepValidationMarks(currentContainer);
+
+    if (stepIndex === 8) {
+      return validateStep8(currentContainer);
+    }
 
     if (schema) {
       const errors = ApplicationValidation.validate(collectData(), schema, stepIndex);
@@ -251,18 +380,6 @@
         photoInput.setAttribute('aria-invalid', 'true');
         showAlert('⚠️ Please upload an applicant passport photograph with a clearly visible human face before proceeding to Step 2.', 'error');
         photoCard?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        return false;
-      }
-    }
-
-    // Step 8: Strict Signature Verification (when enabled)
-    if (appSettings.enable_applicant_signature && stepIndex === 8) {
-      const sigData = document.getElementById('signatureData')?.value?.trim();
-      if (!signatureVerified || !sigData) {
-        const sigCard = document.getElementById('signatureCard');
-        sigCard?.classList.add('field-invalid');
-        showAlert('⚠️ An official seafarer signature is required to execute Form RPS 01-A. Please draw or upload your signature.', 'error');
-        sigCard?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return false;
       }
     }
@@ -629,6 +746,7 @@
         if (sigMsg) sigMsg.textContent = 'Signature required to execute Form RPS 01-A declaration.';
 
         // Reset CV dropzone UI
+        cvInvalidAttempt = false;
         const cvFileInput = document.getElementById('cvFile');
         if (cvFileInput && typeof cvFileInput.setCustomValidity === 'function') cvFileInput.setCustomValidity('');
         const fileDropBox = document.getElementById('fileDropBox');
@@ -699,28 +817,39 @@
       function updateFileNameDisplay() {
         const file = cvFileInput.files && cvFileInput.files[0];
         if (!file) {
+          cvInvalidAttempt = false;
           fileNameDisplay.textContent = 'Click or drag & drop your CV (PDF/DOCX)';
           fileDropBox.classList.remove('has-file', 'field-invalid');
-          cvFileInput.setCustomValidity('');
+          cvFileInput.removeAttribute('aria-invalid');
+          if (typeof cvFileInput.setCustomValidity === 'function') cvFileInput.setCustomValidity('');
           return;
         }
-        const tooBig = file.size > 10 * 1024 * 1024;
-        const badExt = !/\.(pdf|doc|docx)$/i.test(file.name);
-        if (tooBig || badExt) {
+        const cvCheck = validateCvSelection(file);
+        if (!cvCheck.ok) {
+          const tooBig = file.size > 10 * 1024 * 1024;
+          cvInvalidAttempt = true;
           cvFileInput.value = '';
           fileDropBox.classList.remove('has-file');
           fileDropBox.classList.add('field-invalid');
-          cvFileInput.setCustomValidity('Choose a PDF, DOC or DOCX up to 10 MB.');
+          cvFileInput.setAttribute('aria-invalid', 'true');
+          if (typeof cvFileInput.setCustomValidity === 'function') {
+            cvFileInput.setCustomValidity('Unsupported CV format or file exceeds 10 MB. Please upload a PDF, DOC, or DOCX file up to 10 MB.');
+          }
           fileNameDisplay.textContent = tooBig
             ? `File too large (${(file.size / (1024 * 1024)).toFixed(1)} MB) — max 10 MB PDF/DOC/DOCX`
             : 'Invalid format — choose a PDF, DOC, or DOCX file';
+          showAlert('Unsupported CV format or file exceeds 10 MB. Please upload a PDF, DOC, or DOCX file up to 10 MB.', 'error');
+          fileDropBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
           return;
         }
+        cvInvalidAttempt = false;
         const sizeKb = Math.round(file.size / 1024);
         fileNameDisplay.textContent = `✓ ${file.name} (${sizeKb} KB)`;
-        cvFileInput.setCustomValidity('');
+        if (typeof cvFileInput.setCustomValidity === 'function') cvFileInput.setCustomValidity('');
+        cvFileInput.removeAttribute('aria-invalid');
         fileDropBox.classList.remove('field-invalid');
         fileDropBox.classList.add('has-file');
+        hideAlert();
       }
     }
   }
@@ -1102,52 +1231,27 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (isSubmitting || isCompleted || !schema) return;
-      for (let step = 1; step <= TOTAL_STEPS; step++) {
+      for (let step = 1; step < TOTAL_STEPS; step++) {
         const errors = ApplicationValidation.validate(collectData(), schema, step);
         if (Object.keys(errors).length) { showStep(step); displayErrors(errors); return; }
-      }
-
-      // Final Step Validation
-      if (!validateStep(currentStep)) {
-        return;
-      }
-
-      // Check required declarations
-      const decl1 = document.getElementById('declTruth');
-      const decl2 = document.getElementById('declSocial');
-      const decl3 = document.getElementById('declZeroFee');
-
-      if (!decl1?.checked || !decl2?.checked || !decl3?.checked) {
-        showAlert('⚠️ You must accept all declarations and affirm the zero-recruitment fee policy before submitting.', 'error');
-        return;
-      }
-
-      // Check CV Attachment
-      const cvFileInput = document.getElementById('cvFile');
-      if (!cvFileInput || !cvFileInput.files || cvFileInput.files.length === 0) {
-        showAlert('⚠️ Please attach your Curriculum Vitae (CV) in Step 8 before submitting.', 'error');
-        showStep(8);
-        return;
       }
 
       // Check Photo Verification before final submit (fail closed when enabled)
       if (appSettings.enable_applicant_photo) {
         const photoInput = document.getElementById('applicantPhoto');
         if (photoInput && (!photoInput.files || photoInput.files.length === 0 || !photoVerified)) {
+          const photoCard = document.getElementById('photoUploadCard');
           showStep(1);
+          photoCard?.classList.add('field-invalid');
+          photoCard?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           showAlert('⚠️ Please upload an applicant passport photograph with a clearly visible human face before submitting.', 'error');
           return;
         }
       }
 
-      // Check Signature Verification before final submit (fail closed when enabled)
-      if (appSettings.enable_applicant_signature) {
-        const sigData = document.getElementById('signatureData')?.value?.trim();
-        if (!signatureVerified || !sigData) {
-          showStep(8);
-          showAlert('⚠️ An official seafarer signature is required. Please draw or upload your signature before submitting.', 'error');
-          return;
-        }
+      if (!validateStep(TOTAL_STEPS)) {
+        if (currentStep !== TOTAL_STEPS) showStep(TOTAL_STEPS);
+        return;
       }
 
       // Disable Submit Button & Show Spinner

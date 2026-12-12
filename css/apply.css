@@ -1289,6 +1289,14 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
   background: #f0fdf4 !important;
 }
 
+.apply-container .file-upload-box.field-invalid,
+.apply-card .file-upload-box.field-invalid {
+  border-color: #dc2626 !important;
+  border-style: dashed !important;
+  background: #fef2f2 !important;
+  box-shadow: 0 0 0 1px #dc2626, 0 4px 16px rgba(220, 38, 38, 0.12) !important;
+}
+
 .apply-container .file-upload-box span,
 .apply-card .file-upload-box span {
   font-family: 'Inter', -apple-system, sans-serif !important;

@@ -74,7 +74,7 @@ function browser() {
         for(const child of Array.from(fragment.childNodes)){const copy=document.importNode(child,true);node.appendChild(copy);if(copy.nodeType===1){decorate(copy);descendants(copy).forEach(decorate);}}
       }}
     });
-    let value = node.getAttribute('value') || '';
+    let value = node.getAttribute('value') || ((node.tagName?.toLowerCase()==='input' && node.getAttribute('type')==='checkbox') ? 'on' : '');
     const selected = () => Array.from(node.getElementsByTagName('option')).find(option=>option.hasAttribute('selected')) || node.getElementsByTagName('option')[0];
     if (node.tagName?.toLowerCase()==='select') value = selected()?.getAttribute('value') || '';
     Object.defineProperty(node,'value',{get:()=>value,set:next=>{
@@ -126,7 +126,7 @@ function browser() {
   }
   const window = {scrollTo:()=>{},print:()=>{}};
   const context = vm.createContext({document,window,ApplicationValidation:Validation,sessionStorage,localStorage:{removeItem:()=>{}},crypto:{randomUUID:()=> 'test-submission-key-12345678901234567890'},FormData,Date,console,confirm:()=>true,setTimeout:()=>++timers,clearTimeout:id=>{if(id)clearedTimers.push(id);}});
-  const source = fs.readFileSync(path.join(root,'js/apply.js'),'utf8').replace(/\n\}\)\(\);\s*$/, '\nwindow.testApplication = {restoreDraft, collectData, validateStep, navigateToStep, showStep, checkConditionalReveals, initStepNavigation, initFieldListeners, addFamilyRow, reindexTable, calculateSeaTimeForRow, renderSuccessView, scheduleAutosave, saveDraft, getCurrentStep: () => currentStep, setSchema: value => {schema=value;}};\n})();');
+  const source = fs.readFileSync(path.join(root,'js/apply.js'),'utf8').replace(/\n\}\)\(\);\s*$/, '\nwindow.testApplication = {restoreDraft, collectData, validateStep, navigateToStep, showStep, checkConditionalReveals, initStepNavigation, initFieldListeners, addFamilyRow, reindexTable, calculateSeaTimeForRow, renderSuccessView, scheduleAutosave, saveDraft, getCurrentStep: () => currentStep, setSchema: value => {schema=value;}, setAppSettings: value => {appSettings={...appSettings,...value};}};\n})();');
   vm.runInContext(source,context,{filename:'js/apply.js'});
   window.testApplication.setSchema(schema);
   return {document,app:window.testApplication,stored,sessionStorage,events,clearedTimers,get saves(){return saves;},get timers(){return timers;}};
@@ -295,6 +295,64 @@ check('SignaturePad supports silent init, undo(), and returns strokeCount/inkPer
   assert.equal(pad.undo(),true);
   assert.equal(pad.hasDrawn,false);
   assert.equal(pad.undo(),false);
+});
+
+check('Step 4 enforces all Indian CDC sub-fields while Step 5 allows optional STCW blanks',()=>{
+  const cdcErrors=Validation.validate({indos_number:'09NL1234',cdc_indian_no:'MUM-123456'},schema,4);
+  for(const k of['cdc_indian_doi','cdc_indian_doe','cdc_indian_poi'])assert.ok(cdcErrors[k],k);
+  assert.deepEqual(Validation.validate({},schema,5),{});
+});
+
+check('Step 8 surfaces specific CV, signature, and multi-blocker checklist messages',()=>{
+  const page=browser();
+  page.app.initFieldListeners();
+  for(const[name,spec]of Object.entries(schema.fields)){
+    if(spec.step!==8||!spec.required)continue;
+    const c=page.document.querySelector(`[name="${name}"]`);
+    if(!c)continue;
+    if(c.type==='checkbox')c.checked=true;
+    else if(spec.enum)c.value=spec.enum[0];
+    else if(spec.type==='date')c.value='2025-01-01';
+    else if(spec.type==='ifsc'||spec.type==='bank_code')c.value='SBIN0001234';
+    else if(spec.type==='account')c.value='123456789012';
+    else c.value='Valid Value';
+  }
+  const fullName=page.document.querySelector('[name="full_name"]');
+  const sigName=page.document.querySelector('[name="digital_signature_name"]');
+  fullName.value='Arjun Nair';
+  sigName.value='Arjun Nair';
+
+  const cvInput=page.document.getElementById('cvFile');
+  const dropBox=page.document.getElementById('fileDropBox');
+  const alertBox=page.document.getElementById('appAlertBox');
+
+  // 1. Missing CV only
+  assert.equal(page.app.validateStep(8),false);
+  assert.ok(dropBox.className.includes('field-invalid'));
+  assert.match(alertBox.textContent,/Please upload your CV \/ Resume \(PDF, DOC, or DOCX, max 10 MB\) before submitting Form RPS 01-A\./);
+
+  // 2. Invalid CV type triggers immediate unsupported-format guidance
+  cvInput.files=[{name:'resume.txt',size:1024}];
+  page.events.get(cvInput).change[0]({});
+  assert.match(alertBox.textContent,/Unsupported CV format or file exceeds 10 MB/);
+  assert.equal(page.app.validateStep(8),false);
+  assert.match(alertBox.textContent,/Unsupported CV format or file exceeds 10 MB/);
+
+  // 3. Valid CV attached, signature enabled & unverified
+  cvInput.files=[{name:'resume.pdf',size:20480}];
+  page.events.get(cvInput).change[0]({});
+  page.app.setAppSettings({enable_applicant_signature:true});
+  assert.equal(page.app.validateStep(8),false);
+  assert.ok(page.document.getElementById('signatureCard').className.includes('field-invalid'));
+  assert.match(alertBox.textContent,/Please draw and verify your signature in the signature box before submitting Form RPS 01-A\./);
+
+  // 4. Multiple incomplete items: combined fallback + checklist
+  cvInput.files=[];
+  page.events.get(cvInput).change[0]({});
+  sigName.value='';
+  assert.equal(page.app.validateStep(8),false);
+  assert.match(alertBox.textContent,/Submission stopped: please attach your CV\/Resume, verify your signature, and complete all required \(\*\) fields marked below\./);
+  assert.match(alertBox.textContent,/Missing:.*CV \/ Resume file.*Signature not verified/s);
 });
 
 (async()=>{

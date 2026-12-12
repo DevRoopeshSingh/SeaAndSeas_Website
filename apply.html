@@ -908,11 +908,11 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><b>Indian CDC</b> <span class="req">*</span></td>
+                    <td><b>Indian CDC</b> <span class="req">*</span><br><small style="color:var(--fog);font-weight:400;">All fields required</small></td>
                     <td><input type="text" name="cdc_indian_no" placeholder="Indian CDC No." aria-label="Indian CDC Number" autocomplete="off" required></td>
-                    <td><input type="date" name="cdc_indian_doi" aria-label="Indian CDC Date of Issue"></td>
-                    <td><input type="date" name="cdc_indian_doe" aria-label="Indian CDC Date of Expiry"></td>
-                    <td><input type="text" name="cdc_indian_poi" placeholder="e.g. Mumbai / Kolkata" aria-label="Indian CDC Place of Issue"></td>
+                    <td><input type="date" name="cdc_indian_doi" aria-label="Indian CDC Date of Issue" required></td>
+                    <td><input type="date" name="cdc_indian_doe" aria-label="Indian CDC Date of Expiry" required></td>
+                    <td><input type="text" name="cdc_indian_poi" placeholder="e.g. Mumbai / Kolkata" aria-label="Indian CDC Place of Issue" required></td>
                   </tr>
                   <tr>
                     <td>Panama CDC</td>
@@ -1154,13 +1154,13 @@
             <div class="step-header">
               <div>
                 <h2>Section 5: STCW Courses &amp; Maritime Certifications</h2>
-                <p>Mandatory STCW safety modules, refresher courses, Indian DG Shipping and other flag certifications.</p>
+                <p>Enter applicable STCW safety modules, refresher courses, Indian DG Shipping, and other flag certifications held for your rank (leave non-applicable modules blank).</p>
               </div>
               <span class="step-badge">Step 5 of 8</span>
             </div>
 
-            <!-- Mandatory STCW Modules -->
-            <div class="form-section-title">1. Key STCW &amp; Offshore Safety Modules</div>
+            <!-- Applicable STCW Modules -->
+            <div class="form-section-title">1. STCW &amp; Offshore Safety Modules (Fill All Applicable)</div>
             <div class="table-responsive">
               <table class="data-entry-table">
                 <thead>

@@ -1317,7 +1317,7 @@
       "step": 4,
       "type": "date",
       "max": 120,
-      "required": false,
+      "required": true,
       "db": "data.cdc_indian_doi",
       "cell": [
         5,
@@ -1331,7 +1331,7 @@
       "step": 4,
       "type": "date",
       "max": 120,
-      "required": false,
+      "required": true,
       "db": "data.cdc_indian_doe",
       "cell": [
         5,
@@ -1345,7 +1345,7 @@
       "step": 4,
       "type": "text",
       "max": 120,
-      "required": false,
+      "required": true,
       "db": "data.cdc_indian_poi",
       "cell": [
         5,
