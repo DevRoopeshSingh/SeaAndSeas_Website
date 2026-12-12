@@ -1,8 +1,11 @@
 <?php
 declare(strict_types=1);
 const APP_WORD_NS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+function app_children_ns(DOMNode $node,string $ns,string $name): array {
+    return array_values(array_filter(iterator_to_array($node->childNodes),fn($n)=>$n->namespaceURI===$ns && $n->localName===$name));
+}
 function app_children(DOMNode $node,string $name): array {
-    return array_values(array_filter(iterator_to_array($node->childNodes),fn($n)=>$n->namespaceURI===APP_WORD_NS && $n->localName===$name));
+    return app_children_ns($node,APP_WORD_NS,$name);
 }
 function app_doc_text(DOMNode $node): string {
     $out='';foreach($node->ownerDocument->getElementsByTagNameNS(APP_WORD_NS,'t') as $t){
@@ -83,8 +86,11 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             }
         }
         if($photoP){
-            foreach($photoP->getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing','positionV')as$pv){
-                foreach(app_children($pv,'posOffset')as$po)$po->textContent='0';
+            $wpNs='http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing';
+            $wpsNs='http://schemas.microsoft.com/office/word/2010/wordprocessingShape';
+            $relsNs='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+            foreach($photoP->getElementsByTagNameNS($wpNs,'positionV')as$pv){
+                foreach(app_children_ns($pv,$wpNs,'posOffset')as$po)$po->textContent='0';
             }
             foreach($photoP->getElementsByTagNameNS('urn:schemas-microsoft-com:vml','rect')as$rect){
                 $s=$rect->getAttribute('style');
@@ -111,6 +117,10 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                 $rPhoto->setAttribute('Type','http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');
                 $rPhoto->setAttribute('Target',$photoTarget);
                 $relsDoc->documentElement->appendChild($rPhoto);
+                // Zero textbox internal insets so the inline photo fits the box without clipping
+                foreach($photoP->getElementsByTagNameNS($wpsNs,'bodyPr')as$bodyPr){
+                    foreach(['lIns','rIns','tIns','bIns']as$ins)$bodyPr->setAttribute($ins,'0');
+                }
                 foreach($photoP->getElementsByTagName('txbxContent')as$tb){
                     $pList=app_children($tb,'p');$tbP=$pList[0]??null;
                     if(!$tbP){$tbP=$doc->createElementNS(APP_WORD_NS,'w:p');$tb->appendChild($tbP);}
@@ -118,6 +128,13 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                     $frag=$doc->createDocumentFragment();
                     $frag->appendXML('<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="1169670" cy="1286510"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="101" name="Applicant Photo"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="101" name="Applicant Photo"/><pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdPhoto"/><pic:stretch><a:fillRect/></pic:stretch></pic:blipFill><pic:spPr bwMode="auto"><a:xfrm><a:off x="0" y="0"/><a:ext cx="1169670" cy="1286510"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>');
                     $tbP->appendChild($frag);
+                }
+                // Update mc:Fallback image reference from blank rId6 placeholder to rIdPhoto
+                foreach($photoP->getElementsByTagNameNS('http://schemas.openxmlformats.org/markup-compatibility/2006','Fallback')as$fb){
+                    foreach($fb->getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/main','blip')as$blip){
+                        $blip->setAttributeNS($relsNs,'r:embed','rIdPhoto');
+                    }
+                    foreach($fb->getElementsByTagNameNS($wpNs,'docPr')as$docPr)$docPr->setAttribute('name','Applicant Photo');
                 }
             }
         }
@@ -174,6 +191,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             foreach($t7ColWidths as$cIdx=>$wVal){
                 if(isset($gridCols[$cIdx]))$gridCols[$cIdx]->setAttributeNS(APP_WORD_NS,'w:w',(string)$wVal);
             }
+            foreach(app_children($t7Grid,'tblGridChange')as$gc)$gc->parentNode->removeChild($gc);
         }
         $t7Headers=[
             ['S.No.'],
@@ -272,9 +290,10 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
         foreach($doc->getElementsByTagNameNS(APP_WORD_NS,'sectPr')as$i=>$section){
             $size=app_children($section,'pgSz')[0]??null;
             if($size?->getAttributeNS(APP_WORD_NS,'orient')==='landscape'){
-                $margin=app_children($section,'pgMar')[0];$margin->setAttributeNS(APP_WORD_NS,'w:top','720');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','480');
+                $margin=app_children($section,'pgMar')[0];$margin->setAttributeNS(APP_WORD_NS,'w:top','480');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','360');
             } else if($i===0){
-                $margin=app_children($section,'pgMar')[0];$margin->setAttributeNS(APP_WORD_NS,'w:top','360');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','360');$margin->setAttributeNS(APP_WORD_NS,'w:header','360');$margin->setAttributeNS(APP_WORD_NS,'w:footer','200');
+                // Preserve template header clearance (header1.xml logo height) while keeping compact bottom room
+                $margin=app_children($section,'pgMar')[0];$margin->setAttributeNS(APP_WORD_NS,'w:top','634');$margin->setAttributeNS(APP_WORD_NS,'w:bottom','600');$margin->setAttributeNS(APP_WORD_NS,'w:header','720');$margin->setAttributeNS(APP_WORD_NS,'w:footer','288');
             }
         }
         $values=[];
@@ -319,7 +338,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             }
         }
         $body=$doc->getElementsByTagNameNS(APP_WORD_NS,'body')->item(0);$paragraphs=app_children($body,'p');
-        $foundWages=false;$foundSignature=false;
+        $foundWages=false;$foundSignature=false;$sigSlotParagraph=null;
         foreach($paragraphs as$i=>$p){$text=app_doc_text($p);
             if(str_contains($text,'Last Drawn Wages:')&&str_contains($text,'Expected Wages:')){
                 // One underscore in the expected-wage slot is split into its own run.
@@ -328,6 +347,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             }
             if(str_contains($text,'RECEIVED BY')){
                 $foundSignature=true;
+                $sigSlotParagraph=$paragraphs[$i-1]??$p;
             }
         }
         if(!$foundWages||!$foundSignature)throw new RuntimeException('Missing wage/signature slots.');
@@ -416,7 +436,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                 }
             }
         }
-        if($signaturePath&&is_file($signaturePath)&&$relsDoc){
+        if($signaturePath&&is_file($signaturePath)&&$relsDoc&&$sigSlotParagraph){
             $sigTarget='media/applicant_signature.png';
             $zip->addFromString('word/'.$sigTarget,file_get_contents($signaturePath));
             $rSig=$relsDoc->createElement('Relationship');
@@ -424,6 +444,19 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             $rSig->setAttribute('Type','http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');
             $rSig->setAttribute('Target',$sigTarget);
             $relsDoc->documentElement->appendChild($rSig);
+
+            // Compute proportional signature dimensions inside max 1.70in x 0.42in box above "SIGNED BY CREW"
+            $maxSigW=1554480;$maxSigH=384048;
+            $sigInfo=@getimagesize($signaturePath);
+            $sigW=$maxSigW;$sigH=$maxSigH;
+            if($sigInfo&&$sigInfo[0]>0&&$sigInfo[1]>0){
+                $ratio=$sigInfo[0]/$sigInfo[1];
+                if($ratio>=($maxSigW/$maxSigH)){$sigH=(int)round($maxSigW/$ratio);}
+                else{$sigW=(int)round($maxSigH*$ratio);}
+            }
+            $sigFrag=$doc->createDocumentFragment();
+            $sigFrag->appendXML('<w:r xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251659264" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="column"><wp:posOffset>5150000</wp:posOffset></wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>-114300</wp:posOffset></wp:positionV><wp:extent cx="'.$sigW.'" cy="'.$sigH.'"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="102" name="Applicant Signature"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="102" name="Applicant Signature"/><pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdSignature"/><pic:stretch><a:fillRect/></pic:stretch></pic:blipFill><pic:spPr bwMode="auto"><a:xfrm><a:off x="0" y="0"/><a:ext cx="'.$sigW.'" cy="'.$sigH.'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>');
+            $sigSlotParagraph->appendChild($sigFrag);
         }
         if($relsDoc){
             $zip->addFromString('word/_rels/document.xml.rels',$relsDoc->saveXML());

@@ -102,9 +102,16 @@ async function main(){
  check('Submission with applicant photo and digital signature succeeds',()=>{assert.equal(withMedia.status,200);assert.equal(withMedia.body.success,true);});
  const mediaDocResp=await fetch('http://127.0.0.1:'+port+withMedia.body.downloadUrl);
  const mediaZip=await Zip.loadAsync(Buffer.from(await mediaDocResp.arrayBuffer()));
+ const mediaXml=await mediaZip.file('word/document.xml').async('string');
+ const mediaRelsXml=await mediaZip.file('word/_rels/document.xml.rels').async('string');
  check('DOCX embeds applicant photo and signature media',()=>{
    assert.ok(mediaZip.file('word/media/applicant_photo.jpg'));
    assert.ok(mediaZip.file('word/media/applicant_signature.png'));
+   assert.ok(mediaRelsXml.includes('Id="rIdPhoto"'));
+   assert.ok(mediaRelsXml.includes('Id="rIdSignature"'));
+   assert.equal((mediaXml.match(/rIdPhoto/g)||[]).length,2);
+   assert.ok(mediaXml.includes('rIdSignature'));
+   assert.ok(!mediaXml.includes('<wp:posOffset>128905</wp:posOffset>'));
  });
  // Seed fictional completed records directly so pagination regressions do not consume the applicant rate limit.
  const fixtureStatuses=[...Array(52).fill('submitted'),...Array(4).fill('under_review'),...Array(3).fill('shortlisted'),'rejected'];
