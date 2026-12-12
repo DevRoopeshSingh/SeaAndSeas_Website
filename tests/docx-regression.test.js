@@ -135,6 +135,9 @@ async function main(){
   const tbl6Rows=children(nodes[tbl6Idx],'tr');
   const tbl6Height=tbl6Rows.reduce((s,r)=>{const h=r.getElementsByTagNameNS(wordNamespace,'trHeight')[0];return s+(h?parseInt(h.getAttributeNS(wordNamespace,'val')||'0',10):260);},0);
   assert.ok(tbl6Height<=9000,'Table 6 height too tall: '+tbl6Height);
+  const allTbls=Array.from(body.childNodes).filter(n=>n.localName==='tbl');
+  const page2Height=[2,3,4].reduce((sum,ti)=>sum+children(allTbls[ti],'tr').reduce((rs,r)=>{const h=r.getElementsByTagNameNS(wordNamespace,'trHeight')[0];return rs+(h?parseInt(h.getAttributeNS(wordNamespace,'val')||'0',10):240);},0),0);
+  assert.ok(page2Height<=9600,'Page 2 combined Tables 2-4 height too tall: '+page2Height);
  });
  console.log('\n'+passes+' DOCX regression checks passed.');
 }

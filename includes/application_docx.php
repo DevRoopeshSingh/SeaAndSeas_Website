@@ -56,6 +56,38 @@ function app_compact_spacer(DOMDocument $doc,DOMNode $p): void {
     $sp->setAttributeNS(APP_WORD_NS,'w:line','100');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','exact');
     if(!$sp->parentNode)$pPr->appendChild($sp);
 }
+function app_compact_table_rows(DOMDocument $doc,DOMNode $table,callable $heightForRow): void {
+    foreach(app_children($table,'tr')as$ri=>$row){
+        $trPr=app_children($row,'trPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:trPr');
+        if(!$trPr->parentNode)$row->insertBefore($trPr,$row->firstChild);
+        $trH=app_children($trPr,'trHeight')[0]??$doc->createElementNS(APP_WORD_NS,'w:trHeight');
+        if(!$trH->parentNode)$trPr->appendChild($trH);
+        $trH->setAttributeNS(APP_WORD_NS,'w:val',(string)$heightForRow($ri));
+        $trH->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');
+        foreach(app_children($row,'tc')as$tc){
+            $tcPr=app_children($tc,'tcPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcPr');
+            if(!$tcPr->parentNode)$tc->insertBefore($tcPr,$tc->firstChild);
+            $va=app_children($tcPr,'vAlign')[0]??$doc->createElementNS(APP_WORD_NS,'w:vAlign');
+            $va->setAttributeNS(APP_WORD_NS,'w:val','center');
+            if(!$va->parentNode)$tcPr->appendChild($va);
+            $tcMar=app_children($tcPr,'tcMar')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcMar');
+            if(!$tcMar->parentNode)$tcPr->appendChild($tcMar);
+            foreach(['top'=>15,'bottom'=>15,'left'=>40,'right'=>40]as$side=>$val){
+                $m=app_children($tcMar,$side)[0]??$doc->createElementNS(APP_WORD_NS,'w:'.$side);
+                $m->setAttributeNS(APP_WORD_NS,'w:w',(string)$val);$m->setAttributeNS(APP_WORD_NS,'w:type','dxa');
+                if(!$m->parentNode)$tcMar->appendChild($m);
+            }
+            foreach(app_children($tc,'p')as$p){
+                $pPr=app_children($p,'pPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:pPr');
+                if(!$pPr->parentNode)$p->insertBefore($pPr,$p->firstChild);
+                $sp=app_children($pPr,'spacing')[0]??$doc->createElementNS(APP_WORD_NS,'w:spacing');
+                $sp->setAttributeNS(APP_WORD_NS,'w:before','0');$sp->setAttributeNS(APP_WORD_NS,'w:after','0');
+                $sp->setAttributeNS(APP_WORD_NS,'w:line','210');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');
+                if(!$sp->parentNode)$pPr->appendChild($sp);
+            }
+        }
+    }
+}
 function app_fill_slots(DOMNode $paragraph,array $values): void {
     $slot=0;
     foreach($paragraph->getElementsByTagNameNS(APP_WORD_NS,'t')as$t){
@@ -165,26 +197,10 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
         for($n=$tables[1]->nextSibling;$n&&$n!==$tables[2];$n=$next){$next=$n->nextSibling;$body->removeChild($n);}
         app_insert_page_break($doc,$body,$tables[2]);
         for($n=$tables[2]->nextSibling;$n&&$n!==$tables[4];$n=$n->nextSibling)app_compact_spacer($doc,$n);
-        // Page 2: Tables 2, 3, 4. Ensure Medical History and Travel Documents utilize available space cleanly.
-        $t2Rows=app_children($tables[2],'tr');
-        if(isset($t2Rows[6]))foreach(app_children($t2Rows[6],'trPr')as$tp)foreach(app_children($tp,'trHeight')as$th){$th->setAttributeNS(APP_WORD_NS,'w:val','580');$th->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');}
-        if(isset($t2Rows[11]))foreach(app_children($t2Rows[11],'trPr')as$tp)foreach(app_children($tp,'trHeight')as$th){$th->setAttributeNS(APP_WORD_NS,'w:val','340');$th->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');}
-        foreach(app_children($tables[3],'tr')as$row){
-            $trPr=app_children($row,'trPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:trPr');
-            if(!$trPr->parentNode)$row->insertBefore($trPr,$row->firstChild);
-            $trH=app_children($trPr,'trHeight')[0]??$doc->createElementNS(APP_WORD_NS,'w:trHeight');
-            if(!$trH->parentNode)$trPr->appendChild($trH);
-            $val=(int)$trH->getAttributeNS(APP_WORD_NS,'val');
-            if($val<320)$trH->setAttributeNS(APP_WORD_NS,'w:val','320');
-            $trH->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');
-            foreach(app_children($row,'tc')as$tc){
-                $tcPr=app_children($tc,'tcPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcPr');
-                if(!$tcPr->parentNode)$tc->insertBefore($tcPr,$tc->firstChild);
-                $va=app_children($tcPr,'vAlign')[0]??$doc->createElementNS(APP_WORD_NS,'w:vAlign');
-                $va->setAttributeNS(APP_WORD_NS,'w:val','center');
-                if(!$va->parentNode)$tcPr->appendChild($va);
-            }
-        }
+        // Page 2: Tables 2, 3, 4. Compact empty row heights and vertical cell padding so Page 2 never spills onto Page 3.
+        app_compact_table_rows($doc,$tables[2],fn(int $ri)=>match($ri){5=>420,6=>440,11=>270,default=>240});
+        app_compact_table_rows($doc,$tables[3],fn(int $ri)=>$ri===0?300:250);
+        app_compact_table_rows($doc,$tables[4],fn(int $ri)=>$ri===0?300:(in_array($ri,[3,4,5,8,11,12,13],true)?290:240));
         // Place a clean page break between Table 4 and Table 5.
         for($n=$tables[4]->nextSibling;$n&&$n!==$tables[5];$n=$next){$next=$n->nextSibling;$body->removeChild($n);}
         app_insert_page_break($doc,$body,$tables[5]);
