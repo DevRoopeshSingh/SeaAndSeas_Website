@@ -27,26 +27,71 @@
       this.strokes = [];
       this.currentStroke = [];
       this.hasDrawn = false;
+      this.lastDisplayWidth = 0;
+      this.lastDisplayHeight = 0;
 
-      this.initCanvas();
+      this.initCanvas(true);
       this.bindEvents();
     }
 
-    initCanvas() {
+    initCanvas(silent = false) {
       const dpr = window.devicePixelRatio || 1;
       const rect = this.canvas.getBoundingClientRect();
       const displayWidth = rect.width || 420;
       const displayHeight = rect.height || 140;
 
+      this.lastDisplayWidth = displayWidth;
+      this.lastDisplayHeight = displayHeight;
+
       this.canvas.width = Math.round(displayWidth * dpr);
       this.canvas.height = Math.round(displayHeight * dpr);
-      this.ctx.scale(dpr, dpr);
+      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       this.ctx.lineCap = 'round';
       this.ctx.lineJoin = 'round';
       this.ctx.strokeStyle = this.options.strokeColor;
       this.ctx.lineWidth = this.options.strokeWidth;
-      this.clear();
+      this.clear(silent);
+    }
+
+    resize() {
+      const rect = this.canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      if (Math.abs(rect.width - this.lastDisplayWidth) < 2 && Math.abs(rect.height - this.lastDisplayHeight) < 2) return;
+
+      const scaleX = this.lastDisplayWidth ? rect.width / this.lastDisplayWidth : 1;
+      const scaleY = this.lastDisplayHeight ? rect.height / this.lastDisplayHeight : 1;
+      const savedStrokes = this.strokes.map(s => s.map(p => ({ x: p.x * scaleX, y: p.y * scaleY })));
+      const wasDrawn = this.hasDrawn && savedStrokes.length > 0;
+
+      this.initCanvas(true);
+      if (wasDrawn) {
+        this.strokes = savedStrokes;
+        this.points = savedStrokes.flat();
+        this.hasDrawn = true;
+        this.redrawStrokes();
+      }
+    }
+
+    redrawStrokes() {
+      const dpr = window.devicePixelRatio || 1;
+      this.ctx.clearRect(0, 0, this.canvas.width / dpr, this.canvas.height / dpr);
+      this.ctx.lineCap = 'round';
+      this.ctx.lineJoin = 'round';
+      this.ctx.strokeStyle = this.options.strokeColor;
+      this.ctx.lineWidth = this.options.strokeWidth;
+      for (const stroke of this.strokes) {
+        if (!stroke.length) continue;
+        this.ctx.beginPath();
+        this.ctx.moveTo(stroke[0].x, stroke[0].y);
+        for (let i = 1; i < stroke.length; i++) {
+          this.ctx.lineTo(stroke[i].x, stroke[i].y);
+        }
+        if (stroke.length === 1) {
+          this.ctx.lineTo(stroke[0].x + 0.01, stroke[0].y + 0.01);
+        }
+        this.ctx.stroke();
+      }
     }
 
     bindEvents() {
@@ -106,30 +151,29 @@
       window.addEventListener('touchcancel', end);
 
       window.addEventListener('resize', () => {
-        // preserve current drawing on resize
-        const prevData = this.isEmpty() ? null : this.canvas.toDataURL();
-        this.initCanvas();
-        if (prevData) {
-          const img = new Image();
-          img.onload = () => {
-            const dpr = window.devicePixelRatio || 1;
-            this.ctx.drawImage(img, 0, 0, this.canvas.width / dpr, this.canvas.height / dpr);
-          };
-          img.src = prevData;
-        }
+        this.resize();
       });
     }
 
-    clear() {
+    clear(silent = false) {
       const dpr = window.devicePixelRatio || 1;
       this.ctx.clearRect(0, 0, this.canvas.width / dpr, this.canvas.height / dpr);
       this.points = [];
       this.strokes = [];
       this.currentStroke = [];
       this.hasDrawn = false;
-      if (typeof this.options.onStrokeEnd === 'function') {
+      if (!silent && typeof this.options.onStrokeEnd === 'function') {
         this.options.onStrokeEnd({ valid: false, error: 'Signature is blank' });
       }
+    }
+
+    undo() {
+      if (!this.strokes.length) return false;
+      this.strokes.pop();
+      this.points = this.strokes.flat();
+      this.hasDrawn = this.strokes.length > 0;
+      this.redrawStrokes();
+      return true;
     }
 
     isEmpty() {
@@ -196,6 +240,7 @@
         pointCount: this.points.length,
         strokeCount: this.strokes.length,
         inkPixels: inkPixels,
+        inkPercent: Math.round(inkPercent * 10) / 10,
         width: Math.round(width),
         height: Math.round(height)
       };
@@ -285,6 +330,7 @@
             resolve({
               valid: true,
               dataUrl: c.toDataURL('image/png'),
+              inkPercent: Math.round(inkPercent * 10) / 10,
               width: w,
               height: h
             });

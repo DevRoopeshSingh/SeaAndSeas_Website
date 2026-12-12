@@ -12,18 +12,28 @@ function app_submission(): never {
     $key=$_SERVER['HTTP_IDEMPOTENCY_KEY']??'';
     if(!preg_match('/^[a-zA-Z0-9-]{32,64}$/D',$key))app_json(['success'=>false,'error'=>'Refresh the application page before submitting.'],400);
     try{$ext=app_validate_upload($_FILES['cv_file']??[]);}catch(InvalidArgumentException $e){app_json(['success'=>false,'error'=>$e->getMessage(),'errors'=>['cv_file'=>$e->getMessage()]],422);}
+    $appSettings=app_get_settings();
+    $photoFile=$_FILES['applicant_photo']??null;
+    $hasPhotoAttempt=$photoFile&&($photoFile['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE;
     $photoExt=null;
-    if(!empty($_FILES['applicant_photo']['tmp_name'])){
-        try{$photoExt=app_validate_photo($_FILES['applicant_photo']);}catch(InvalidArgumentException $e){app_json(['success'=>false,'error'=>$e->getMessage(),'errors'=>['applicant_photo'=>$e->getMessage()]],422);}
+    if($hasPhotoAttempt||!empty($appSettings['enable_applicant_photo'])){
+        if(!$hasPhotoAttempt){
+            app_json(['success'=>false,'error'=>'Passport photograph is required.','errors'=>['applicant_photo'=>'Passport photograph is required.']],422);
+        }
+        try{$photoExt=app_validate_photo($photoFile);}catch(InvalidArgumentException $e){app_json(['success'=>false,'error'=>$e->getMessage(),'errors'=>['applicant_photo'=>$e->getMessage()]],422);}
     }
     $sigRaw=null;
-    $sigInput=$_POST['signature_data']??null;
-    $sigFile=!empty($_FILES['signature_file']['tmp_name'])?$_FILES['signature_file']:null;
-    if($sigInput||$sigFile){
-        try{$sigRaw=app_validate_signature($sigInput,$sigFile);}catch(InvalidArgumentException $e){app_json(['success'=>false,'error'=>$e->getMessage(),'errors'=>['signature_data'=>$e->getMessage()]],422);}
+    $sigInput=trim((string)($_POST['signature_data']??''));
+    $sigFile=$_FILES['signature_file']??null;
+    $hasSigFile=$sigFile&&($sigFile['error']??UPLOAD_ERR_NO_FILE)!==UPLOAD_ERR_NO_FILE;
+    if($sigInput!==''||$hasSigFile||!empty($appSettings['enable_applicant_signature'])){
+        if($sigInput===''&&!$hasSigFile){
+            app_json(['success'=>false,'error'=>'Official seafarer signature is required.','errors'=>['signature_data'=>'Official seafarer signature is required.']],422);
+        }
+        try{$sigRaw=app_validate_signature($sigInput!==''?$sigInput:null,$hasSigFile?$sigFile:null);}catch(InvalidArgumentException $e){app_json(['success'=>false,'error'=>$e->getMessage(),'errors'=>['signature_data'=>$e->getMessage()]],422);}
     }
     $db=app_db();$hash=hash('sha256',$key);
-    $photoHash=!empty($_FILES['applicant_photo']['tmp_name'])?hash_file('sha256',$_FILES['applicant_photo']['tmp_name']):'';
+    $photoHash=($photoExt&&!empty($photoFile['tmp_name']))?hash_file('sha256',$photoFile['tmp_name']):'';
     $sigHash=$sigRaw?hash('sha256',$sigRaw):'';
     $payload=hash('sha256',json_encode($data,JSON_THROW_ON_ERROR).hash_file('sha256',$_FILES['cv_file']['tmp_name']).$photoHash.$sigHash);
     $id=null;$folder=null;

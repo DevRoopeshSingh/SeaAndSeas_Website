@@ -92,6 +92,18 @@ function clean_input(?string $data): string {
 $appType  = clean_input($_POST['application_type'] ?? 'quick');
 $isRps01A = ($appType === 'full_rps_01_a');
 
+$rpsOnlyFields = ['bank_account_no', 'passport_no', 'nri_account_no', 'declaration_truth', 'declaration_social_media', 'declaration_zero_fee', 'sea_service_json'];
+foreach ($rpsOnlyFields as $rpsField) {
+    if (isset($_POST[$rpsField]) && trim((string)$_POST[$rpsField]) !== '') {
+        http_response_code(400);
+        echo json_encode([
+            'success' => false,
+            'error'   => 'Invalid application payload type. Full Form RPS 01-A submissions must use application_type=full_rps_01_a.'
+        ]);
+        exit;
+    }
+}
+
 // Core fields (supported in both Quick Apply and Form RPS 01-A)
 $fullName = clean_input($_POST['full_name'] ?? '');
 $rank     = clean_input($_POST['position_applied'] ?? $_POST['rank'] ?? '');
@@ -219,6 +231,31 @@ if ($handle) {
     }
 }
 
+if ($ext === 'docx' && class_exists('ZipArchive')) {
+    $zipCheck = new ZipArchive();
+    $zipSafe = false;
+    if ($zipCheck->open($file['tmp_name']) === true) {
+        $uncompressedTotal = 0;
+        $zipSafe = ($zipCheck->locateName('word/document.xml') !== false && $zipCheck->locateName('[Content_Types].xml') !== false);
+        for ($i = 0; $i < $zipCheck->numFiles && $zipSafe; $i++) {
+            $stat = $zipCheck->statIndex($i);
+            $uncompressedTotal += (int)($stat['size'] ?? 0);
+            if (str_contains((string)$stat['name'], 'vbaProject') || str_contains((string)$stat['name'], '../') || $uncompressedTotal > 50 * 1024 * 1024) {
+                $zipSafe = false;
+            }
+        }
+        $zipCheck->close();
+    }
+    if (!$zipSafe) {
+        http_response_code(400);
+        echo json_encode([
+            'success' => false,
+            'error'   => 'The uploaded DOCX archive is invalid or contains unsupported macros.'
+        ]);
+        exit;
+    }
+}
+
 // 5. Automatic Directory Creation with Safe Permissions & Web Access Block
 $uploadDir = __DIR__ . '/uploads';
 if (!is_dir($uploadDir)) {
@@ -249,7 +286,7 @@ if (!file_exists($uploadsIndex)) {
 }
 
 // 6. Safe File Storage
-$refNumber = 'SS-APP-' . date('Y') . '-' . rand(1000, 9999);
+$refNumber = 'SS-APP-' . date('Y') . '-' . strtoupper(bin2hex(random_bytes(4)));
 $sanitizedOriginal = preg_replace('/[^a-zA-Z0-9.-]/', '_', $file['name']);
 $safeStoredName = date('Ymd_His') . '_' . $refNumber . '_' . $sanitizedOriginal;
 $destination = $uploadDir . '/' . $safeStoredName;
@@ -765,8 +802,7 @@ if (!$mailSent) {
         'success'   => false,
         'refNumber' => $refNumber,
         'error'     => 'Server was unable to dispatch the application email via SMTP. Please email your CV to crewing@seasshipping.com.',
-        'code'      => 'SMTP_DELIVERY_FAILED',
-        'details'   => $mailError ?? 'Unknown SMTP error'
+        'code'      => 'SMTP_DELIVERY_FAILED'
     ]);
     exit;
 }

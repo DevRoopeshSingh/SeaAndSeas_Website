@@ -73,6 +73,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
         $body=$doc->getElementsByTagNameNS(APP_WORD_NS,'body')->item(0);
         // Page 1: Remove empty spacer paragraphs before Table 0 and align applicant photo box
         $photoP=null;
+        $photoExtAdded=null;
         for($c=$body->firstChild;$c&&$c!==$tables[0];$c=$next){
             $next=$c->nextSibling;
             if($c->nodeType===XML_ELEMENT_NODE&&$c->localName==='p'){
@@ -102,6 +103,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             if($photoPath&&is_file($photoPath)&&$relsDoc){
                 $pExt=strtolower(pathinfo($photoPath,PATHINFO_EXTENSION));
                 if(!in_array($pExt,['jpg','jpeg','png','webp'],true))$pExt='jpg';
+                $photoExtAdded=$pExt;
                 $photoTarget='media/applicant_photo.'.$pExt;
                 $zip->addFromString('word/'.$photoTarget,file_get_contents($photoPath));
                 $rPhoto=$relsDoc->createElement('Relationship');
@@ -426,8 +428,14 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
         if($relsDoc){
             $zip->addFromString('word/_rels/document.xml.rels',$relsDoc->saveXML());
             $typesXml=$zip->getFromName('[Content_Types].xml');
-            if(!str_contains($typesXml,'Extension="png"')){
-                $typesXml=str_replace('</Types>','<Default Extension="png" ContentType="image/png"/></Types>',$typesXml);
+            $mimeMap=['png'=>'image/png','jpg'=>'image/jpeg','jpeg'=>'image/jpeg','webp'=>'image/webp'];
+            $needed=[];
+            if(!str_contains($typesXml,'Extension="png"'))$needed['png']='image/png';
+            if($photoExtAdded&&!str_contains($typesXml,'Extension="'.$photoExtAdded.'"')&&isset($mimeMap[$photoExtAdded]))$needed[$photoExtAdded]=$mimeMap[$photoExtAdded];
+            if($needed){
+                $defs='';
+                foreach($needed as $imgExt=>$imgMime)$defs.='<Default Extension="'.$imgExt.'" ContentType="'.$imgMime.'"/>';
+                $typesXml=str_replace('</Types>',$defs.'</Types>',$typesXml);
                 $zip->addFromString('[Content_Types].xml',$typesXml);
             }
         }

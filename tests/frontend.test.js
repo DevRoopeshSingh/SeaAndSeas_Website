@@ -83,6 +83,7 @@ function browser() {
     }});
     node.checked = node.hasAttribute?.('checked') || false;
     node.files = [];
+    node.setCustomValidity = () => {};
     node.checkValidity = () => !node.required || (node.type==='checkbox'?node.checked:!!node.value.trim());
     node.before = other => node.parentNode.insertBefore(other,node);
     node.after = other => node.parentNode.insertBefore(other,node.nextSibling);
@@ -90,6 +91,21 @@ function browser() {
     node.append = (...others) => others.forEach(other=>node.appendChild(other));
     node.remove = () => node.parentNode?.removeChild(node);
     node.insertCell = () => {const cell=document.createElement('td');node.appendChild(cell);return cell;};
+    if (node.tagName?.toLowerCase() === 'form') {
+      node.reset = () => {
+        for (const control of descendants(node).filter(el => ['input', 'select', 'textarea'].includes(el.tagName?.toLowerCase()))) {
+          if (control.type === 'hidden') continue;
+          if (control.type === 'checkbox' || control.type === 'radio') {
+            control.checked = control.hasAttribute('checked');
+          } else if (control.tagName.toLowerCase() === 'select') {
+            const defOpt = Array.from(control.getElementsByTagName('option')).find(opt => opt.hasAttribute('selected')) || control.getElementsByTagName('option')[0];
+            control.value = defOpt ? (defOpt.getAttribute('value') || '') : '';
+          } else {
+            control.value = control.getAttribute('value') || '';
+          }
+        }
+      };
+    }
     return node;
   }
   document.createElement = tag => decorate(nativeCreate(tag));
@@ -101,6 +117,7 @@ function browser() {
   let saves = 0;
   const sessionStorage = {getItem:key=>stored.get(key)||null,setItem:(key,value)=>{stored.set(key,value);saves++;},removeItem:key=>stored.delete(key)};
   let timers = 0;
+  const clearedTimers = [];
   class FormData {
     constructor(form) {
       this.entries = form.querySelectorAll('input, select, textarea').filter(input=>input.name&&!input.disabled&&!input.closest('fieldset[disabled]')&&(!['checkbox','radio'].includes(input.type)||input.checked)).map(input=>[input.name,input.value]);
@@ -108,11 +125,11 @@ function browser() {
     [Symbol.iterator]() {return this.entries[Symbol.iterator]();}
   }
   const window = {scrollTo:()=>{},print:()=>{}};
-  const context = vm.createContext({document,window,ApplicationValidation:Validation,sessionStorage,localStorage:{removeItem:()=>{}},crypto:{randomUUID:()=> 'test-submission-key-12345678901234567890'},FormData,Date,console,confirm:()=>true,setTimeout:()=>++timers,clearTimeout:()=>{}});
-  const source = fs.readFileSync(path.join(root,'js/apply.js'),'utf8').replace(/\n\}\)\(\);\s*$/, '\nwindow.testApplication = {restoreDraft, collectData, validateStep, addFamilyRow, reindexTable, calculateSeaTimeForRow, renderSuccessView, scheduleAutosave, saveDraft, setSchema: value => {schema=value;}};\n})();');
+  const context = vm.createContext({document,window,ApplicationValidation:Validation,sessionStorage,localStorage:{removeItem:()=>{}},crypto:{randomUUID:()=> 'test-submission-key-12345678901234567890'},FormData,Date,console,confirm:()=>true,setTimeout:()=>++timers,clearTimeout:id=>{if(id)clearedTimers.push(id);}});
+  const source = fs.readFileSync(path.join(root,'js/apply.js'),'utf8').replace(/\n\}\)\(\);\s*$/, '\nwindow.testApplication = {restoreDraft, collectData, validateStep, navigateToStep, showStep, checkConditionalReveals, initStepNavigation, initFieldListeners, addFamilyRow, reindexTable, calculateSeaTimeForRow, renderSuccessView, scheduleAutosave, saveDraft, getCurrentStep: () => currentStep, setSchema: value => {schema=value;}};\n})();');
   vm.runInContext(source,context,{filename:'js/apply.js'});
   window.testApplication.setSchema(schema);
-  return {document,app:window.testApplication,stored,sessionStorage,events,get saves(){return saves;},get timers(){return timers;}};
+  return {document,app:window.testApplication,stored,sessionStorage,events,clearedTimers,get saves(){return saves;},get timers(){return timers;}};
 }
 
 check('Conditional medical details use normalized Yes answers',()=>{
@@ -179,6 +196,105 @@ check('Success keeps filled bio-data for print and blocks further saving or subm
   assert.match(css,/\.application-print-copy\s*\{\s*display:\s*none/);
   assert.match(css,/@media print[\s\S]*\.application-success-view\s*\{\s*display:\s*none !important/);
   assert.match(css,/@media print[\s\S]*\.application-print-copy\s*\{\s*display:\s*block !important/);
+});
+
+check('Forward wizard tab jumps validate all intermediate steps before advancing',()=>{
+  const page=browser();
+  page.app.initStepNavigation();
+  const wizardNav=page.document.getElementById('wizardStepsNav');
+  const stepTab8=page.document.getElementById('stepTab8');
+  page.events.get(wizardNav).click[0]({target:stepTab8});
+  assert.equal(page.app.getCurrentStep(),1);
+
+  for(const[name,spec]of Object.entries(schema.fields)){
+    if(spec.step!==1||!spec.required)continue;
+    const controls=page.document.querySelectorAll(`[name="${name}"]`);
+    const sampleVal=spec.enum?spec.enum[0]:spec.type==='date'?'1990-05-01':spec.type==='email'?'seafarer@example.com':spec.type==='phone'?'+91 9876543210':(spec.type==='number'||spec.type==='integer')?'175':'Valid Value';
+    controls.forEach(c=>{
+      if(c.type==='radio')c.checked=(c.value===sampleVal);
+      else c.value=sampleVal;
+    });
+  }
+  const medNo=page.document.querySelector('[name="medical_signoff"][value="No"]');
+  const medYes=page.document.querySelector('[name="medical_signoff"][value="Yes"]');
+  medNo.checked=false;
+  medYes.checked=true;
+  page.app.checkConditionalReveals();
+
+  page.events.get(wizardNav).click[0]({target:stepTab8});
+  assert.equal(page.app.getCurrentStep(),2);
+});
+
+check('Reset Form Draft clears conditional medical required states, hidden signatureData, and pending autosaveTimer',()=>{
+  const page=browser();
+  const medNo=page.document.querySelector('[name="medical_signoff"][value="No"]');
+  const medYes=page.document.querySelector('[name="medical_signoff"][value="Yes"]');
+  medNo.checked=false;
+  medYes.checked=true;
+  page.app.checkConditionalReveals();
+  const medVessel=page.document.querySelector('[name="med_vessel_name"]');
+  assert.equal(medVessel.required,true);
+
+  const sigData=page.document.getElementById('signatureData');
+  sigData.value='data:image/png;base64,fakePayload';
+  page.app.addFamilyRow();
+  page.app.saveDraft();
+  page.app.scheduleAutosave();
+  const scheduledTimerId=page.timers;
+  assert.ok(page.sessionStorage.getItem('seaandseas_rps01a_draft'));
+
+  const clearBtn=page.document.getElementById('clearDraftBtn');
+  page.events.get(clearBtn).click[0]({});
+
+  assert.ok(page.clearedTimers.includes(scheduledTimerId));
+  assert.equal(page.sessionStorage.getItem('seaandseas_rps01a_draft'),null);
+  assert.equal(sigData.value,'');
+  assert.equal(medVessel.required,false);
+  assert.equal(page.document.getElementById('familyTableBody').children.length,1);
+});
+
+check('SignaturePad supports silent init, undo(), and returns strokeCount/inkPercent/error fields',()=>{
+  const strokeEvents=[];
+  const alphaBuffer=new Uint8ClampedArray(420*140*4);
+  for(let i=0;i<220;i++)alphaBuffer[i*4+3]=255;
+  const ctx={
+    setTransform:()=>{},clearRect:()=>{},beginPath:()=>{},moveTo:()=>{},lineTo:()=>{},stroke:()=>{},
+    getImageData:()=>({data:alphaBuffer})
+  };
+  const canvas={
+    width:420,height:140,
+    getBoundingClientRect:()=>({width:420,height:140,left:0,top:0}),
+    getContext:()=>ctx,
+    addEventListener:()=>{},
+    toDataURL:()=>'data:image/png;base64,testSig'
+  };
+  const sigWindow={devicePixelRatio:1,addEventListener:()=>{}};
+  const sigContext=vm.createContext({window:sigWindow});
+  vm.runInContext(fs.readFileSync(path.join(root,'js/signature-pad.js'),'utf8'),sigContext,{filename:'js/signature-pad.js'});
+
+  const pad=new sigWindow.SignaturePad(canvas,{onStrokeEnd:res=>strokeEvents.push(res)});
+  assert.equal(strokeEvents.length,0);
+  const blankValidation=pad.validate();
+  assert.equal(blankValidation.valid,false);
+  assert.ok(typeof blankValidation.error==='string'&&blankValidation.error.length>0);
+
+  const stroke1=Array.from({length:12},(_,i)=>({x:10+i*10,y:20+i}));
+  const stroke2=Array.from({length:12},(_,i)=>({x:20+i*10,y:60+i}));
+  pad.strokes=[stroke1,stroke2];
+  pad.points=[...stroke1,...stroke2];
+  pad.hasDrawn=true;
+
+  const validRes=pad.validate();
+  assert.equal(validRes.valid,true);
+  assert.equal(validRes.strokeCount,2);
+  assert.ok(typeof validRes.inkPercent==='number'&&validRes.inkPercent>0);
+
+  assert.equal(pad.undo(),true);
+  assert.equal(pad.strokes.length,1);
+  assert.equal(pad.points.length,12);
+  assert.equal(pad.undo(),true);
+  assert.equal(pad.hasDrawn,false);
+  assert.equal(pad.undo(),false);
 });
 
 console.log('\n'+passes+' frontend regression checks passed.');

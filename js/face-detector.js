@@ -145,10 +145,7 @@
     return cascadeLoadingPromise;
   }
 
-  // Preload cascade in background
-  if (typeof window !== 'undefined' && window.fetch) {
-    loadCascade();
-  }
+  // Cascade is loaded lazily via FaceDetectorEngine.init() when applicant photo upload is enabled.
 
   function calibratePicoConfidence(q) {
     // Maps Pico margin score q to a calibrated percentage (0-100%)
@@ -169,6 +166,8 @@
       canvas.height = h;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (!ctx) return { valid: true };
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
 
       // Sample top-left corner (0..12, 0..12) and top-right corner (108..120, 0..12)
@@ -209,12 +208,11 @@
      * @returns {Promise<{detected: boolean, count: number, faces: Array, confidence: number, error?: string}>}
      */
     detect: async function (img) {
-      if (!img || !img.width || !img.height) {
+      const origW = img ? (img.naturalWidth || img.videoWidth || img.width || 0) : 0;
+      const origH = img ? (img.naturalHeight || img.videoHeight || img.height || 0) : 0;
+      if (!img || !origW || !origH) {
         return { detected: false, count: 0, faces: [], confidence: 0, error: 'Invalid image dimensions.' };
       }
-
-      const origW = img.naturalWidth || img.videoWidth || img.width;
-      const origH = img.naturalHeight || img.videoHeight || img.height;
 
       if (origW < 120 || origH < 120) {
         return { detected: false, count: 0, faces: [], confidence: 0, error: 'Image resolution is too low for passport photo.' };
@@ -278,6 +276,8 @@
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
 
       const imgData = ctx.getImageData(0, 0, w, h);
@@ -360,11 +360,17 @@
       const origW = img.naturalWidth || img.videoWidth || img.width || 0;
       const origH = img.naturalHeight || img.videoHeight || img.height || 0;
 
-      // 1. Resolution Check
+      // 1. Resolution Check (matches backend 160..4096 px bounds)
       if (origW < 160 || origH < 160) {
         return {
           verified: false,
           error: `Image resolution is too low (${origW}x${origH}px). Minimum 160x160px required for passport verification.`
+        };
+      }
+      if (origW > 4096 || origH > 4096) {
+        return {
+          verified: false,
+          error: `Image dimensions are too large (${origW}x${origH}px). Maximum 4096x4096px allowed.`
         };
       }
 
@@ -377,31 +383,14 @@
         };
       }
 
-      // 3. Face Detection
+      // 3. Face Detection (fail closed if engine cannot load)
       const detResult = await this.detect(img);
       if (!detResult.detected || !detResult.faces || detResult.faces.length === 0) {
         if (detResult.engineUnavailable) {
-          // When client-side AI cascade is unreachable (offline, network firewall, or file protocol),
-          // fallback gracefully to image bounds and background lightness check so legitimate applicants are not blocked
-          const bgCheck = checkBackgroundCorners(img);
-          if (!bgCheck.valid) {
-            return {
-              verified: false,
-              error: bgCheck.error
-            };
-          }
           return {
-            verified: true,
-            offlineFallback: true,
-            confidence: 85,
-            count: 1,
-            details: {
-              aspect: Math.round(aspect * 100) / 100,
-              coverage: 55,
-              centerX: 50,
-              centerY: 45
-            },
-            warning: 'Passport photo accepted (offline verification mode).'
+            verified: false,
+            engineUnavailable: true,
+            error: 'Automated passport face verification could not initialize. Please refresh the page and try again.'
           };
         }
         return {
@@ -428,9 +417,10 @@
         };
       }
 
-      // 6. Face Size / Coverage Proportion Check (Head & face must occupy 35% - 85% of frame)
+      // 6. Face Size / Coverage Proportion Check (Native detector returns a tighter face box than Pico)
       const faceCoverage = primary.size / Math.min(origW, origH);
-      if (faceCoverage < 0.35) {
+      const minCoverage = detResult.engine === 'native' ? 0.24 : 0.35;
+      if (faceCoverage < minCoverage) {
         return {
           verified: false,
           error: `Face is too small in the frame (occupies only ${Math.round(faceCoverage * 100)}% of image). In a valid passport photo, your face and head must occupy 40%–80% of the frame.`

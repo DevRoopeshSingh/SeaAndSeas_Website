@@ -4,6 +4,15 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
   // Current Year & Dynamic Years of Excellence (Founding Year: 2008)
     const currentYear = new Date().getFullYear();
     const yearEl = document.getElementById('year');
@@ -380,28 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const appNum = "SS-APP-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random() * 9000);
 
-        // 7. Store in Local Storage Roster
-        try {
-          const applicationRecord = {
-            ref: appNum,
-            timestamp: new Date().toISOString(),
-            name: nameVal,
-            rank: rankVal,
-            email: emailVal,
-            phone: phoneVal,
-            indos: indosVal,
-            seaTime: expVal,
-            fileName: fileObj.name,
-            fileSize: fileObj.size
-          };
-          const existing = JSON.parse(localStorage.getItem('seaandseas_applications') || '[]');
-          existing.unshift(applicationRecord);
-          localStorage.setItem('seaandseas_applications', JSON.stringify(existing.slice(0, 50)));
-        } catch(e) {
-          // localStorage error handling
-        }
-
-        // 8. Attempt Network Dispatch (Plesk PHP backend with graceful fallback)
+        // 7. Attempt Network Dispatch (Plesk PHP backend with graceful fallback)
         let transmittedViaApi = false;
         let finalRef = appNum;
         let serverErrorMsg = null;
@@ -433,12 +421,12 @@ document.addEventListener('DOMContentLoaded', () => {
           transmittedViaApi = false;
         }
 
-        // 9. Display Feedback Based on Transmission Outcome
+        // 8. Display Feedback Based on Transmission Outcome
         if (serverErrorMsg) {
           if (crewErrorAlert) {
             crewErrorAlert.innerHTML = `
               <b>⚠️ Submission Issue</b>
-              ${serverErrorMsg}<br>
+              ${escapeHtml(serverErrorMsg)}<br>
               <div style="margin-top:8px;">
                 You can also email your CV directly to <a href="mailto:crewing@seasshipping.com" style="color:var(--white);text-decoration:underline;">crewing@seasshipping.com</a>.
               </div>
@@ -450,8 +438,8 @@ document.addEventListener('DOMContentLoaded', () => {
           if (transmittedViaApi) {
             // AUTOMATIC TRANSMISSION SUCCEEDED
             crewAlert.innerHTML = `
-              <b>✓ Application &amp; CV Dispatched to Crewing Desk (Ref: ${finalRef})</b>
-              Thank you, <b>${nameVal}</b>. Your application and CV (<b>${fileObj.name}</b>) have been successfully uploaded and delivered to <b>crewing@seasshipping.com</b>.<br>
+              <b>✓ Application &amp; CV Dispatched to Crewing Desk (Ref: ${escapeHtml(finalRef)})</b>
+              Thank you, <b>${escapeHtml(nameVal)}</b>. Your application and CV (<b>${escapeHtml(fileObj.name)}</b>) have been successfully uploaded and delivered to <b>crewing@seasshipping.com</b>.<br>
               <div style="margin-top:8px;font-size:12.5px;color:rgba(255,255,255,0.9);">
                 Our technical recruitment officers will review your INDOS/CDC &amp; sea-time records within 24–48 hours.
               </div>
@@ -473,14 +461,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const emailHref = `mailto:crewing@seasshipping.com?subject=${mailSubject}&body=${mailBody}`;
 
             crewAlert.innerHTML = `
-              <b>✓ Application Recorded (Ref: ${finalRef})</b>
-              Your candidate profile for <b>${rankVal}</b> has been recorded in our intake roster.<br>
+              <b>✓ Application Recorded (Ref: ${escapeHtml(finalRef)})</b>
+              Your candidate profile for <b>${escapeHtml(rankVal)}</b> has been recorded in our intake roster.<br>
               <div style="margin-top:8px;font-size:12.5px;color:rgba(255,255,255,0.9);">
-                📎 Attached Document: <b>${fileObj.name}</b> (${(fileObj.size / 1024).toFixed(0)} KB)<br>
+                📎 Attached Document: <b>${escapeHtml(fileObj.name)}</b> (${(fileObj.size / 1024).toFixed(0)} KB)<br>
                 Automatic email delivery is currently offline. Please click below to send your CV directly to our crewing officers:
               </div>
               <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
-                <a href="${emailHref}" class="btn btn-blue" style="padding:8px 14px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+                <a href="${escapeHtml(emailHref)}" class="btn btn-blue" style="padding:8px 14px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
                   ✉️ Email CV Directly to Crewing Desk
                 </a>
               </div>

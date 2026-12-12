@@ -8,8 +8,8 @@
   <meta name="robots" content="index, follow">
 
   <!-- Favicon & Brand Icons -->
-  <link rel="icon" type="image/png" href="logo11.png">
-  <link rel="apple-touch-icon" href="logo11.png">
+  <link rel="icon" type="image/png" href="/logo11.png">
+  <link rel="apple-touch-icon" href="/logo11.png">
 
   <!-- Typography: Inter, Big Shoulders Display & IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,8 +17,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheets -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/apply.css?v=20261117_4">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/apply.css?v=20261212_1">
 </head>
 <body>
 
@@ -45,20 +45,20 @@
   <!-- CLEAN MAIN HEADER / NAVIGATION -->
   <header class="nav" id="mainNav">
     <div class="wrap nav-inner">
-      <a href="index.html" class="logo" aria-label="Sea &amp; Seas Shipping Home">
-        <img src="logo11.png" alt="Sea &amp; Seas Shipping Logo" width="180" height="52" style="height:52px;width:auto;object-fit:contain;">
+      <a href="/index.html" class="logo" aria-label="Sea &amp; Seas Shipping Home">
+        <img src="/logo11.png" alt="Sea &amp; Seas Shipping Logo" width="180" height="52" style="height:52px;width:auto;object-fit:contain;">
       </a>
 
       <!-- High-Contrast Navigation Links (Crisp White with Lime Hover) -->
       <nav class="nav-links" aria-label="Main Navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#services">Fleet &amp; Services</a>
-        <a href="index.html#operations">Operations</a>
-        <a href="index.html#about">About Us</a>
+        <a href="/index.html">Home</a>
+        <a href="/index.html#services">Fleet &amp; Services</a>
+        <a href="/index.html#operations">Operations</a>
+        <a href="/index.html#about">About Us</a>
       </nav>
 
       <div class="nav-right">
-        <a href="index.html" class="nav-cta-btn">← Back to Fleet Page</a>
+        <a href="/index.html" class="nav-cta-btn">← Back to Fleet Page</a>
       </div>
     </div>
   </header>
@@ -100,7 +100,7 @@
         <span id="draftStatusText">Draft saved for this browser tab; closing the tab clears it</span>
       </div>
       <div class="draft-actions">
-        <button type="button" class="draft-btn-link" id="clearDraftBtn" title="Clear saved draft from this computer">Reset Form Draft</button>
+        <button type="button" class="draft-btn-link" id="clearDraftBtn" title="Clear saved draft from this browser tab">Reset Form Draft</button>
         <span style="color:rgba(255,255,255,0.3);">&bull;</span>
         <button type="button" class="draft-btn-link" id="printBioBtn" title="Print blank or filled Form RPS 01-A">
           <svg class="meta-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -114,56 +114,56 @@
   <nav class="wizard-nav-wrap" aria-label="Application Steps Progress">
     <div class="wrap">
       <div class="wizard-steps" id="wizardStepsNav" role="tablist">
-        <button type="button" class="wizard-step-btn active" data-step-target="1" role="tab" aria-selected="true">
+        <button type="button" class="wizard-step-btn active" id="stepTab1" data-step-target="1" role="tab" aria-selected="true" aria-controls="stepPanel1">
           <span class="step-num">1</span>
           <div class="step-info">
             <span class="step-title">Position &amp; Personal</span>
           </div>
         </button>
 
-        <button type="button" class="wizard-step-btn" data-step-target="2" role="tab" aria-selected="false">
+        <button type="button" class="wizard-step-btn" id="stepTab2" data-step-target="2" role="tab" aria-selected="false" aria-controls="stepPanel2">
           <span class="step-num">2</span>
           <div class="step-info">
             <span class="step-title">Family &amp; Medical</span>
           </div>
         </button>
 
-        <button type="button" class="wizard-step-btn" data-step-target="3" role="tab" aria-selected="false">
+        <button type="button" class="wizard-step-btn" id="stepTab3" data-step-target="3" role="tab" aria-selected="false" aria-controls="stepPanel3">
           <span class="step-num">3</span>
           <div class="step-info">
             <span class="step-title">Travel &amp; Academics</span>
           </div>
         </button>
 
-        <button type="button" class="wizard-step-btn" data-step-target="4" role="tab" aria-selected="false">
+        <button type="button" class="wizard-step-btn" id="stepTab4" data-step-target="4" role="tab" aria-selected="false" aria-controls="stepPanel4">
           <span class="step-num">4</span>
           <div class="step-info">
             <span class="step-title">Flag Documents &amp; Licences</span>
           </div>
         </button>
 
-        <button type="button" class="wizard-step-btn" data-step-target="5" role="tab" aria-selected="false">
+        <button type="button" class="wizard-step-btn" id="stepTab5" data-step-target="5" role="tab" aria-selected="false" aria-controls="stepPanel5">
           <span class="step-num">5</span>
           <div class="step-info">
             <span class="step-title">STCW &amp; Certifications</span>
           </div>
         </button>
 
-        <button type="button" class="wizard-step-btn" data-step-target="6" role="tab" aria-selected="false">
+        <button type="button" class="wizard-step-btn" id="stepTab6" data-step-target="6" role="tab" aria-selected="false" aria-controls="stepPanel6">
           <span class="step-num">6</span>
           <div class="step-info">
             <span class="step-title">Sea Service (10 Yrs)</span>
           </div>
         </button>
 
-        <button type="button" class="wizard-step-btn" data-step-target="7" role="tab" aria-selected="false">
+        <button type="button" class="wizard-step-btn" id="stepTab7" data-step-target="7" role="tab" aria-selected="false" aria-controls="stepPanel7">
           <span class="step-num">7</span>
           <div class="step-info">
             <span class="step-title">Technical Experience</span>
           </div>
         </button>
 
-        <button type="button" class="wizard-step-btn" data-step-target="8" role="tab" aria-selected="false">
+        <button type="button" class="wizard-step-btn" id="stepTab8" data-step-target="8" role="tab" aria-selected="false" aria-controls="stepPanel8">
           <span class="step-num">8</span>
           <div class="step-info">
             <span class="step-title">Bank &amp; Declaration</span>
@@ -177,7 +177,16 @@
   <div class="mobile-stepper" aria-label="Step Progress">
     <div class="mobile-step-header">
       <span class="mobile-step-counter">STEP <strong id="mobileStepCurrent">1</strong> OF 8</span>
-      <span class="mobile-step-title" id="mobileStepTitle">Position &amp; Personal</span>
+      <select id="mobileStepSelect" class="mobile-step-select" aria-label="Select application step">
+        <option value="1">1. Position &amp; Personal</option>
+        <option value="2">2. Family &amp; Medical</option>
+        <option value="3">3. Travel &amp; Academics</option>
+        <option value="4">4. Flag Documents &amp; Licences</option>
+        <option value="5">5. STCW &amp; Certifications</option>
+        <option value="6">6. Sea Service (10 Yrs)</option>
+        <option value="7">7. Technical Experience</option>
+        <option value="8">8. Bank &amp; Declaration</option>
+      </select>
     </div>
     <div class="mobile-progress-track">
       <div class="mobile-progress-fill" id="mobileProgressFill" style="width: 12.5%;"></div>
@@ -192,19 +201,24 @@
       <div id="appAlertBox" class="form-alert" style="display:none;" role="alert" aria-live="assertive"></div>
 
       <!-- FORM ELEMENT -->
-      <form id="rpsApplicationForm" action="submit_application.php" method="POST" enctype="multipart/form-data" novalidate>
+      <form id="rpsApplicationForm" action="/submit_application.php" method="POST" enctype="multipart/form-data" novalidate>
 
-        <!-- Honeypot Anti-Spam Trap -->
+        <!-- Hidden Form Type Marker & Honeypot Anti-Spam Trap -->
+        <input type="hidden" name="application_type" value="full_rps_01_a">
         <div style="display:none !important;" aria-hidden="true">
           <input type="text" name="_hp_trap" id="hpTrap" tabindex="-1" autocomplete="off">
         </div>
 
         <div class="apply-card">
+          <div class="print-doc-header" aria-hidden="true">
+            <strong>SEA &amp; SEAS SHIPPING PRIVATE LIMITED</strong>
+            <span>Form RPS 01-A &bull; Seafarer Comprehensive Bio-Data &amp; Application</span>
+          </div>
 
           <!-- =================================================================
                STEP 1: POSITION & PERSONAL DETAILS
                ================================================================= -->
-          <div class="step-content" data-step="1">
+          <div class="step-content" id="stepPanel1" data-step="1" role="tabpanel" aria-labelledby="stepTab1">
             <div class="step-header">
               <div>
                 <h2>Section 1: Position &amp; Personal Details</h2>
@@ -251,8 +265,8 @@
               </div>
 
               <div class="form-group">
-                <label>Willing to accept a lower rank? <span class="req">*</span></label>
-                <div class="radio-group" style="margin-top:2px;">
+                <label id="lowerRankPrompt">Willing to accept a lower rank? <span class="req">*</span></label>
+                <div class="radio-group" style="margin-top:2px;" role="radiogroup" aria-labelledby="lowerRankPrompt">
                   <input type="radio" name="accept_lower_rank" id="lowerYes" value="YES">
                   <label for="lowerYes" class="radio-label">YES</label>
                   <input type="radio" name="accept_lower_rank" id="lowerNo" value="NO" checked>
@@ -278,7 +292,7 @@
                     </svg>
                     <span class="photo-prompt">Passport Photo<br><small>35 x 45 mm</small></span>
                   </div>
-                  <img id="photoPreviewImg" class="photo-preview-img" src="" alt="Applicant passport photo preview" style="display:none;">
+                  <img id="photoPreviewImg" class="photo-preview-img" alt="Applicant passport photo preview" style="display:none;">
                   <div class="photo-scan-overlay" id="photoScanOverlay" style="display:none;">
                     <div class="scan-laser"></div>
                     <span class="scan-text">Scanning face...</span>
@@ -301,11 +315,11 @@
                 </div>
 
                 <div class="photo-actions-wrap">
-                  <label class="btn btn-primary photo-upload-btn" for="applicantPhoto" tabindex="0" role="button" aria-label="Upload passport photograph">
+                  <input type="file" id="applicantPhoto" name="applicant_photo" accept="image/jpeg,image/png,image/webp" class="sr-only-file" aria-label="Upload passport photograph (JPG, PNG, or WebP, max 5 MB)">
+                  <label class="btn btn-primary photo-upload-btn" for="applicantPhoto">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     <span id="photoBtnLabel">Choose Passport Photo</span>
                   </label>
-                  <input type="file" id="applicantPhoto" name="applicant_photo" accept="image/jpeg,image/png,image/webp" style="display:none;">
                   <button type="button" id="removePhotoBtn" class="btn btn-outline photo-remove-btn" style="display:none;">Remove Photo</button>
                 </div>
 
@@ -379,8 +393,8 @@
                 <label for="permAddress">Permanent Address <span class="req">*</span></label>
                 <textarea id="permAddress" name="permanent_address" class="form-textarea" placeholder="Complete address including House No, Street, City, State..." required autocomplete="street-address"></textarea>
                 <div class="form-grid-2" style="margin-top:6px;gap:8px;">
-                  <input type="text" name="permanent_postcode" class="form-input" placeholder="Post Code / PIN" style="font-size:12px;">
-                  <input type="text" name="permanent_phone" class="form-input" placeholder="Landline / Alt No." style="font-size:12px;">
+                  <input type="text" name="permanent_postcode" class="form-input" placeholder="Post Code / PIN" aria-label="Permanent Address Post Code or PIN" style="font-size:12px;">
+                  <input type="text" name="permanent_phone" class="form-input" placeholder="Landline / Alt No." aria-label="Permanent Address Landline or Alternate Phone Number" style="font-size:12px;">
                 </div>
               </div>
 
@@ -388,14 +402,14 @@
                 <label for="presAddress">Present / Correspondence Address</label>
                 <textarea id="presAddress" name="present_address" class="form-textarea" placeholder="If same as permanent, type 'SAME AS PERMANENT'..."></textarea>
                 <div class="form-grid-2" style="margin-top:6px;gap:8px;">
-                  <input type="text" name="present_postcode" class="form-input" placeholder="Post Code / PIN" style="font-size:12px;">
-                  <input type="text" name="present_phone" class="form-input" placeholder="Present Phone No." style="font-size:12px;">
+                  <input type="text" name="present_postcode" class="form-input" placeholder="Post Code / PIN" aria-label="Present Address Post Code or PIN" style="font-size:12px;">
+                  <input type="text" name="present_phone" class="form-input" placeholder="Present Phone No." aria-label="Present Phone Number" style="font-size:12px;">
                 </div>
               </div>
             </div>
 
             <!-- Physical Specifications -->
-            <div class="form-section-title">4. Physical &amp; Safety Gear Measurements</div>
+            <div class="form-section-title" id="secPhysicalTitle">3. Physical &amp; Safety Gear Measurements</div>
             <div class="form-grid-4">
               <div class="form-group">
                 <label for="candHeight">Height (cm) <span class="req">*</span></label>
@@ -442,7 +456,7 @@
           <!-- =================================================================
                STEP 2: FAMILY DETAILS & MEDICAL HISTORY
                ================================================================= -->
-          <div class="step-content" data-step="2" style="display:none;">
+          <div class="step-content" id="stepPanel2" data-step="2" role="tabpanel" aria-labelledby="stepTab2" style="display:none;">
             <div class="step-header">
               <div>
                 <h2>Section 2: Next of Kin, Family &amp; Medical History</h2>
@@ -488,7 +502,7 @@
                 <label for="kinPostcode">Post Code &bull; Alternative Phone No.</label>
                 <div class="form-grid-2" style="gap:10px;">
                   <input type="text" id="kinPostcode" name="kin_postcode" class="form-input" placeholder="Post Code / PIN">
-                  <input type="tel" name="kin_phone_secondary" class="form-input" placeholder="Alternative Phone">
+                  <input type="tel" id="kinPhone2" name="kin_phone_secondary" class="form-input" placeholder="Alternative Phone" aria-label="Next of Kin Alternative Phone Number">
                 </div>
               </div>
             </div>
@@ -512,13 +526,13 @@
                     <th>P.O.I</th>
                     <th>D.O.E</th>
                     <th>ECNR</th>
-                    <th>Action</th>
+                    <th class="no-print">Action</th>
                   </tr>
                 </thead>
                 <tbody id="familyTableBody">
                   <tr>
                     <td>
-                      <select name="fam_rel_1" style="min-width:100px;">
+                      <select name="fam_rel_1" aria-label="Dependent 1 Relationship" style="min-width:100px;">
                         <option value="Wife">Wife</option>
                         <option value="Child (M)">Child (M)</option>
                         <option value="Child (F)">Child (F)</option>
@@ -526,20 +540,20 @@
                         <option value="Mother">Mother</option>
                       </select>
                     </td>
-                    <td><input type="text" name="fam_name_1" placeholder="Name"></td>
-                    <td><input type="date" name="fam_anniv_1"></td>
-                    <td><input type="date" name="fam_dob_1"></td>
-                    <td><input type="text" name="fam_ppt_1" placeholder="Passport No"></td>
-                    <td><input type="date" name="fam_doi_1"></td>
-                    <td><input type="text" name="fam_poi_1" placeholder="Place"></td>
-                    <td><input type="date" name="fam_doe_1"></td>
+                    <td><input type="text" name="fam_name_1" placeholder="Name" aria-label="Dependent 1 Name"></td>
+                    <td><input type="date" name="fam_anniv_1" aria-label="Dependent 1 Date of Anniversary"></td>
+                    <td><input type="date" name="fam_dob_1" aria-label="Dependent 1 Date of Birth"></td>
+                    <td><input type="text" name="fam_ppt_1" placeholder="Passport No" aria-label="Dependent 1 Passport Number"></td>
+                    <td><input type="date" name="fam_doi_1" aria-label="Dependent 1 Passport Date of Issue"></td>
+                    <td><input type="text" name="fam_poi_1" placeholder="Place" aria-label="Dependent 1 Passport Place of Issue"></td>
+                    <td><input type="date" name="fam_doe_1" aria-label="Dependent 1 Passport Date of Expiry"></td>
                     <td>
-                      <select name="fam_ecnr_1" style="width:70px;">
+                      <select name="fam_ecnr_1" aria-label="Dependent 1 ECNR Status" style="width:70px;">
                         <option value="YES">YES</option>
                         <option value="NO">NO</option>
                       </select>
                     </td>
-                    <td style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row">×</button></td>
+                    <td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row" aria-label="Delete family dependent row">×</button></td>
                   </tr>
                 </tbody>
               </table>
@@ -550,8 +564,8 @@
             <div class="form-section-title">3. Statutory Medical History</div>
 
             <div class="toggle-card">
-              <label>(a) Have you ever signed off from a ship due to Medical reasons?</label>
-              <div class="radio-group">
+              <label id="medSignoffPrompt">(a) Have you ever signed off from a ship due to Medical reasons?</label>
+              <div class="radio-group" role="radiogroup" aria-labelledby="medSignoffPrompt">
                 <input type="radio" name="medical_signoff" id="medSignYes" value="Yes">
                 <label for="medSignYes" class="radio-label">Yes</label>
                 <input type="radio" name="medical_signoff" id="medSignNo" value="No" checked>
@@ -579,8 +593,8 @@
             </div>
 
             <div class="toggle-card">
-              <label>(b) Did you suffer or are you presently suffering from any disease likely to render you unfit for service at sea or likely to endanger the health of others on board?</label>
-              <div class="radio-group">
+              <label id="medUnfitPrompt">(b) Did you suffer or are you presently suffering from any disease likely to render you unfit for service at sea or likely to endanger the health of others on board?</label>
+              <div class="radio-group" role="radiogroup" aria-labelledby="medUnfitPrompt">
                 <input type="radio" name="medical_unfit_disease" id="medUnfitYes" value="Yes">
                 <label for="medUnfitYes" class="radio-label">Yes</label>
                 <input type="radio" name="medical_unfit_disease" id="medUnfitNo" value="No" checked>
@@ -589,8 +603,8 @@
             </div>
 
             <div class="toggle-card">
-              <label>(c) Are you addicted to alcohol or drugs of any kind?</label>
-              <div class="radio-group">
+              <label id="medAddictPrompt">(c) Are you addicted to alcohol or drugs of any kind?</label>
+              <div class="radio-group" role="radiogroup" aria-labelledby="medAddictPrompt">
                 <input type="radio" name="medical_addiction" id="medAddictYes" value="Yes">
                 <label for="medAddictYes" class="radio-label">Yes</label>
                 <input type="radio" name="medical_addiction" id="medAddictNo" value="No" checked>
@@ -603,8 +617,8 @@
             </div>
             <div class="toggle-grid">
               <div class="toggle-card">
-                <label>Malaria</label>
-                <div class="radio-group">
+                <label id="malariaPrompt">Malaria</label>
+                <div class="radio-group" role="radiogroup" aria-labelledby="malariaPrompt">
                   <input type="radio" name="med_malaria" id="malariaYes" value="Yes">
                   <label for="malariaYes" class="radio-label">Yes</label>
                   <input type="radio" name="med_malaria" id="malariaNo" value="No" checked>
@@ -613,8 +627,8 @@
               </div>
 
               <div class="toggle-card">
-                <label>Diabetes</label>
-                <div class="radio-group">
+                <label id="diabPrompt">Diabetes</label>
+                <div class="radio-group" role="radiogroup" aria-labelledby="diabPrompt">
                   <input type="radio" name="med_diabetes" id="diabYes" value="Yes">
                   <label for="diabYes" class="radio-label">Yes</label>
                   <input type="radio" name="med_diabetes" id="diabNo" value="No" checked>
@@ -623,8 +637,8 @@
               </div>
 
               <div class="toggle-card">
-                <label>Epilepsy</label>
-                <div class="radio-group">
+                <label id="epilPrompt">Epilepsy</label>
+                <div class="radio-group" role="radiogroup" aria-labelledby="epilPrompt">
                   <input type="radio" name="med_epilepsy" id="epilYes" value="Yes">
                   <label for="epilYes" class="radio-label">Yes</label>
                   <input type="radio" name="med_epilepsy" id="epilNo" value="No" checked>
@@ -633,8 +647,8 @@
               </div>
 
               <div class="toggle-card">
-                <label>Nervous Disability</label>
-                <div class="radio-group">
+                <label id="nervPrompt">Nervous Disability</label>
+                <div class="radio-group" role="radiogroup" aria-labelledby="nervPrompt">
                   <input type="radio" name="med_nervous" id="nervYes" value="Yes">
                   <label for="nervYes" class="radio-label">Yes</label>
                   <input type="radio" name="med_nervous" id="nervNo" value="No" checked>
@@ -643,8 +657,8 @@
               </div>
 
               <div class="toggle-card">
-                <label>Hepatitis (Any Kind)</label>
-                <div class="radio-group">
+                <label id="hepPrompt">Hepatitis (Any Kind)</label>
+                <div class="radio-group" role="radiogroup" aria-labelledby="hepPrompt">
                   <input type="radio" name="med_hepatitis" id="hepYes" value="Yes">
                   <label for="hepYes" class="radio-label">Yes</label>
                   <input type="radio" name="med_hepatitis" id="hepNo" value="No" checked>
@@ -654,8 +668,8 @@
             </div>
 
             <div class="toggle-card" style="margin-top:12px;">
-              <label>(e) Did you ever undergo psychiatric treatment?</label>
-              <div class="radio-group">
+              <label id="psychPrompt">(e) Did you ever undergo psychiatric treatment?</label>
+              <div class="radio-group" role="radiogroup" aria-labelledby="psychPrompt">
                 <input type="radio" name="medical_psychiatric" id="psychYes" value="Yes">
                 <label for="psychYes" class="radio-label">Yes</label>
                 <input type="radio" name="medical_psychiatric" id="psychNo" value="No" checked>
@@ -664,14 +678,14 @@
             </div>
 
             <!-- Additional template fields: generated from the inspected cell map -->
-<div class="form-section-title">Additional Medical Details</div><div class="form-grid-3"><div class="form-group" data-condition="medical_unfit_disease"><label for="extra_medical_unfit_disease_details">Explanation for medical unfit disease</label><input id="extra_medical_unfit_disease_details" class="form-input" name="medical_unfit_disease_details" type="text" maxlength="180"></div><div class="form-group" data-condition="medical_addiction"><label for="extra_medical_addiction_details">Explanation for medical addiction</label><input id="extra_medical_addiction_details" class="form-input" name="medical_addiction_details" type="text" maxlength="180"></div><div class="form-group" data-condition="medical_psychiatric"><label for="extra_medical_psychiatric_details">Explanation for medical psychiatric</label><input id="extra_medical_psychiatric_details" class="form-input" name="medical_psychiatric_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_malaria"><label for="extra_med_malaria_details">Explanation for med malaria</label><input id="extra_med_malaria_details" class="form-input" name="med_malaria_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_diabetes"><label for="extra_med_diabetes_details">Explanation for med diabetes</label><input id="extra_med_diabetes_details" class="form-input" name="med_diabetes_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_epilepsy"><label for="extra_med_epilepsy_details">Explanation for med epilepsy</label><input id="extra_med_epilepsy_details" class="form-input" name="med_epilepsy_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_nervous"><label for="extra_med_nervous_details">Explanation for med nervous</label><input id="extra_med_nervous_details" class="form-input" name="med_nervous_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_hepatitis"><label for="extra_med_hepatitis_details">Explanation for med hepatitis</label><input id="extra_med_hepatitis_details" class="form-input" name="med_hepatitis_details" type="text" maxlength="180"></div></div>
+            <div class="form-section-title" id="secMedDetailsTitle" style="display:none;">Additional Medical Details</div><div class="form-grid-3"><div class="form-group" data-condition="medical_unfit_disease"><label for="extra_medical_unfit_disease_details">Unfit disease explanation <span class="req">*</span></label><input id="extra_medical_unfit_disease_details" class="form-input" name="medical_unfit_disease_details" type="text" maxlength="180"></div><div class="form-group" data-condition="medical_addiction"><label for="extra_medical_addiction_details">Alcohol / drug addiction details <span class="req">*</span></label><input id="extra_medical_addiction_details" class="form-input" name="medical_addiction_details" type="text" maxlength="180"></div><div class="form-group" data-condition="medical_psychiatric"><label for="extra_medical_psychiatric_details">Psychiatric treatment details <span class="req">*</span></label><input id="extra_medical_psychiatric_details" class="form-input" name="medical_psychiatric_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_malaria"><label for="extra_med_malaria_details">Malaria history details <span class="req">*</span></label><input id="extra_med_malaria_details" class="form-input" name="med_malaria_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_diabetes"><label for="extra_med_diabetes_details">Diabetes history details <span class="req">*</span></label><input id="extra_med_diabetes_details" class="form-input" name="med_diabetes_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_epilepsy"><label for="extra_med_epilepsy_details">Epilepsy history details <span class="req">*</span></label><input id="extra_med_epilepsy_details" class="form-input" name="med_epilepsy_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_nervous"><label for="extra_med_nervous_details">Nervous disability details <span class="req">*</span></label><input id="extra_med_nervous_details" class="form-input" name="med_nervous_details" type="text" maxlength="180"></div><div class="form-group" data-condition="med_hepatitis"><label for="extra_med_hepatitis_details">Hepatitis history details <span class="req">*</span></label><input id="extra_med_hepatitis_details" class="form-input" name="med_hepatitis_details" type="text" maxlength="180"></div></div>
           </div>
 
 
           <!-- =================================================================
                STEP 3: TRAVEL DOCUMENTS & ACADEMICS
                ================================================================= -->
-          <div class="step-content" data-step="3" style="display:none;">
+          <div class="step-content" id="stepPanel3" data-step="3" role="tabpanel" aria-labelledby="stepTab3" style="display:none;">
             <div class="step-header">
               <div>
                 <h2>Section 3: Travel Documents, Visas &amp; Academics</h2>
@@ -685,7 +699,7 @@
             <div class="form-grid-3">
               <div class="form-group">
                 <label for="pptNo">Passport Number <span class="req">*</span></label>
-                <input type="text" id="pptNo" name="passport_no" class="form-input" placeholder="e.g. Z1234567" required>
+                <input type="text" id="pptNo" name="passport_no" class="form-input" placeholder="e.g. Z1234567" autocomplete="off" required>
               </div>
 
               <div class="form-group">
@@ -733,12 +747,24 @@
               </div>
 
               <div class="form-group">
-                <label for="usVisaDoi">U.S. Visa Date of Issue</label>
+                <label for="extra_us_visa_no">U.S. Visa Number <span class="req us-visa-req" style="display:none;">*</span></label>
+                <input id="extra_us_visa_no" class="form-input" name="us_visa_no" type="text" maxlength="120" placeholder="Visa Control / Foil No.">
+              </div>
+
+              <div class="form-group">
+                <label for="extra_us_visa_poi">U.S. Visa Place of Issue <span class="req us-visa-req" style="display:none;">*</span></label>
+                <input id="extra_us_visa_poi" class="form-input" name="us_visa_poi" type="text" maxlength="120" placeholder="e.g. Mumbai / Chennai">
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="usVisaDoi">U.S. Visa Date of Issue <span class="req us-visa-req" style="display:none;">*</span></label>
                 <input type="date" id="usVisaDoi" name="us_visa_doi" class="form-input">
               </div>
 
               <div class="form-group">
-                <label for="usVisaDoe">U.S. Visa Date of Expiry</label>
+                <label for="usVisaDoe">U.S. Visa Date of Expiry <span class="req us-visa-req" style="display:none;">*</span></label>
                 <input type="date" id="usVisaDoe" name="us_visa_doe" class="form-input">
               </div>
             </div>
@@ -770,23 +796,23 @@
                     <th>From Date</th>
                     <th>To Date</th>
                     <th>Highest Qualification Attained</th>
-                    <th>Action</th>
+                    <th class="no-print">Action</th>
                   </tr>
                 </thead>
                 <tbody id="eduTableBody">
                   <tr>
-                    <td><input type="text" name="edu_school_1" placeholder="High School / Senior Secondary"></td>
-                    <td><input type="date" name="edu_from_1" style="width:130px;"></td>
-                    <td><input type="date" name="edu_to_1" style="width:130px;"></td>
-                    <td><input type="text" name="edu_degree_1" placeholder="10th / 12th Standard"></td>
-                    <td style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row">×</button></td>
+                    <td><input type="text" name="edu_school_1" placeholder="High School / Senior Secondary" aria-label="Education 1 School, College, or University"></td>
+                    <td><input type="date" name="edu_from_1" aria-label="Education 1 From Date" style="width:130px;"></td>
+                    <td><input type="date" name="edu_to_1" aria-label="Education 1 To Date" style="width:130px;"></td>
+                    <td><input type="text" name="edu_degree_1" placeholder="10th / 12th Standard" aria-label="Education 1 Highest Qualification"></td>
+                    <td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row" aria-label="Delete education row">×</button></td>
                   </tr>
                   <tr>
-                    <td><input type="text" name="edu_school_2" placeholder="College / Maritime University"></td>
-                    <td><input type="date" name="edu_from_2" style="width:130px;"></td>
-                    <td><input type="date" name="edu_to_2" style="width:130px;"></td>
-                    <td><input type="text" name="edu_degree_2" placeholder="B.Sc / B.Tech / Diploma / Degree"></td>
-                    <td style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row">×</button></td>
+                    <td><input type="text" name="edu_school_2" placeholder="College / Maritime University" aria-label="Education 2 School, College, or University"></td>
+                    <td><input type="date" name="edu_from_2" aria-label="Education 2 From Date" style="width:130px;"></td>
+                    <td><input type="date" name="edu_to_2" aria-label="Education 2 To Date" style="width:130px;"></td>
+                    <td><input type="text" name="edu_degree_2" placeholder="B.Sc / B.Tech / Diploma / Degree" aria-label="Education 2 Highest Qualification"></td>
+                    <td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row" aria-label="Delete education row">×</button></td>
                   </tr>
                 </tbody>
               </table>
@@ -801,17 +827,17 @@
                 <input type="text" id="preseaInst" name="presea_institute" class="form-input" placeholder="e.g. T.S. Chanakya / Tolani / MERI">
               </div>
               <div class="form-group">
-                <label>Period (From - To)</label>
+                <label for="preseaFrom">Period (From - To)</label>
                 <div class="form-grid-2" style="gap:6px;">
-                  <input type="date" name="presea_from" class="form-input">
-                  <input type="date" name="presea_to" class="form-input">
+                  <input type="date" id="preseaFrom" name="presea_from" class="form-input" aria-label="Pre-Sea Training From Date">
+                  <input type="date" id="preseaTo" name="presea_to" class="form-input" aria-label="Pre-Sea Training To Date">
                 </div>
               </div>
               <div class="form-group">
-                <label>Grade / Marks &bull; Degree</label>
+                <label for="preseaGrade">Grade / Marks &bull; Degree</label>
                 <div class="form-grid-2" style="gap:6px;">
-                  <input type="text" name="presea_grade" class="form-input" placeholder="Grade %">
-                  <input type="text" name="presea_degree" class="form-input" placeholder="Degree / Dip.">
+                  <input type="text" id="preseaGrade" name="presea_grade" class="form-input" placeholder="Grade %" aria-label="Pre-Sea Training Grade or Marks">
+                  <input type="text" id="preseaDegree" name="presea_degree" class="form-input" placeholder="Degree / Dip." aria-label="Pre-Sea Training Degree or Diploma">
                 </div>
               </div>
             </div>
@@ -822,30 +848,30 @@
                 <input type="text" id="cadetInst" name="cadet_institute" class="form-input" placeholder="Maritime Academy / Institute">
               </div>
               <div class="form-group">
-                <label>Period (From - To)</label>
+                <label for="cadetFrom">Period (From - To)</label>
                 <div class="form-grid-2" style="gap:6px;">
-                  <input type="date" name="cadet_from" class="form-input">
-                  <input type="date" name="cadet_to" class="form-input">
+                  <input type="date" id="cadetFrom" name="cadet_from" class="form-input" aria-label="DNS / HND / TME Training From Date">
+                  <input type="date" id="cadetTo" name="cadet_to" class="form-input" aria-label="DNS / HND / TME Training To Date">
                 </div>
               </div>
               <div class="form-group">
-                <label>Grade / Marks &bull; Degree</label>
+                <label for="cadetGrade">Grade / Marks &bull; Degree</label>
                 <div class="form-grid-2" style="gap:6px;">
-                  <input type="text" name="cadet_grade" class="form-input" placeholder="Grade %">
-                  <input type="text" name="cadet_degree" class="form-input" placeholder="Degree / Cert">
+                  <input type="text" id="cadetGrade" name="cadet_grade" class="form-input" placeholder="Grade %" aria-label="DNS / HND / TME Grade or Marks">
+                  <input type="text" id="cadetDegree" name="cadet_degree" class="form-input" placeholder="Degree / Cert" aria-label="DNS / HND / TME Degree or Certificate">
                 </div>
               </div>
             </div>
 
             <!-- Additional template fields: generated from the inspected cell map -->
-<div class="form-section-title">Additional Travel and Training Records</div><div class="form-grid-3"><div class="form-group"><label for="extra_us_visa_poi">U.S. visa place of issue</label><input id="extra_us_visa_poi" class="form-input" name="us_visa_poi" type="text" maxlength="120"></div><div class="form-group"><label for="extra_us_visa_no">U.S. visa number</label><input id="extra_us_visa_no" class="form-input" name="us_visa_no" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_2_institute">DNS / HND / TME 2 institute</label><input id="extra_cadet_2_institute" class="form-input" name="cadet_2_institute" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_2_from">DNS / HND / TME 2 from</label><input id="extra_cadet_2_from" class="form-input" name="cadet_2_from" type="date" maxlength="120"></div><div class="form-group"><label for="extra_cadet_2_to">DNS / HND / TME 2 to</label><input id="extra_cadet_2_to" class="form-input" name="cadet_2_to" type="date" maxlength="120"></div><div class="form-group"><label for="extra_cadet_2_grade">DNS / HND / TME 2 grade / marks</label><input id="extra_cadet_2_grade" class="form-input" name="cadet_2_grade" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_2_degree">DNS / HND / TME 2 degree</label><input id="extra_cadet_2_degree" class="form-input" name="cadet_2_degree" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_3_institute">DNS / HND / TME 3 institute</label><input id="extra_cadet_3_institute" class="form-input" name="cadet_3_institute" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_3_from">DNS / HND / TME 3 from</label><input id="extra_cadet_3_from" class="form-input" name="cadet_3_from" type="date" maxlength="120"></div><div class="form-group"><label for="extra_cadet_3_to">DNS / HND / TME 3 to</label><input id="extra_cadet_3_to" class="form-input" name="cadet_3_to" type="date" maxlength="120"></div><div class="form-group"><label for="extra_cadet_3_grade">DNS / HND / TME 3 grade / marks</label><input id="extra_cadet_3_grade" class="form-input" name="cadet_3_grade" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_3_degree">DNS / HND / TME 3 degree</label><input id="extra_cadet_3_degree" class="form-input" name="cadet_3_degree" type="text" maxlength="120"></div></div><div class="form-section-title">Additional Visas</div><p class="hint">Include the visa type and number in the name. Maximum 10 records.</p><div class="table-responsive"><table class="data-entry-table"><thead><tr><th>visa name</th><th>visa issue date</th><th>visa poi</th><th>visa expiry date</th><th>Remove</th></tr></thead><tbody id="visasTableBody" data-repeat="visas"></tbody></table></div><button type="button" class="btn-add-row" data-add-repeat="visas">+ Add visas record</button>
+<div class="form-section-title">5. Additional Cadetship &amp; Training Records</div><div class="form-grid-3"><div class="form-group"><label for="extra_cadet_2_institute">DNS / HND / TME 2 Institute</label><input id="extra_cadet_2_institute" class="form-input" name="cadet_2_institute" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_2_from">DNS / HND / TME 2 From Date</label><input id="extra_cadet_2_from" class="form-input" name="cadet_2_from" type="date"></div><div class="form-group"><label for="extra_cadet_2_to">DNS / HND / TME 2 To Date</label><input id="extra_cadet_2_to" class="form-input" name="cadet_2_to" type="date"></div><div class="form-group"><label for="extra_cadet_2_grade">DNS / HND / TME 2 Grade / Marks</label><input id="extra_cadet_2_grade" class="form-input" name="cadet_2_grade" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_2_degree">DNS / HND / TME 2 Degree</label><input id="extra_cadet_2_degree" class="form-input" name="cadet_2_degree" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_3_institute">DNS / HND / TME 3 Institute</label><input id="extra_cadet_3_institute" class="form-input" name="cadet_3_institute" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_3_from">DNS / HND / TME 3 From Date</label><input id="extra_cadet_3_from" class="form-input" name="cadet_3_from" type="date"></div><div class="form-group"><label for="extra_cadet_3_to">DNS / HND / TME 3 To Date</label><input id="extra_cadet_3_to" class="form-input" name="cadet_3_to" type="date"></div><div class="form-group"><label for="extra_cadet_3_grade">DNS / HND / TME 3 Grade / Marks</label><input id="extra_cadet_3_grade" class="form-input" name="cadet_3_grade" type="text" maxlength="120"></div><div class="form-group"><label for="extra_cadet_3_degree">DNS / HND / TME 3 Degree</label><input id="extra_cadet_3_degree" class="form-input" name="cadet_3_degree" type="text" maxlength="120"></div></div><div class="form-section-title">6. Additional Visas</div><p class="hint">Include the visa type and number in the name. Maximum 10 records.</p><div class="table-responsive"><table class="data-entry-table"><thead><tr><th>Visa Type &amp; Number</th><th>Date of Issue</th><th>Place of Issue</th><th>Date of Expiry</th><th class="no-print">Remove</th></tr></thead><tbody id="visasTableBody" data-repeat="visas"></tbody></table></div><button type="button" class="btn-add-row" data-add-repeat="visas">+ Add Visa Record</button>
           </div>
 
 
           <!-- =================================================================
                STEP 4: FLAG DOCUMENTS, CDC & COC LICENCES
                ================================================================= -->
-          <div class="step-content" data-step="4" style="display:none;">
+          <div class="step-content" id="stepPanel4" data-step="4" role="tabpanel" aria-labelledby="stepTab4" style="display:none;">
             <div class="step-header">
               <div>
                 <h2>Section 4: Flag Documents, CDC &amp; CoC Licences</h2>
@@ -859,7 +885,7 @@
             <div class="form-grid-2">
               <div class="form-group">
                 <label for="indosNum">INDOS Number <span class="req">*</span></label>
-                <input type="text" id="indosNum" name="indos_number" class="form-input" placeholder="e.g. 09NL1234" required>
+                <input type="text" id="indosNum" name="indos_number" class="form-input" placeholder="e.g. 09NL1234" autocomplete="off" required>
               </div>
               <div class="form-group">
                 <label for="indosIssued">Issuing Authority</label>
@@ -883,73 +909,73 @@
                 <tbody>
                   <tr>
                     <td><b>Indian CDC</b> <span class="req">*</span></td>
-                    <td><input type="text" name="cdc_indian_no" placeholder="Indian CDC No." required></td>
-                    <td><input type="date" name="cdc_indian_doi"></td>
-                    <td><input type="date" name="cdc_indian_doe"></td>
-                    <td><input type="text" name="cdc_indian_poi" placeholder="e.g. Mumbai / Kolkata"></td>
+                    <td><input type="text" name="cdc_indian_no" placeholder="Indian CDC No." aria-label="Indian CDC Number" autocomplete="off" required></td>
+                    <td><input type="date" name="cdc_indian_doi" aria-label="Indian CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_indian_doe" aria-label="Indian CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_indian_poi" placeholder="e.g. Mumbai / Kolkata" aria-label="Indian CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Panama CDC</td>
-                    <td><input type="text" name="cdc_panama_no" placeholder="Panama Book No."></td>
-                    <td><input type="date" name="cdc_panama_doi"></td>
-                    <td><input type="date" name="cdc_panama_doe"></td>
-                    <td><input type="text" name="cdc_panama_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_panama_no" placeholder="Panama Book No." aria-label="Panama CDC Number"></td>
+                    <td><input type="date" name="cdc_panama_doi" aria-label="Panama CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_panama_doe" aria-label="Panama CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_panama_poi" placeholder="Place" aria-label="Panama CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Liberian CDC</td>
-                    <td><input type="text" name="cdc_liberian_no" placeholder="Liberian Book No."></td>
-                    <td><input type="date" name="cdc_liberian_doi"></td>
-                    <td><input type="date" name="cdc_liberian_doe"></td>
-                    <td><input type="text" name="cdc_liberian_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_liberian_no" placeholder="Liberian Book No." aria-label="Liberian CDC Number"></td>
+                    <td><input type="date" name="cdc_liberian_doi" aria-label="Liberian CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_liberian_doe" aria-label="Liberian CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_liberian_poi" placeholder="Place" aria-label="Liberian CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Honduras CDC</td>
-                    <td><input type="text" name="cdc_honduras_no" placeholder="Honduras Book No."></td>
-                    <td><input type="date" name="cdc_honduras_doi"></td>
-                    <td><input type="date" name="cdc_honduras_doe"></td>
-                    <td><input type="text" name="cdc_honduras_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_honduras_no" placeholder="Honduras Book No." aria-label="Honduras CDC Number"></td>
+                    <td><input type="date" name="cdc_honduras_doi" aria-label="Honduras CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_honduras_doe" aria-label="Honduras CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_honduras_poi" placeholder="Place" aria-label="Honduras CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Cook Islands CDC</td>
-                    <td><input type="text" name="cdc_cook_no" placeholder="Cook Islands No."></td>
-                    <td><input type="date" name="cdc_cook_doi"></td>
-                    <td><input type="date" name="cdc_cook_doe"></td>
-                    <td><input type="text" name="cdc_cook_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_cook_no" placeholder="Cook Islands No." aria-label="Cook Islands CDC Number"></td>
+                    <td><input type="date" name="cdc_cook_doi" aria-label="Cook Islands CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_cook_doe" aria-label="Cook Islands CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_cook_poi" placeholder="Place" aria-label="Cook Islands CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Bahamas CDC</td>
-                    <td><input type="text" name="cdc_bahamas_no" placeholder="Bahamas Book No."></td>
-                    <td><input type="date" name="cdc_bahamas_doi"></td>
-                    <td><input type="date" name="cdc_bahamas_doe"></td>
-                    <td><input type="text" name="cdc_bahamas_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_bahamas_no" placeholder="Bahamas Book No." aria-label="Bahamas CDC Number"></td>
+                    <td><input type="date" name="cdc_bahamas_doi" aria-label="Bahamas CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_bahamas_doe" aria-label="Bahamas CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_bahamas_poi" placeholder="Place" aria-label="Bahamas CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Belize CDC</td>
-                    <td><input type="text" name="cdc_belize_no" placeholder="Belize Book No."></td>
-                    <td><input type="date" name="cdc_belize_doi"></td>
-                    <td><input type="date" name="cdc_belize_doe"></td>
-                    <td><input type="text" name="cdc_belize_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_belize_no" placeholder="Belize Book No." aria-label="Belize CDC Number"></td>
+                    <td><input type="date" name="cdc_belize_doi" aria-label="Belize CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_belize_doe" aria-label="Belize CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_belize_poi" placeholder="Place" aria-label="Belize CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Vanuatu CDC</td>
-                    <td><input type="text" name="cdc_vanuatu_no" placeholder="Vanuatu Book No."></td>
-                    <td><input type="date" name="cdc_vanuatu_doi"></td>
-                    <td><input type="date" name="cdc_vanuatu_doe"></td>
-                    <td><input type="text" name="cdc_vanuatu_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_vanuatu_no" placeholder="Vanuatu Book No." aria-label="Vanuatu CDC Number"></td>
+                    <td><input type="date" name="cdc_vanuatu_doi" aria-label="Vanuatu CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_vanuatu_doe" aria-label="Vanuatu CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_vanuatu_poi" placeholder="Place" aria-label="Vanuatu CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Palau CDC</td>
-                    <td><input type="text" name="cdc_palau_no" placeholder="Palau Book No."></td>
-                    <td><input type="date" name="cdc_palau_doi"></td>
-                    <td><input type="date" name="cdc_palau_doe"></td>
-                    <td><input type="text" name="cdc_palau_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_palau_no" placeholder="Palau Book No." aria-label="Palau CDC Number"></td>
+                    <td><input type="date" name="cdc_palau_doi" aria-label="Palau CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_palau_doe" aria-label="Palau CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_palau_poi" placeholder="Place" aria-label="Palau CDC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Other Flag CDC</td>
-                    <td><input type="text" name="cdc_other_no" placeholder="Flag &amp; Book No."></td>
-                    <td><input type="date" name="cdc_other_doi"></td>
-                    <td><input type="date" name="cdc_other_doe"></td>
-                    <td><input type="text" name="cdc_other_poi" placeholder="Place"></td>
+                    <td><input type="text" name="cdc_other_no" placeholder="Flag &amp; Book No." aria-label="Other Flag CDC Number"></td>
+                    <td><input type="date" name="cdc_other_doi" aria-label="Other Flag CDC Date of Issue"></td>
+                    <td><input type="date" name="cdc_other_doe" aria-label="Other Flag CDC Date of Expiry"></td>
+                    <td><input type="text" name="cdc_other_poi" placeholder="Place" aria-label="Other Flag CDC Place of Issue"></td>
                   </tr>
                 </tbody>
               </table>
@@ -972,51 +998,51 @@
                 <tbody>
                   <tr>
                     <td><b>Indian CoC</b></td>
-                    <td><input type="text" name="coc_indian_rank" placeholder="e.g. Master (FG) / Ch.Eng"></td>
-                    <td><input type="text" name="coc_indian_no" placeholder="Certificate No."></td>
-                    <td><input type="date" name="coc_indian_doi"></td>
-                    <td><input type="date" name="coc_indian_doe"></td>
-                    <td><input type="text" name="coc_indian_poi" placeholder="Place"></td>
+                    <td><input type="text" name="coc_indian_rank" placeholder="e.g. Master (FG) / Ch.Eng" aria-label="Indian CoC Rank or Grade"></td>
+                    <td><input type="text" name="coc_indian_no" placeholder="Certificate No." aria-label="Indian CoC Certificate Number"></td>
+                    <td><input type="date" name="coc_indian_doi" aria-label="Indian CoC Date of Issue"></td>
+                    <td><input type="date" name="coc_indian_doe" aria-label="Indian CoC Date of Expiry"></td>
+                    <td><input type="text" name="coc_indian_poi" placeholder="Place" aria-label="Indian CoC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Honduras License</td>
-                    <td><input type="text" name="coc_honduras_rank" placeholder="Rank"></td>
-                    <td><input type="text" name="coc_honduras_no" placeholder="Certificate No."></td>
-                    <td><input type="date" name="coc_honduras_doi"></td>
-                    <td><input type="date" name="coc_honduras_doe"></td>
-                    <td><input type="text" name="coc_honduras_poi" placeholder="Place"></td>
+                    <td><input type="text" name="coc_honduras_rank" placeholder="Rank" aria-label="Honduras License Rank or Grade"></td>
+                    <td><input type="text" name="coc_honduras_no" placeholder="Certificate No." aria-label="Honduras License Certificate Number"></td>
+                    <td><input type="date" name="coc_honduras_doi" aria-label="Honduras License Date of Issue"></td>
+                    <td><input type="date" name="coc_honduras_doe" aria-label="Honduras License Date of Expiry"></td>
+                    <td><input type="text" name="coc_honduras_poi" placeholder="Place" aria-label="Honduras License Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>UK CoC</td>
-                    <td><input type="text" name="coc_uk_rank" placeholder="Rank"></td>
-                    <td><input type="text" name="coc_uk_no" placeholder="Certificate No."></td>
-                    <td><input type="date" name="coc_uk_doi"></td>
-                    <td><input type="date" name="coc_uk_doe"></td>
-                    <td><input type="text" name="coc_uk_poi" placeholder="Place"></td>
+                    <td><input type="text" name="coc_uk_rank" placeholder="Rank" aria-label="UK CoC Rank or Grade"></td>
+                    <td><input type="text" name="coc_uk_no" placeholder="Certificate No." aria-label="UK CoC Certificate Number"></td>
+                    <td><input type="date" name="coc_uk_doi" aria-label="UK CoC Date of Issue"></td>
+                    <td><input type="date" name="coc_uk_doe" aria-label="UK CoC Date of Expiry"></td>
+                    <td><input type="text" name="coc_uk_poi" placeholder="Place" aria-label="UK CoC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Panama CoC</td>
-                    <td><input type="text" name="coc_panama_rank" placeholder="Rank"></td>
-                    <td><input type="text" name="coc_panama_no" placeholder="Certificate No."></td>
-                    <td><input type="date" name="coc_panama_doi"></td>
-                    <td><input type="date" name="coc_panama_doe"></td>
-                    <td><input type="text" name="coc_panama_poi" placeholder="Place"></td>
+                    <td><input type="text" name="coc_panama_rank" placeholder="Rank" aria-label="Panama CoC Rank or Grade"></td>
+                    <td><input type="text" name="coc_panama_no" placeholder="Certificate No." aria-label="Panama CoC Certificate Number"></td>
+                    <td><input type="date" name="coc_panama_doi" aria-label="Panama CoC Date of Issue"></td>
+                    <td><input type="date" name="coc_panama_doe" aria-label="Panama CoC Date of Expiry"></td>
+                    <td><input type="text" name="coc_panama_poi" placeholder="Place" aria-label="Panama CoC Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Cook Islands License</td>
-                    <td><input type="text" name="coc_cook_rank" placeholder="Rank"></td>
-                    <td><input type="text" name="coc_cook_no" placeholder="Certificate No."></td>
-                    <td><input type="date" name="coc_cook_doi"></td>
-                    <td><input type="date" name="coc_cook_doe"></td>
-                    <td><input type="text" name="coc_cook_poi" placeholder="Place"></td>
+                    <td><input type="text" name="coc_cook_rank" placeholder="Rank" aria-label="Cook Islands License Rank or Grade"></td>
+                    <td><input type="text" name="coc_cook_no" placeholder="Certificate No." aria-label="Cook Islands License Certificate Number"></td>
+                    <td><input type="date" name="coc_cook_doi" aria-label="Cook Islands License Date of Issue"></td>
+                    <td><input type="date" name="coc_cook_doe" aria-label="Cook Islands License Date of Expiry"></td>
+                    <td><input type="text" name="coc_cook_poi" placeholder="Place" aria-label="Cook Islands License Place of Issue"></td>
                   </tr>
                   <tr>
                     <td>Other Flag License</td>
-                    <td><input type="text" name="coc_other_rank" placeholder="Flag &amp; Rank"></td>
-                    <td><input type="text" name="coc_other_no" placeholder="Certificate No."></td>
-                    <td><input type="date" name="coc_other_doi"></td>
-                    <td><input type="date" name="coc_other_doe"></td>
-                    <td><input type="text" name="coc_other_poi" placeholder="Place"></td>
+                    <td><input type="text" name="coc_other_rank" placeholder="Flag &amp; Rank" aria-label="Other Flag License Rank or Grade"></td>
+                    <td><input type="text" name="coc_other_no" placeholder="Certificate No." aria-label="Other Flag License Certificate Number"></td>
+                    <td><input type="date" name="coc_other_doi" aria-label="Other Flag License Date of Issue"></td>
+                    <td><input type="date" name="coc_other_doe" aria-label="Other Flag License Date of Expiry"></td>
+                    <td><input type="text" name="coc_other_poi" placeholder="Place" aria-label="Other Flag License Place of Issue"></td>
                   </tr>
                 </tbody>
               </table>
@@ -1040,74 +1066,74 @@
                   <tr>
                     <td>OTFC (Oil Tanker Familiarization)</td>
                     <td>Basic / Level I</td>
-                    <td><input type="text" name="cert_otfc_no"></td>
-                    <td><input type="date" name="cert_otfc_doi"></td>
-                    <td><input type="date" name="cert_otfc_doe"></td>
-                    <td><input type="text" name="cert_otfc_by" placeholder="Institute"></td>
+                    <td><input type="text" name="cert_otfc_no" aria-label="OTFC Certificate Number"></td>
+                    <td><input type="date" name="cert_otfc_doi" aria-label="OTFC Date of Issue"></td>
+                    <td><input type="date" name="cert_otfc_doe" aria-label="OTFC Date of Expiry"></td>
+                    <td><input type="text" name="cert_otfc_by" placeholder="Institute" aria-label="OTFC Issued By"></td>
                   </tr>
                   <tr>
                     <td>CTFC (Chemical Tanker Familiarization)</td>
                     <td>Basic / Level I</td>
-                    <td><input type="text" name="cert_ctfc_no"></td>
-                    <td><input type="date" name="cert_ctfc_doi"></td>
-                    <td><input type="date" name="cert_ctfc_doe"></td>
-                    <td><input type="text" name="cert_ctfc_by" placeholder="Institute"></td>
+                    <td><input type="text" name="cert_ctfc_no" aria-label="CTFC Certificate Number"></td>
+                    <td><input type="date" name="cert_ctfc_doi" aria-label="CTFC Date of Issue"></td>
+                    <td><input type="date" name="cert_ctfc_doe" aria-label="CTFC Date of Expiry"></td>
+                    <td><input type="text" name="cert_ctfc_by" placeholder="Institute" aria-label="CTFC Issued By"></td>
                   </tr>
                   <tr>
                     <td>LGTC (Liquid Gas Tanker Familiarization)</td>
                     <td>Basic / Level I</td>
-                    <td><input type="text" name="cert_lgtc_no"></td>
-                    <td><input type="date" name="cert_lgtc_doi"></td>
-                    <td><input type="date" name="cert_lgtc_doe"></td>
-                    <td><input type="text" name="cert_lgtc_by" placeholder="Institute"></td>
+                    <td><input type="text" name="cert_lgtc_no" aria-label="LGTC Certificate Number"></td>
+                    <td><input type="date" name="cert_lgtc_doi" aria-label="LGTC Date of Issue"></td>
+                    <td><input type="date" name="cert_lgtc_doe" aria-label="LGTC Date of Expiry"></td>
+                    <td><input type="text" name="cert_lgtc_by" placeholder="Institute" aria-label="LGTC Issued By"></td>
                   </tr>
                   <tr>
                     <td>TASCO (Advanced Oil Tanker Training)</td>
                     <td>Advanced / Level II</td>
-                    <td><input type="text" name="cert_tasco_no"></td>
-                    <td><input type="date" name="cert_tasco_doi"></td>
-                    <td><input type="date" name="cert_tasco_doe"></td>
-                    <td><input type="text" name="cert_tasco_by" placeholder="Institute"></td>
+                    <td><input type="text" name="cert_tasco_no" aria-label="TASCO Certificate Number"></td>
+                    <td><input type="date" name="cert_tasco_doi" aria-label="TASCO Date of Issue"></td>
+                    <td><input type="date" name="cert_tasco_doe" aria-label="TASCO Date of Expiry"></td>
+                    <td><input type="text" name="cert_tasco_by" placeholder="Institute" aria-label="TASCO Issued By"></td>
                   </tr>
                   <tr>
                     <td>CHEMCO (Advanced Chemical Tanker Training)</td>
                     <td>Advanced / Level II</td>
-                    <td><input type="text" name="cert_chemco_no"></td>
-                    <td><input type="date" name="cert_chemco_doi"></td>
-                    <td><input type="date" name="cert_chemco_doe"></td>
-                    <td><input type="text" name="cert_chemco_by" placeholder="Institute"></td>
+                    <td><input type="text" name="cert_chemco_no" aria-label="CHEMCO Certificate Number"></td>
+                    <td><input type="date" name="cert_chemco_doi" aria-label="CHEMCO Date of Issue"></td>
+                    <td><input type="date" name="cert_chemco_doe" aria-label="CHEMCO Date of Expiry"></td>
+                    <td><input type="text" name="cert_chemco_by" placeholder="Institute" aria-label="CHEMCO Issued By"></td>
                   </tr>
                   <tr>
                     <td>GASCO (Advanced Gas Tanker Training)</td>
                     <td>Advanced / Level II</td>
-                    <td><input type="text" name="cert_gasco_no"></td>
-                    <td><input type="date" name="cert_gasco_doi"></td>
-                    <td><input type="date" name="cert_gasco_doe"></td>
-                    <td><input type="text" name="cert_gasco_by" placeholder="Institute"></td>
+                    <td><input type="text" name="cert_gasco_no" aria-label="GASCO Certificate Number"></td>
+                    <td><input type="date" name="cert_gasco_doi" aria-label="GASCO Date of Issue"></td>
+                    <td><input type="date" name="cert_gasco_doe" aria-label="GASCO Date of Expiry"></td>
+                    <td><input type="text" name="cert_gasco_by" placeholder="Institute" aria-label="GASCO Issued By"></td>
                   </tr>
                   <tr>
                     <td>DCE - Oil Endorsement</td>
-                    <td><input type="text" name="dce_oil_level" placeholder="Level I / II"></td>
-                    <td><input type="text" name="dce_oil_no"></td>
-                    <td><input type="date" name="dce_oil_doi"></td>
-                    <td><input type="date" name="dce_oil_doe"></td>
-                    <td><input type="text" name="dce_oil_by" placeholder="MMD / DG"></td>
+                    <td><input type="text" name="dce_oil_level" placeholder="Level I / II" aria-label="DCE Oil Level or Grade"></td>
+                    <td><input type="text" name="dce_oil_no" aria-label="DCE Oil Certificate Number"></td>
+                    <td><input type="date" name="dce_oil_doi" aria-label="DCE Oil Date of Issue"></td>
+                    <td><input type="date" name="dce_oil_doe" aria-label="DCE Oil Date of Expiry"></td>
+                    <td><input type="text" name="dce_oil_by" placeholder="MMD / DG" aria-label="DCE Oil Issued By"></td>
                   </tr>
                   <tr>
                     <td>DCE - Chemical Endorsement</td>
-                    <td><input type="text" name="dce_chem_level" placeholder="Level I / II"></td>
-                    <td><input type="text" name="dce_chem_no"></td>
-                    <td><input type="date" name="dce_chem_doi"></td>
-                    <td><input type="date" name="dce_chem_doe"></td>
-                    <td><input type="text" name="dce_chem_by" placeholder="MMD / DG"></td>
+                    <td><input type="text" name="dce_chem_level" placeholder="Level I / II" aria-label="DCE Chemical Level or Grade"></td>
+                    <td><input type="text" name="dce_chem_no" aria-label="DCE Chemical Certificate Number"></td>
+                    <td><input type="date" name="dce_chem_doi" aria-label="DCE Chemical Date of Issue"></td>
+                    <td><input type="date" name="dce_chem_doe" aria-label="DCE Chemical Date of Expiry"></td>
+                    <td><input type="text" name="dce_chem_by" placeholder="MMD / DG" aria-label="DCE Chemical Issued By"></td>
                   </tr>
                   <tr>
                     <td>DCE - Liquefied Gas Endorsement</td>
-                    <td><input type="text" name="dce_gas_level" placeholder="Level I / II"></td>
-                    <td><input type="text" name="dce_gas_no"></td>
-                    <td><input type="date" name="dce_gas_doi"></td>
-                    <td><input type="date" name="dce_gas_doe"></td>
-                    <td><input type="text" name="dce_gas_by" placeholder="MMD / DG"></td>
+                    <td><input type="text" name="dce_gas_level" placeholder="Level I / II" aria-label="DCE Liquefied Gas Level or Grade"></td>
+                    <td><input type="text" name="dce_gas_no" aria-label="DCE Liquefied Gas Certificate Number"></td>
+                    <td><input type="date" name="dce_gas_doi" aria-label="DCE Liquefied Gas Date of Issue"></td>
+                    <td><input type="date" name="dce_gas_doe" aria-label="DCE Liquefied Gas Date of Expiry"></td>
+                    <td><input type="text" name="dce_gas_by" placeholder="MMD / DG" aria-label="DCE Liquefied Gas Issued By"></td>
                   </tr>
                 </tbody>
               </table>
@@ -1116,15 +1142,15 @@
             <!-- Additional Licences -->
             <div class="form-section-title">5. Additional Licences</div>
             <p class="hint">Add further licences beyond the flag-specific entries above. Maximum 12 records.</p>
-            <div class="table-responsive"><table class="data-entry-table"><thead><tr><th>Issuing Flag / Country</th><th>Rank</th><th>Licence Number</th><th>Issue Date</th><th>Expiry Date</th><th>Place / Authority</th><th>Remove</th></tr></thead><tbody id="licencesTableBody" data-repeat="licences"></tbody></table></div>
-            <button type="button" class="btn-add-row" data-add-repeat="licences">+ Add licence record</button>
+            <div class="table-responsive"><table class="data-entry-table"><thead><tr><th>Issuing Flag / Country</th><th>Rank</th><th>Licence Number</th><th>Issue Date</th><th>Expiry Date</th><th>Place / Authority</th><th class="no-print">Remove</th></tr></thead><tbody id="licencesTableBody" data-repeat="licences"></tbody></table></div>
+            <button type="button" class="btn-add-row" data-add-repeat="licences">+ Add Licence Record</button>
           </div>
 
 
           <!-- =================================================================
                STEP 5: STCW COURSES & MARITIME CERTIFICATIONS
                ================================================================= -->
-          <div class="step-content" data-step="5" style="display:none;">
+          <div class="step-content" id="stepPanel5" data-step="5" role="tabpanel" aria-labelledby="stepTab5" style="display:none;">
             <div class="step-header">
               <div>
                 <h2>Section 5: STCW Courses &amp; Maritime Certifications</h2>
@@ -1149,94 +1175,94 @@
                 <tbody>
                   <tr>
                     <td><b>PST</b> (Personal Survival Techniques)</td>
-                    <td><input type="text" name="stcw_pst_no"></td>
-                    <td><input type="date" name="stcw_pst_doi"></td>
-                    <td><input type="date" name="stcw_pst_doe"></td>
-                    <td><input type="text" name="stcw_pst_by"></td>
+                    <td><input type="text" name="stcw_pst_no" aria-label="PST Certificate Number"></td>
+                    <td><input type="date" name="stcw_pst_doi" aria-label="PST Date of Issue"></td>
+                    <td><input type="date" name="stcw_pst_doe" aria-label="PST Date of Expiry"></td>
+                    <td><input type="text" name="stcw_pst_by" aria-label="PST Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>FPFF</b> (Fire Prevention &amp; Fire Fighting)</td>
-                    <td><input type="text" name="stcw_fpff_no"></td>
-                    <td><input type="date" name="stcw_fpff_doi"></td>
-                    <td><input type="date" name="stcw_fpff_doe"></td>
-                    <td><input type="text" name="stcw_fpff_by"></td>
+                    <td><input type="text" name="stcw_fpff_no" aria-label="FPFF Certificate Number"></td>
+                    <td><input type="date" name="stcw_fpff_doi" aria-label="FPFF Date of Issue"></td>
+                    <td><input type="date" name="stcw_fpff_doe" aria-label="FPFF Date of Expiry"></td>
+                    <td><input type="text" name="stcw_fpff_by" aria-label="FPFF Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>EFA</b> (Elementary First Aid)</td>
-                    <td><input type="text" name="stcw_efa_no"></td>
-                    <td><input type="date" name="stcw_efa_doi"></td>
-                    <td><input type="date" name="stcw_efa_doe"></td>
-                    <td><input type="text" name="stcw_efa_by"></td>
+                    <td><input type="text" name="stcw_efa_no" aria-label="EFA Certificate Number"></td>
+                    <td><input type="date" name="stcw_efa_doi" aria-label="EFA Date of Issue"></td>
+                    <td><input type="date" name="stcw_efa_doe" aria-label="EFA Date of Expiry"></td>
+                    <td><input type="text" name="stcw_efa_by" aria-label="EFA Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>PSSR</b> (Personal Safety &amp; Social Resp.)</td>
-                    <td><input type="text" name="stcw_pssr_no"></td>
-                    <td><input type="date" name="stcw_pssr_doi"></td>
-                    <td><input type="date" name="stcw_pssr_doe"></td>
-                    <td><input type="text" name="stcw_pssr_by"></td>
+                    <td><input type="text" name="stcw_pssr_no" aria-label="PSSR Certificate Number"></td>
+                    <td><input type="date" name="stcw_pssr_doi" aria-label="PSSR Date of Issue"></td>
+                    <td><input type="date" name="stcw_pssr_doe" aria-label="PSSR Date of Expiry"></td>
+                    <td><input type="text" name="stcw_pssr_by" aria-label="PSSR Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>STSDSD</b> (Security Training Designated Duties)</td>
-                    <td><input type="text" name="stcw_stsdsd_no"></td>
-                    <td><input type="date" name="stcw_stsdsd_doi"></td>
-                    <td><input type="date" name="stcw_stsdsd_doe"></td>
-                    <td><input type="text" name="stcw_stsdsd_by"></td>
+                    <td><input type="text" name="stcw_stsdsd_no" aria-label="STSDSD Certificate Number"></td>
+                    <td><input type="date" name="stcw_stsdsd_doi" aria-label="STSDSD Date of Issue"></td>
+                    <td><input type="date" name="stcw_stsdsd_doe" aria-label="STSDSD Date of Expiry"></td>
+                    <td><input type="text" name="stcw_stsdsd_by" aria-label="STSDSD Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>PSCRB</b> (Survival Craft &amp; Rescue Boats)</td>
-                    <td><input type="text" name="stcw_pscrb_no"></td>
-                    <td><input type="date" name="stcw_pscrb_doi"></td>
-                    <td><input type="date" name="stcw_pscrb_doe"></td>
-                    <td><input type="text" name="stcw_pscrb_by"></td>
+                    <td><input type="text" name="stcw_pscrb_no" aria-label="PSCRB Certificate Number"></td>
+                    <td><input type="date" name="stcw_pscrb_doi" aria-label="PSCRB Date of Issue"></td>
+                    <td><input type="date" name="stcw_pscrb_doe" aria-label="PSCRB Date of Expiry"></td>
+                    <td><input type="text" name="stcw_pscrb_by" aria-label="PSCRB Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>AFF</b> (Advanced Fire Fighting)</td>
-                    <td><input type="text" name="stcw_aff_no"></td>
-                    <td><input type="date" name="stcw_aff_doi"></td>
-                    <td><input type="date" name="stcw_aff_doe"></td>
-                    <td><input type="text" name="stcw_aff_by"></td>
+                    <td><input type="text" name="stcw_aff_no" aria-label="AFF Certificate Number"></td>
+                    <td><input type="date" name="stcw_aff_doi" aria-label="AFF Date of Issue"></td>
+                    <td><input type="date" name="stcw_aff_doe" aria-label="AFF Date of Expiry"></td>
+                    <td><input type="text" name="stcw_aff_by" aria-label="AFF Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>MFA / Medical Care</b></td>
-                    <td><input type="text" name="stcw_mfa_no"></td>
-                    <td><input type="date" name="stcw_mfa_doi"></td>
-                    <td><input type="date" name="stcw_mfa_doe"></td>
-                    <td><input type="text" name="stcw_mfa_by"></td>
+                    <td><input type="text" name="stcw_mfa_no" aria-label="MFA / Medical Care Certificate Number"></td>
+                    <td><input type="date" name="stcw_mfa_doi" aria-label="MFA / Medical Care Date of Issue"></td>
+                    <td><input type="date" name="stcw_mfa_doe" aria-label="MFA / Medical Care Date of Expiry"></td>
+                    <td><input type="text" name="stcw_mfa_by" aria-label="MFA / Medical Care Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>ECDIS</b> (Electronic Chart Display)</td>
-                    <td><input type="text" name="stcw_ecdis_no"></td>
-                    <td><input type="date" name="stcw_ecdis_doi"></td>
-                    <td><input type="date" name="stcw_ecdis_doe"></td>
-                    <td><input type="text" name="stcw_ecdis_by"></td>
+                    <td><input type="text" name="stcw_ecdis_no" aria-label="ECDIS Certificate Number"></td>
+                    <td><input type="date" name="stcw_ecdis_doi" aria-label="ECDIS Date of Issue"></td>
+                    <td><input type="date" name="stcw_ecdis_doe" aria-label="ECDIS Date of Expiry"></td>
+                    <td><input type="text" name="stcw_ecdis_by" aria-label="ECDIS Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>GMDSS / GOC</b></td>
-                    <td><input type="text" name="stcw_gmdss_no"></td>
-                    <td><input type="date" name="stcw_gmdss_doi"></td>
-                    <td><input type="date" name="stcw_gmdss_doe"></td>
-                    <td><input type="text" name="stcw_gmdss_by"></td>
+                    <td><input type="text" name="stcw_gmdss_no" aria-label="GMDSS / GOC Certificate Number"></td>
+                    <td><input type="date" name="stcw_gmdss_doi" aria-label="GMDSS / GOC Date of Issue"></td>
+                    <td><input type="date" name="stcw_gmdss_doe" aria-label="GMDSS / GOC Date of Expiry"></td>
+                    <td><input type="text" name="stcw_gmdss_by" aria-label="GMDSS / GOC Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>High Voltage (HV) Safety &gt; 1000V</b></td>
-                    <td><input type="text" name="stcw_hv_no"></td>
-                    <td><input type="date" name="stcw_hv_doi"></td>
-                    <td><input type="date" name="stcw_hv_doe"></td>
-                    <td><input type="text" name="stcw_hv_by"></td>
+                    <td><input type="text" name="stcw_hv_no" aria-label="High Voltage Certificate Number"></td>
+                    <td><input type="date" name="stcw_hv_doi" aria-label="High Voltage Date of Issue"></td>
+                    <td><input type="date" name="stcw_hv_doe" aria-label="High Voltage Date of Expiry"></td>
+                    <td><input type="text" name="stcw_hv_by" aria-label="High Voltage Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>Yellow Fever Vaccination</b></td>
-                    <td><input type="text" name="stcw_yf_no"></td>
-                    <td><input type="date" name="stcw_yf_doi"></td>
-                    <td><input type="date" name="stcw_yf_doe"></td>
-                    <td><input type="text" name="stcw_yf_by"></td>
+                    <td><input type="text" name="stcw_yf_no" aria-label="Yellow Fever Vaccination Number"></td>
+                    <td><input type="date" name="stcw_yf_doi" aria-label="Yellow Fever Vaccination Date of Issue"></td>
+                    <td><input type="date" name="stcw_yf_doe" aria-label="Yellow Fever Vaccination Date of Expiry"></td>
+                    <td><input type="text" name="stcw_yf_by" aria-label="Yellow Fever Vaccination Issued By"></td>
                   </tr>
                   <tr>
                     <td><b>Offshore: BOSIET / OPITO / H2S / HUET</b></td>
-                    <td><input type="text" name="stcw_offshore_no" placeholder="Cert No."></td>
-                    <td><input type="date" name="stcw_offshore_doi"></td>
-                    <td><input type="date" name="stcw_offshore_doe"></td>
-                    <td><input type="text" name="stcw_offshore_by" placeholder="OPITO Centre"></td>
+                    <td><input type="text" name="stcw_offshore_no" placeholder="Cert No." aria-label="Offshore Certificate Number"></td>
+                    <td><input type="date" name="stcw_offshore_doi" aria-label="Offshore Certificate Date of Issue"></td>
+                    <td><input type="date" name="stcw_offshore_doe" aria-label="Offshore Certificate Date of Expiry"></td>
+                    <td><input type="text" name="stcw_offshore_by" placeholder="OPITO Centre" aria-label="Offshore Certificate Issued By"></td>
                   </tr>
                 </tbody>
               </table>
@@ -1244,20 +1270,20 @@
 
             <!-- Additional template fields: generated from the inspected cell map -->
             <!-- Remaining Indian and Other Flag Courses and Certificates -->
-            <div class="form-section-title">2. Remaining Indian and Other Flag Courses and Certificates</div><p class="hint">Leave courses you have not completed blank. Existing certificate entries above are retained.</p><div class="table-responsive"><table class="data-entry-table"><thead><tr><th>Course</th><th>Certificate Number</th><th>Issue Date</th><th>Expiry Date</th><th>Issued By</th></tr></thead><tbody><tr><td>INDIAN: REF PSSR</td><td><input name="stcw_ref_pssr_no" type="text" aria-label="stcw_ref_pssr no" maxlength="120"></td><td><input name="stcw_ref_pssr_doi" type="date" aria-label="stcw_ref_pssr doi" maxlength="120"></td><td><input name="stcw_ref_pssr_doe" type="date" aria-label="stcw_ref_pssr doe" maxlength="120"></td><td><input name="stcw_ref_pssr_by" type="text" aria-label="stcw_ref_pssr by" maxlength="120"></td></tr><tr><td>INDIAN: REF PST</td><td><input name="stcw_ref_pst_no" type="text" aria-label="stcw_ref_pst no" maxlength="120"></td><td><input name="stcw_ref_pst_doi" type="date" aria-label="stcw_ref_pst doi" maxlength="120"></td><td><input name="stcw_ref_pst_doe" type="date" aria-label="stcw_ref_pst doe" maxlength="120"></td><td><input name="stcw_ref_pst_by" type="text" aria-label="stcw_ref_pst by" maxlength="120"></td></tr><tr><td>INDIAN: REF FPFF</td><td><input name="stcw_ref_fpff_no" type="text" aria-label="stcw_ref_fpff no" maxlength="120"></td><td><input name="stcw_ref_fpff_doi" type="date" aria-label="stcw_ref_fpff doi" maxlength="120"></td><td><input name="stcw_ref_fpff_doe" type="date" aria-label="stcw_ref_fpff doe" maxlength="120"></td><td><input name="stcw_ref_fpff_by" type="text" aria-label="stcw_ref_fpff by" maxlength="120"></td></tr><tr><td>INDIAN: REF EFA</td><td><input name="stcw_ref_efa_no" type="text" aria-label="stcw_ref_efa no" maxlength="120"></td><td><input name="stcw_ref_efa_doi" type="date" aria-label="stcw_ref_efa doi" maxlength="120"></td><td><input name="stcw_ref_efa_doe" type="date" aria-label="stcw_ref_efa doe" maxlength="120"></td><td><input name="stcw_ref_efa_by" type="text" aria-label="stcw_ref_efa by" maxlength="120"></td></tr><tr><td>INDIAN: REF STSDSD</td><td><input name="stcw_ref_stsdsd_no" type="text" aria-label="stcw_ref_stsdsd no" maxlength="120"></td><td><input name="stcw_ref_stsdsd_doi" type="date" aria-label="stcw_ref_stsdsd doi" maxlength="120"></td><td><input name="stcw_ref_stsdsd_doe" type="date" aria-label="stcw_ref_stsdsd doe" maxlength="120"></td><td><input name="stcw_ref_stsdsd_by" type="text" aria-label="stcw_ref_stsdsd by" maxlength="120"></td></tr><tr><td>INDIAN: PSSR AMEND</td><td><input name="stcw_pssr_amend_no" type="text" aria-label="stcw_pssr_amend no" maxlength="120"></td><td><input name="stcw_pssr_amend_doi" type="date" aria-label="stcw_pssr_amend doi" maxlength="120"></td><td><input name="stcw_pssr_amend_doe" type="date" aria-label="stcw_pssr_amend doe" maxlength="120"></td><td><input name="stcw_pssr_amend_by" type="text" aria-label="stcw_pssr_amend by" maxlength="120"></td></tr><tr><td>INDIAN: WATCHKEEPING</td><td><input name="stcw_watchkeeping_no" type="text" aria-label="stcw_watchkeeping no" maxlength="120"></td><td><input name="stcw_watchkeeping_doi" type="date" aria-label="stcw_watchkeeping doi" maxlength="120"></td><td><input name="stcw_watchkeeping_doe" type="date" aria-label="stcw_watchkeeping doe" maxlength="120"></td><td><input name="stcw_watchkeeping_by" type="text" aria-label="stcw_watchkeeping by" maxlength="120"></td></tr><tr><td>INDIAN: AB DECK</td><td><input name="stcw_ab_deck_no" type="text" aria-label="stcw_ab_deck no" maxlength="120"></td><td><input name="stcw_ab_deck_doi" type="date" aria-label="stcw_ab_deck doi" maxlength="120"></td><td><input name="stcw_ab_deck_doe" type="date" aria-label="stcw_ab_deck doe" maxlength="120"></td><td><input name="stcw_ab_deck_by" type="text" aria-label="stcw_ab_deck by" maxlength="120"></td></tr><tr><td>INDIAN: AB ENG</td><td><input name="stcw_ab_eng_no" type="text" aria-label="stcw_ab_eng no" maxlength="120"></td><td><input name="stcw_ab_eng_doi" type="date" aria-label="stcw_ab_eng doi" maxlength="120"></td><td><input name="stcw_ab_eng_doe" type="date" aria-label="stcw_ab_eng doe" maxlength="120"></td><td><input name="stcw_ab_eng_by" type="text" aria-label="stcw_ab_eng by" maxlength="120"></td></tr><tr><td>INDIAN: COOK</td><td><input name="stcw_cook_no" type="text" aria-label="stcw_cook no" maxlength="120"></td><td><input name="stcw_cook_doi" type="date" aria-label="stcw_cook doi" maxlength="120"></td><td><input name="stcw_cook_doe" type="date" aria-label="stcw_cook doe" maxlength="120"></td><td><input name="stcw_cook_by" type="text" aria-label="stcw_cook by" maxlength="120"></td></tr><tr><td>INDIAN: WELDER</td><td><input name="stcw_welder_no" type="text" aria-label="stcw_welder no" maxlength="120"></td><td><input name="stcw_welder_doi" type="date" aria-label="stcw_welder doi" maxlength="120"></td><td><input name="stcw_welder_doe" type="date" aria-label="stcw_welder doe" maxlength="120"></td><td><input name="stcw_welder_by" type="text" aria-label="stcw_welder by" maxlength="120"></td></tr><tr><td>INDIAN: FITTER</td><td><input name="stcw_fitter_no" type="text" aria-label="stcw_fitter no" maxlength="120"></td><td><input name="stcw_fitter_doi" type="date" aria-label="stcw_fitter doi" maxlength="120"></td><td><input name="stcw_fitter_doe" type="date" aria-label="stcw_fitter doe" maxlength="120"></td><td><input name="stcw_fitter_by" type="text" aria-label="stcw_fitter by" maxlength="120"></td></tr><tr><td>INDIAN: ETO</td><td><input name="stcw_eto_no" type="text" aria-label="stcw_eto no" maxlength="120"></td><td><input name="stcw_eto_doi" type="date" aria-label="stcw_eto doi" maxlength="120"></td><td><input name="stcw_eto_doe" type="date" aria-label="stcw_eto doe" maxlength="120"></td><td><input name="stcw_eto_by" type="text" aria-label="stcw_eto by" maxlength="120"></td></tr><tr><td>INDIAN: BOSIET</td><td><input name="stcw_bosiet_no" type="text" aria-label="stcw_bosiet no" maxlength="120"></td><td><input name="stcw_bosiet_doi" type="date" aria-label="stcw_bosiet doi" maxlength="120"></td><td><input name="stcw_bosiet_doe" type="date" aria-label="stcw_bosiet doe" maxlength="120"></td><td><input name="stcw_bosiet_by" type="text" aria-label="stcw_bosiet by" maxlength="120"></td></tr><tr><td>INDIAN: OPITO</td><td><input name="stcw_opito_no" type="text" aria-label="stcw_opito no" maxlength="120"></td><td><input name="stcw_opito_doi" type="date" aria-label="stcw_opito doi" maxlength="120"></td><td><input name="stcw_opito_doe" type="date" aria-label="stcw_opito doe" maxlength="120"></td><td><input name="stcw_opito_by" type="text" aria-label="stcw_opito by" maxlength="120"></td></tr><tr><td>INDIAN: H2S</td><td><input name="stcw_h2s_no" type="text" aria-label="stcw_h2s no" maxlength="120"></td><td><input name="stcw_h2s_doi" type="date" aria-label="stcw_h2s doi" maxlength="120"></td><td><input name="stcw_h2s_doe" type="date" aria-label="stcw_h2s doe" maxlength="120"></td><td><input name="stcw_h2s_by" type="text" aria-label="stcw_h2s by" maxlength="120"></td></tr><tr><td>INDIAN: HUET</td><td><input name="stcw_huet_no" type="text" aria-label="stcw_huet no" maxlength="120"></td><td><input name="stcw_huet_doi" type="date" aria-label="stcw_huet doi" maxlength="120"></td><td><input name="stcw_huet_doe" type="date" aria-label="stcw_huet doe" maxlength="120"></td><td><input name="stcw_huet_by" type="text" aria-label="stcw_huet by" maxlength="120"></td></tr><tr><td>INDIAN: OTHER</td><td><input name="stcw_other_no" type="text" aria-label="stcw_other no" maxlength="120"></td><td><input name="stcw_other_doi" type="date" aria-label="stcw_other doi" maxlength="120"></td><td><input name="stcw_other_doe" type="date" aria-label="stcw_other doe" maxlength="120"></td><td><input name="stcw_other_by" type="text" aria-label="stcw_other by" maxlength="120"></td></tr><tr><td>OTHER FLAG: BASIC</td><td><input name="other_basic_no" type="text" aria-label="other_basic no" maxlength="120"></td><td><input name="other_basic_doi" type="date" aria-label="other_basic doi" maxlength="120"></td><td><input name="other_basic_doe" type="date" aria-label="other_basic doe" maxlength="120"></td><td><input name="other_basic_by" type="text" aria-label="other_basic by" maxlength="120"></td></tr><tr><td>OTHER FLAG: STSDSD</td><td><input name="other_stsdsd_no" type="text" aria-label="other_stsdsd no" maxlength="120"></td><td><input name="other_stsdsd_doi" type="date" aria-label="other_stsdsd doi" maxlength="120"></td><td><input name="other_stsdsd_doe" type="date" aria-label="other_stsdsd doe" maxlength="120"></td><td><input name="other_stsdsd_by" type="text" aria-label="other_stsdsd by" maxlength="120"></td></tr><tr><td>OTHER FLAG: PSCRB</td><td><input name="other_pscrb_no" type="text" aria-label="other_pscrb no" maxlength="120"></td><td><input name="other_pscrb_doi" type="date" aria-label="other_pscrb doi" maxlength="120"></td><td><input name="other_pscrb_doe" type="date" aria-label="other_pscrb doe" maxlength="120"></td><td><input name="other_pscrb_by" type="text" aria-label="other_pscrb by" maxlength="120"></td></tr><tr><td>OTHER FLAG: FRB</td><td><input name="other_frb_no" type="text" aria-label="other_frb no" maxlength="120"></td><td><input name="other_frb_doi" type="date" aria-label="other_frb doi" maxlength="120"></td><td><input name="other_frb_doe" type="date" aria-label="other_frb doe" maxlength="120"></td><td><input name="other_frb_by" type="text" aria-label="other_frb by" maxlength="120"></td></tr><tr><td>OTHER FLAG: AFF</td><td><input name="other_aff_no" type="text" aria-label="other_aff no" maxlength="120"></td><td><input name="other_aff_doi" type="date" aria-label="other_aff doi" maxlength="120"></td><td><input name="other_aff_doe" type="date" aria-label="other_aff doe" maxlength="120"></td><td><input name="other_aff_by" type="text" aria-label="other_aff by" maxlength="120"></td></tr><tr><td>OTHER FLAG: MFA</td><td><input name="other_mfa_no" type="text" aria-label="other_mfa no" maxlength="120"></td><td><input name="other_mfa_doi" type="date" aria-label="other_mfa doi" maxlength="120"></td><td><input name="other_mfa_doe" type="date" aria-label="other_mfa doe" maxlength="120"></td><td><input name="other_mfa_by" type="text" aria-label="other_mfa by" maxlength="120"></td></tr><tr><td>OTHER FLAG: GMDSS</td><td><input name="other_gmdss_no" type="text" aria-label="other_gmdss no" maxlength="120"></td><td><input name="other_gmdss_doi" type="date" aria-label="other_gmdss doi" maxlength="120"></td><td><input name="other_gmdss_doe" type="date" aria-label="other_gmdss doe" maxlength="120"></td><td><input name="other_gmdss_by" type="text" aria-label="other_gmdss by" maxlength="120"></td></tr><tr><td>OTHER FLAG: SSO</td><td><input name="other_sso_no" type="text" aria-label="other_sso no" maxlength="120"></td><td><input name="other_sso_doi" type="date" aria-label="other_sso doi" maxlength="120"></td><td><input name="other_sso_doe" type="date" aria-label="other_sso doe" maxlength="120"></td><td><input name="other_sso_by" type="text" aria-label="other_sso by" maxlength="120"></td></tr><tr><td>OTHER FLAG: LRTM</td><td><input name="other_lrtm_no" type="text" aria-label="other_lrtm no" maxlength="120"></td><td><input name="other_lrtm_doi" type="date" aria-label="other_lrtm doi" maxlength="120"></td><td><input name="other_lrtm_doe" type="date" aria-label="other_lrtm doe" maxlength="120"></td><td><input name="other_lrtm_by" type="text" aria-label="other_lrtm by" maxlength="120"></td></tr><tr><td>OTHER FLAG: MEA</td><td><input name="other_mea_no" type="text" aria-label="other_mea no" maxlength="120"></td><td><input name="other_mea_doi" type="date" aria-label="other_mea doi" maxlength="120"></td><td><input name="other_mea_doe" type="date" aria-label="other_mea doe" maxlength="120"></td><td><input name="other_mea_by" type="text" aria-label="other_mea by" maxlength="120"></td></tr><tr><td>OTHER FLAG: ARPA</td><td><input name="other_arpa_no" type="text" aria-label="other_arpa no" maxlength="120"></td><td><input name="other_arpa_doi" type="date" aria-label="other_arpa doi" maxlength="120"></td><td><input name="other_arpa_doe" type="date" aria-label="other_arpa doe" maxlength="120"></td><td><input name="other_arpa_by" type="text" aria-label="other_arpa by" maxlength="120"></td></tr><tr><td>OTHER FLAG: RADAR</td><td><input name="other_radar_no" type="text" aria-label="other_radar no" maxlength="120"></td><td><input name="other_radar_doi" type="date" aria-label="other_radar doi" maxlength="120"></td><td><input name="other_radar_doe" type="date" aria-label="other_radar doe" maxlength="120"></td><td><input name="other_radar_by" type="text" aria-label="other_radar by" maxlength="120"></td></tr><tr><td>OTHER FLAG: ECDIS</td><td><input name="other_ecdis_no" type="text" aria-label="other_ecdis no" maxlength="120"></td><td><input name="other_ecdis_doi" type="date" aria-label="other_ecdis doi" maxlength="120"></td><td><input name="other_ecdis_doe" type="date" aria-label="other_ecdis doe" maxlength="120"></td><td><input name="other_ecdis_by" type="text" aria-label="other_ecdis by" maxlength="120"></td></tr><tr><td>OTHER FLAG: ISPS</td><td><input name="other_isps_no" type="text" aria-label="other_isps no" maxlength="120"></td><td><input name="other_isps_doi" type="date" aria-label="other_isps doi" maxlength="120"></td><td><input name="other_isps_doe" type="date" aria-label="other_isps doe" maxlength="120"></td><td><input name="other_isps_by" type="text" aria-label="other_isps by" maxlength="120"></td></tr><tr><td>OTHER FLAG: BRM</td><td><input name="other_brm_no" type="text" aria-label="other_brm no" maxlength="120"></td><td><input name="other_brm_doi" type="date" aria-label="other_brm doi" maxlength="120"></td><td><input name="other_brm_doe" type="date" aria-label="other_brm doe" maxlength="120"></td><td><input name="other_brm_by" type="text" aria-label="other_brm by" maxlength="120"></td></tr><tr><td>OTHER FLAG: BTM</td><td><input name="other_btm_no" type="text" aria-label="other_btm no" maxlength="120"></td><td><input name="other_btm_doi" type="date" aria-label="other_btm doi" maxlength="120"></td><td><input name="other_btm_doe" type="date" aria-label="other_btm doe" maxlength="120"></td><td><input name="other_btm_by" type="text" aria-label="other_btm by" maxlength="120"></td></tr><tr><td>OTHER FLAG: ERS</td><td><input name="other_ers_no" type="text" aria-label="other_ers no" maxlength="120"></td><td><input name="other_ers_doi" type="date" aria-label="other_ers doi" maxlength="120"></td><td><input name="other_ers_doe" type="date" aria-label="other_ers doe" maxlength="120"></td><td><input name="other_ers_by" type="text" aria-label="other_ers by" maxlength="120"></td></tr><tr><td>OTHER FLAG: ERM</td><td><input name="other_erm_no" type="text" aria-label="other_erm no" maxlength="120"></td><td><input name="other_erm_doi" type="date" aria-label="other_erm doi" maxlength="120"></td><td><input name="other_erm_doe" type="date" aria-label="other_erm doe" maxlength="120"></td><td><input name="other_erm_by" type="text" aria-label="other_erm by" maxlength="120"></td></tr><tr><td>OTHER FLAG: LCHS</td><td><input name="other_lchs_no" type="text" aria-label="other_lchs no" maxlength="120"></td><td><input name="other_lchs_doi" type="date" aria-label="other_lchs doi" maxlength="120"></td><td><input name="other_lchs_doe" type="date" aria-label="other_lchs doe" maxlength="120"></td><td><input name="other_lchs_by" type="text" aria-label="other_lchs by" maxlength="120"></td></tr><tr><td>OTHER FLAG: MEDCARE</td><td><input name="other_medcare_no" type="text" aria-label="other_medcare no" maxlength="120"></td><td><input name="other_medcare_doi" type="date" aria-label="other_medcare doi" maxlength="120"></td><td><input name="other_medcare_doe" type="date" aria-label="other_medcare doe" maxlength="120"></td><td><input name="other_medcare_by" type="text" aria-label="other_medcare by" maxlength="120"></td></tr><tr><td>OTHER FLAG: SAT</td><td><input name="other_sat_no" type="text" aria-label="other_sat no" maxlength="120"></td><td><input name="other_sat_doi" type="date" aria-label="other_sat doi" maxlength="120"></td><td><input name="other_sat_doe" type="date" aria-label="other_sat doe" maxlength="120"></td><td><input name="other_sat_by" type="text" aria-label="other_sat by" maxlength="120"></td></tr><tr><td>OTHER FLAG: HV</td><td><input name="other_hv_no" type="text" aria-label="other_hv no" maxlength="120"></td><td><input name="other_hv_doi" type="date" aria-label="other_hv doi" maxlength="120"></td><td><input name="other_hv_doe" type="date" aria-label="other_hv doe" maxlength="120"></td><td><input name="other_hv_by" type="text" aria-label="other_hv by" maxlength="120"></td></tr><tr><td>OTHER FLAG: NAV WATCH</td><td><input name="other_nav_watch_no" type="text" aria-label="other_nav_watch no" maxlength="120"></td><td><input name="other_nav_watch_doi" type="date" aria-label="other_nav_watch doi" maxlength="120"></td><td><input name="other_nav_watch_doe" type="date" aria-label="other_nav_watch doe" maxlength="120"></td><td><input name="other_nav_watch_by" type="text" aria-label="other_nav_watch by" maxlength="120"></td></tr><tr><td>OTHER FLAG: ENG WATCH</td><td><input name="other_eng_watch_no" type="text" aria-label="other_eng_watch no" maxlength="120"></td><td><input name="other_eng_watch_doi" type="date" aria-label="other_eng_watch doi" maxlength="120"></td><td><input name="other_eng_watch_doe" type="date" aria-label="other_eng_watch doe" maxlength="120"></td><td><input name="other_eng_watch_by" type="text" aria-label="other_eng_watch by" maxlength="120"></td></tr><tr><td>OTHER FLAG: AB DECK</td><td><input name="other_ab_deck_no" type="text" aria-label="other_ab_deck no" maxlength="120"></td><td><input name="other_ab_deck_doi" type="date" aria-label="other_ab_deck doi" maxlength="120"></td><td><input name="other_ab_deck_doe" type="date" aria-label="other_ab_deck doe" maxlength="120"></td><td><input name="other_ab_deck_by" type="text" aria-label="other_ab_deck by" maxlength="120"></td></tr><tr><td>OTHER FLAG: AB ENG</td><td><input name="other_ab_eng_no" type="text" aria-label="other_ab_eng no" maxlength="120"></td><td><input name="other_ab_eng_doi" type="date" aria-label="other_ab_eng doi" maxlength="120"></td><td><input name="other_ab_eng_doe" type="date" aria-label="other_ab_eng doe" maxlength="120"></td><td><input name="other_ab_eng_by" type="text" aria-label="other_ab_eng by" maxlength="120"></td></tr></tbody></table></div>
+            <div class="form-section-title">2. Remaining Indian and Other Flag Courses and Certificates</div><p class="hint">Leave courses you have not completed blank. Existing certificate entries above are retained.</p><div class="table-responsive"><table class="data-entry-table"><thead><tr><th>Course</th><th>Certificate Number</th><th>Issue Date</th><th>Expiry Date</th><th>Issued By</th></tr></thead><tbody><tr><td>INDIAN: REF PSSR</td><td><input name="stcw_ref_pssr_no" type="text" aria-label="Indian Refresher PSSR Certificate Number" maxlength="120"></td><td><input name="stcw_ref_pssr_doi" type="date" aria-label="Indian Refresher PSSR Issue Date"></td><td><input name="stcw_ref_pssr_doe" type="date" aria-label="Indian Refresher PSSR Expiry Date"></td><td><input name="stcw_ref_pssr_by" type="text" aria-label="Indian Refresher PSSR Issued By" maxlength="120"></td></tr><tr><td>INDIAN: REF PST</td><td><input name="stcw_ref_pst_no" type="text" aria-label="Indian Refresher PST Certificate Number" maxlength="120"></td><td><input name="stcw_ref_pst_doi" type="date" aria-label="Indian Refresher PST Issue Date"></td><td><input name="stcw_ref_pst_doe" type="date" aria-label="Indian Refresher PST Expiry Date"></td><td><input name="stcw_ref_pst_by" type="text" aria-label="Indian Refresher PST Issued By" maxlength="120"></td></tr><tr><td>INDIAN: REF FPFF</td><td><input name="stcw_ref_fpff_no" type="text" aria-label="Indian Refresher FPFF Certificate Number" maxlength="120"></td><td><input name="stcw_ref_fpff_doi" type="date" aria-label="Indian Refresher FPFF Issue Date"></td><td><input name="stcw_ref_fpff_doe" type="date" aria-label="Indian Refresher FPFF Expiry Date"></td><td><input name="stcw_ref_fpff_by" type="text" aria-label="Indian Refresher FPFF Issued By" maxlength="120"></td></tr><tr><td>INDIAN: REF EFA</td><td><input name="stcw_ref_efa_no" type="text" aria-label="Indian Refresher EFA Certificate Number" maxlength="120"></td><td><input name="stcw_ref_efa_doi" type="date" aria-label="Indian Refresher EFA Issue Date"></td><td><input name="stcw_ref_efa_doe" type="date" aria-label="Indian Refresher EFA Expiry Date"></td><td><input name="stcw_ref_efa_by" type="text" aria-label="Indian Refresher EFA Issued By" maxlength="120"></td></tr><tr><td>INDIAN: REF STSDSD</td><td><input name="stcw_ref_stsdsd_no" type="text" aria-label="Indian Refresher STSDSD Certificate Number" maxlength="120"></td><td><input name="stcw_ref_stsdsd_doi" type="date" aria-label="Indian Refresher STSDSD Issue Date"></td><td><input name="stcw_ref_stsdsd_doe" type="date" aria-label="Indian Refresher STSDSD Expiry Date"></td><td><input name="stcw_ref_stsdsd_by" type="text" aria-label="Indian Refresher STSDSD Issued By" maxlength="120"></td></tr><tr><td>INDIAN: PSSR AMEND</td><td><input name="stcw_pssr_amend_no" type="text" aria-label="Indian PSSR Amendment Certificate Number" maxlength="120"></td><td><input name="stcw_pssr_amend_doi" type="date" aria-label="Indian PSSR Amendment Issue Date"></td><td><input name="stcw_pssr_amend_doe" type="date" aria-label="Indian PSSR Amendment Expiry Date"></td><td><input name="stcw_pssr_amend_by" type="text" aria-label="Indian PSSR Amendment Issued By" maxlength="120"></td></tr><tr><td>INDIAN: WATCHKEEPING</td><td><input name="stcw_watchkeeping_no" type="text" aria-label="Indian Watchkeeping Certificate Number" maxlength="120"></td><td><input name="stcw_watchkeeping_doi" type="date" aria-label="Indian Watchkeeping Issue Date"></td><td><input name="stcw_watchkeeping_doe" type="date" aria-label="Indian Watchkeeping Expiry Date"></td><td><input name="stcw_watchkeeping_by" type="text" aria-label="Indian Watchkeeping Issued By" maxlength="120"></td></tr><tr><td>INDIAN: AB DECK</td><td><input name="stcw_ab_deck_no" type="text" aria-label="Indian AB Deck Certificate Number" maxlength="120"></td><td><input name="stcw_ab_deck_doi" type="date" aria-label="Indian AB Deck Issue Date"></td><td><input name="stcw_ab_deck_doe" type="date" aria-label="Indian AB Deck Expiry Date"></td><td><input name="stcw_ab_deck_by" type="text" aria-label="Indian AB Deck Issued By" maxlength="120"></td></tr><tr><td>INDIAN: AB ENG</td><td><input name="stcw_ab_eng_no" type="text" aria-label="Indian AB Engine Certificate Number" maxlength="120"></td><td><input name="stcw_ab_eng_doi" type="date" aria-label="Indian AB Engine Issue Date"></td><td><input name="stcw_ab_eng_doe" type="date" aria-label="Indian AB Engine Expiry Date"></td><td><input name="stcw_ab_eng_by" type="text" aria-label="Indian AB Engine Issued By" maxlength="120"></td></tr><tr><td>INDIAN: COOK</td><td><input name="stcw_cook_no" type="text" aria-label="Indian Cook Certificate Number" maxlength="120"></td><td><input name="stcw_cook_doi" type="date" aria-label="Indian Cook Issue Date"></td><td><input name="stcw_cook_doe" type="date" aria-label="Indian Cook Expiry Date"></td><td><input name="stcw_cook_by" type="text" aria-label="Indian Cook Issued By" maxlength="120"></td></tr><tr><td>INDIAN: WELDER</td><td><input name="stcw_welder_no" type="text" aria-label="Indian Welder Certificate Number" maxlength="120"></td><td><input name="stcw_welder_doi" type="date" aria-label="Indian Welder Issue Date"></td><td><input name="stcw_welder_doe" type="date" aria-label="Indian Welder Expiry Date"></td><td><input name="stcw_welder_by" type="text" aria-label="Indian Welder Issued By" maxlength="120"></td></tr><tr><td>INDIAN: FITTER</td><td><input name="stcw_fitter_no" type="text" aria-label="Indian Fitter Certificate Number" maxlength="120"></td><td><input name="stcw_fitter_doi" type="date" aria-label="Indian Fitter Issue Date"></td><td><input name="stcw_fitter_doe" type="date" aria-label="Indian Fitter Expiry Date"></td><td><input name="stcw_fitter_by" type="text" aria-label="Indian Fitter Issued By" maxlength="120"></td></tr><tr><td>INDIAN: ETO</td><td><input name="stcw_eto_no" type="text" aria-label="Indian ETO Certificate Number" maxlength="120"></td><td><input name="stcw_eto_doi" type="date" aria-label="Indian ETO Issue Date"></td><td><input name="stcw_eto_doe" type="date" aria-label="Indian ETO Expiry Date"></td><td><input name="stcw_eto_by" type="text" aria-label="Indian ETO Issued By" maxlength="120"></td></tr><tr><td>INDIAN: BOSIET</td><td><input name="stcw_bosiet_no" type="text" aria-label="Indian BOSIET Certificate Number" maxlength="120"></td><td><input name="stcw_bosiet_doi" type="date" aria-label="Indian BOSIET Issue Date"></td><td><input name="stcw_bosiet_doe" type="date" aria-label="Indian BOSIET Expiry Date"></td><td><input name="stcw_bosiet_by" type="text" aria-label="Indian BOSIET Issued By" maxlength="120"></td></tr><tr><td>INDIAN: OPITO</td><td><input name="stcw_opito_no" type="text" aria-label="Indian OPITO Certificate Number" maxlength="120"></td><td><input name="stcw_opito_doi" type="date" aria-label="Indian OPITO Issue Date"></td><td><input name="stcw_opito_doe" type="date" aria-label="Indian OPITO Expiry Date"></td><td><input name="stcw_opito_by" type="text" aria-label="Indian OPITO Issued By" maxlength="120"></td></tr><tr><td>INDIAN: H2S</td><td><input name="stcw_h2s_no" type="text" aria-label="Indian H2S Certificate Number" maxlength="120"></td><td><input name="stcw_h2s_doi" type="date" aria-label="Indian H2S Issue Date"></td><td><input name="stcw_h2s_doe" type="date" aria-label="Indian H2S Expiry Date"></td><td><input name="stcw_h2s_by" type="text" aria-label="Indian H2S Issued By" maxlength="120"></td></tr><tr><td>INDIAN: HUET</td><td><input name="stcw_huet_no" type="text" aria-label="Indian HUET Certificate Number" maxlength="120"></td><td><input name="stcw_huet_doi" type="date" aria-label="Indian HUET Issue Date"></td><td><input name="stcw_huet_doe" type="date" aria-label="Indian HUET Expiry Date"></td><td><input name="stcw_huet_by" type="text" aria-label="Indian HUET Issued By" maxlength="120"></td></tr><tr><td>INDIAN: OTHER</td><td><input name="stcw_other_no" type="text" aria-label="Indian Other Certificate Number" maxlength="120"></td><td><input name="stcw_other_doi" type="date" aria-label="Indian Other Issue Date"></td><td><input name="stcw_other_doe" type="date" aria-label="Indian Other Expiry Date"></td><td><input name="stcw_other_by" type="text" aria-label="Indian Other Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: BASIC</td><td><input name="other_basic_no" type="text" aria-label="Other Flag Basic Certificate Number" maxlength="120"></td><td><input name="other_basic_doi" type="date" aria-label="Other Flag Basic Issue Date"></td><td><input name="other_basic_doe" type="date" aria-label="Other Flag Basic Expiry Date"></td><td><input name="other_basic_by" type="text" aria-label="Other Flag Basic Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: STSDSD</td><td><input name="other_stsdsd_no" type="text" aria-label="Other Flag STSDSD Certificate Number" maxlength="120"></td><td><input name="other_stsdsd_doi" type="date" aria-label="Other Flag STSDSD Issue Date"></td><td><input name="other_stsdsd_doe" type="date" aria-label="Other Flag STSDSD Expiry Date"></td><td><input name="other_stsdsd_by" type="text" aria-label="Other Flag STSDSD Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: PSCRB</td><td><input name="other_pscrb_no" type="text" aria-label="Other Flag PSCRB Certificate Number" maxlength="120"></td><td><input name="other_pscrb_doi" type="date" aria-label="Other Flag PSCRB Issue Date"></td><td><input name="other_pscrb_doe" type="date" aria-label="Other Flag PSCRB Expiry Date"></td><td><input name="other_pscrb_by" type="text" aria-label="Other Flag PSCRB Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: FRB</td><td><input name="other_frb_no" type="text" aria-label="Other Flag FRB Certificate Number" maxlength="120"></td><td><input name="other_frb_doi" type="date" aria-label="Other Flag FRB Issue Date"></td><td><input name="other_frb_doe" type="date" aria-label="Other Flag FRB Expiry Date"></td><td><input name="other_frb_by" type="text" aria-label="Other Flag FRB Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: AFF</td><td><input name="other_aff_no" type="text" aria-label="Other Flag AFF Certificate Number" maxlength="120"></td><td><input name="other_aff_doi" type="date" aria-label="Other Flag AFF Issue Date"></td><td><input name="other_aff_doe" type="date" aria-label="Other Flag AFF Expiry Date"></td><td><input name="other_aff_by" type="text" aria-label="Other Flag AFF Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: MFA</td><td><input name="other_mfa_no" type="text" aria-label="Other Flag MFA Certificate Number" maxlength="120"></td><td><input name="other_mfa_doi" type="date" aria-label="Other Flag MFA Issue Date"></td><td><input name="other_mfa_doe" type="date" aria-label="Other Flag MFA Expiry Date"></td><td><input name="other_mfa_by" type="text" aria-label="Other Flag MFA Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: GMDSS</td><td><input name="other_gmdss_no" type="text" aria-label="Other Flag GMDSS Certificate Number" maxlength="120"></td><td><input name="other_gmdss_doi" type="date" aria-label="Other Flag GMDSS Issue Date"></td><td><input name="other_gmdss_doe" type="date" aria-label="Other Flag GMDSS Expiry Date"></td><td><input name="other_gmdss_by" type="text" aria-label="Other Flag GMDSS Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: SSO</td><td><input name="other_sso_no" type="text" aria-label="Other Flag SSO Certificate Number" maxlength="120"></td><td><input name="other_sso_doi" type="date" aria-label="Other Flag SSO Issue Date"></td><td><input name="other_sso_doe" type="date" aria-label="Other Flag SSO Expiry Date"></td><td><input name="other_sso_by" type="text" aria-label="Other Flag SSO Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: LRTM</td><td><input name="other_lrtm_no" type="text" aria-label="Other Flag LRTM Certificate Number" maxlength="120"></td><td><input name="other_lrtm_doi" type="date" aria-label="Other Flag LRTM Issue Date"></td><td><input name="other_lrtm_doe" type="date" aria-label="Other Flag LRTM Expiry Date"></td><td><input name="other_lrtm_by" type="text" aria-label="Other Flag LRTM Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: MEA</td><td><input name="other_mea_no" type="text" aria-label="Other Flag MEA Certificate Number" maxlength="120"></td><td><input name="other_mea_doi" type="date" aria-label="Other Flag MEA Issue Date"></td><td><input name="other_mea_doe" type="date" aria-label="Other Flag MEA Expiry Date"></td><td><input name="other_mea_by" type="text" aria-label="Other Flag MEA Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: ARPA</td><td><input name="other_arpa_no" type="text" aria-label="Other Flag ARPA Certificate Number" maxlength="120"></td><td><input name="other_arpa_doi" type="date" aria-label="Other Flag ARPA Issue Date"></td><td><input name="other_arpa_doe" type="date" aria-label="Other Flag ARPA Expiry Date"></td><td><input name="other_arpa_by" type="text" aria-label="Other Flag ARPA Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: RADAR</td><td><input name="other_radar_no" type="text" aria-label="Other Flag RADAR Certificate Number" maxlength="120"></td><td><input name="other_radar_doi" type="date" aria-label="Other Flag RADAR Issue Date"></td><td><input name="other_radar_doe" type="date" aria-label="Other Flag RADAR Expiry Date"></td><td><input name="other_radar_by" type="text" aria-label="Other Flag RADAR Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: ECDIS</td><td><input name="other_ecdis_no" type="text" aria-label="Other Flag ECDIS Certificate Number" maxlength="120"></td><td><input name="other_ecdis_doi" type="date" aria-label="Other Flag ECDIS Issue Date"></td><td><input name="other_ecdis_doe" type="date" aria-label="Other Flag ECDIS Expiry Date"></td><td><input name="other_ecdis_by" type="text" aria-label="Other Flag ECDIS Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: ISPS</td><td><input name="other_isps_no" type="text" aria-label="Other Flag ISPS Certificate Number" maxlength="120"></td><td><input name="other_isps_doi" type="date" aria-label="Other Flag ISPS Issue Date"></td><td><input name="other_isps_doe" type="date" aria-label="Other Flag ISPS Expiry Date"></td><td><input name="other_isps_by" type="text" aria-label="Other Flag ISPS Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: BRM</td><td><input name="other_brm_no" type="text" aria-label="Other Flag BRM Certificate Number" maxlength="120"></td><td><input name="other_brm_doi" type="date" aria-label="Other Flag BRM Issue Date"></td><td><input name="other_brm_doe" type="date" aria-label="Other Flag BRM Expiry Date"></td><td><input name="other_brm_by" type="text" aria-label="Other Flag BRM Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: BTM</td><td><input name="other_btm_no" type="text" aria-label="Other Flag BTM Certificate Number" maxlength="120"></td><td><input name="other_btm_doi" type="date" aria-label="Other Flag BTM Issue Date"></td><td><input name="other_btm_doe" type="date" aria-label="Other Flag BTM Expiry Date"></td><td><input name="other_btm_by" type="text" aria-label="Other Flag BTM Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: ERS</td><td><input name="other_ers_no" type="text" aria-label="Other Flag ERS Certificate Number" maxlength="120"></td><td><input name="other_ers_doi" type="date" aria-label="Other Flag ERS Issue Date"></td><td><input name="other_ers_doe" type="date" aria-label="Other Flag ERS Expiry Date"></td><td><input name="other_ers_by" type="text" aria-label="Other Flag ERS Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: ERM</td><td><input name="other_erm_no" type="text" aria-label="Other Flag ERM Certificate Number" maxlength="120"></td><td><input name="other_erm_doi" type="date" aria-label="Other Flag ERM Issue Date"></td><td><input name="other_erm_doe" type="date" aria-label="Other Flag ERM Expiry Date"></td><td><input name="other_erm_by" type="text" aria-label="Other Flag ERM Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: LCHS</td><td><input name="other_lchs_no" type="text" aria-label="Other Flag LCHS Certificate Number" maxlength="120"></td><td><input name="other_lchs_doi" type="date" aria-label="Other Flag LCHS Issue Date"></td><td><input name="other_lchs_doe" type="date" aria-label="Other Flag LCHS Expiry Date"></td><td><input name="other_lchs_by" type="text" aria-label="Other Flag LCHS Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: MEDCARE</td><td><input name="other_medcare_no" type="text" aria-label="Other Flag MEDCARE Certificate Number" maxlength="120"></td><td><input name="other_medcare_doi" type="date" aria-label="Other Flag MEDCARE Issue Date"></td><td><input name="other_medcare_doe" type="date" aria-label="Other Flag MEDCARE Expiry Date"></td><td><input name="other_medcare_by" type="text" aria-label="Other Flag MEDCARE Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: SAT</td><td><input name="other_sat_no" type="text" aria-label="Other Flag SAT Certificate Number" maxlength="120"></td><td><input name="other_sat_doi" type="date" aria-label="Other Flag SAT Issue Date"></td><td><input name="other_sat_doe" type="date" aria-label="Other Flag SAT Expiry Date"></td><td><input name="other_sat_by" type="text" aria-label="Other Flag SAT Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: HV</td><td><input name="other_hv_no" type="text" aria-label="Other Flag HV Certificate Number" maxlength="120"></td><td><input name="other_hv_doi" type="date" aria-label="Other Flag HV Issue Date"></td><td><input name="other_hv_doe" type="date" aria-label="Other Flag HV Expiry Date"></td><td><input name="other_hv_by" type="text" aria-label="Other Flag HV Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: NAV WATCH</td><td><input name="other_nav_watch_no" type="text" aria-label="Other Flag Nav Watch Certificate Number" maxlength="120"></td><td><input name="other_nav_watch_doi" type="date" aria-label="Other Flag Nav Watch Issue Date"></td><td><input name="other_nav_watch_doe" type="date" aria-label="Other Flag Nav Watch Expiry Date"></td><td><input name="other_nav_watch_by" type="text" aria-label="Other Flag Nav Watch Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: ENG WATCH</td><td><input name="other_eng_watch_no" type="text" aria-label="Other Flag Engine Watch Certificate Number" maxlength="120"></td><td><input name="other_eng_watch_doi" type="date" aria-label="Other Flag Engine Watch Issue Date"></td><td><input name="other_eng_watch_doe" type="date" aria-label="Other Flag Engine Watch Expiry Date"></td><td><input name="other_eng_watch_by" type="text" aria-label="Other Flag Engine Watch Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: AB DECK</td><td><input name="other_ab_deck_no" type="text" aria-label="Other Flag AB Deck Certificate Number" maxlength="120"></td><td><input name="other_ab_deck_doi" type="date" aria-label="Other Flag AB Deck Issue Date"></td><td><input name="other_ab_deck_doe" type="date" aria-label="Other Flag AB Deck Expiry Date"></td><td><input name="other_ab_deck_by" type="text" aria-label="Other Flag AB Deck Issued By" maxlength="120"></td></tr><tr><td>OTHER FLAG: AB ENG</td><td><input name="other_ab_eng_no" type="text" aria-label="Other Flag AB Engine Certificate Number" maxlength="120"></td><td><input name="other_ab_eng_doi" type="date" aria-label="Other Flag AB Engine Issue Date"></td><td><input name="other_ab_eng_doe" type="date" aria-label="Other Flag AB Engine Expiry Date"></td><td><input name="other_ab_eng_by" type="text" aria-label="Other Flag AB Engine Issued By" maxlength="120"></td></tr></tbody></table></div>
 
             <!-- Additional Named Certificates and Courses -->
             <div class="form-section-title">3. Additional Named Certificates and Courses</div>
             <p class="hint">Include the course category and issuing flag in the name. Maximum 20 records.</p>
-            <div class="table-responsive"><table class="data-entry-table"><thead><tr><th>certificate name</th><th>certificate no</th><th>certificate issue date</th><th>certificate expiry date</th><th>certificate by</th><th>Remove</th></tr></thead><tbody id="certificatesTableBody" data-repeat="certificates"></tbody></table></div>
-            <button type="button" class="btn-add-row" data-add-repeat="certificates">+ Add certificates record</button>
+            <div class="table-responsive"><table class="data-entry-table"><thead><tr><th>Certificate / Course Name</th><th>Certificate Number</th><th>Issue Date</th><th>Expiry Date</th><th>Issued By</th><th class="no-print">Remove</th></tr></thead><tbody id="certificatesTableBody" data-repeat="certificates"></tbody></table></div>
+            <button type="button" class="btn-add-row" data-add-repeat="certificates">+ Add Certificate Record</button>
           </div>
 
 
           <!-- =================================================================
                STEP 6: PREVIOUS SEA SERVICE (LAST 10 YEARS)
                ================================================================= -->
-          <div class="step-content" data-step="6" style="display:none;">
+          <div class="step-content" id="stepPanel6" data-step="6" role="tabpanel" aria-labelledby="stepTab6" style="display:none;">
             <div class="step-header">
               <div>
                 <h2>Section 6: Previous Sea Service (Last 10 Years)</h2>
@@ -1267,7 +1293,7 @@
             </div>
 
             <div class="table-responsive">
-              <table class="data-entry-table" style="min-width:1200px;">
+              <table class="data-entry-table sea-service-table">
                 <thead>
                   <tr>
                     <th style="width:30px;">#</th>
@@ -1282,19 +1308,19 @@
                     <th>Rank</th>
                     <th>From Date</th>
                     <th>To Date</th>
-                    <th>Duration</th>
+                    <th>Duration (M / D)</th>
                     <th>Sign-Off Reason</th>
-                    <th style="width:40px;">Act</th>
+                    <th class="no-print" style="width:40px;">Act</th>
                   </tr>
                 </thead>
                 <tbody id="seaServiceTableBody">
                   <tr class="sea-row">
                     <td style="text-align:center;font-weight:700;">1</td>
-                    <td><input type="text" name="sea_owner_1" placeholder="Owner / Manager"></td>
-                    <td><input type="text" name="sea_vessel_1" placeholder="Vessel Name"></td>
-                    <td><input type="text" name="sea_built_1" placeholder="Year" style="width:65px;"></td>
+                    <td><input type="text" name="sea_owner_1" placeholder="Owner / Manager" aria-label="Vessel 1 Owners or Manager"></td>
+                    <td><input type="text" name="sea_vessel_1" placeholder="Vessel Name" aria-label="Vessel 1 Name"></td>
+                    <td><input type="text" name="sea_built_1" placeholder="Year" aria-label="Vessel 1 Year Built" style="width:65px;"></td>
                     <td>
-                      <select name="sea_type_1" style="min-width:110px;">
+                      <select name="sea_type_1" aria-label="Vessel 1 Type" style="min-width:110px;">
                         <option value="">Type</option>
                         <option value="Bulk Carrier">Bulk</option>
                         <option value="Oil Tanker">Oil Tanker</option>
@@ -1306,25 +1332,25 @@
                         <option value="Tug/Barge">Tug</option>
                       </select>
                     </td>
-                    <td><input type="text" name="sea_grt_1" placeholder="GRT" style="width:75px;"></td>
-                    <td><input type="text" name="sea_dwt_1" placeholder="DWT" style="width:75px;"></td>
-                    <td><input type="text" name="sea_engine_1" placeholder="e.g. MAN B&amp;W" style="min-width:90px;"></td>
-                    <td><input type="text" name="sea_bhp_1" placeholder="BHP" style="width:70px;"></td>
-                    <td><input type="text" name="sea_rank_1" placeholder="Rank" style="min-width:80px;"></td>
-                    <td><input type="date" name="sea_from_1" class="sea-date-from"></td>
-                    <td><input type="date" name="sea_to_1" class="sea-date-to"></td>
-                    <td><input type="text" name="sea_total_1" class="sea-duration-calc" placeholder="MM/DD" readonly style="width:70px;background:#f8fafc;font-weight:600;"></td>
-                    <td><input type="text" name="sea_reason_1" placeholder="Reason for S/Off" style="min-width:110px;"></td>
-                    <td style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row">×</button></td>
+                    <td><input type="text" name="sea_grt_1" placeholder="GRT" aria-label="Vessel 1 GRT" style="width:75px;"></td>
+                    <td><input type="text" name="sea_dwt_1" placeholder="DWT" aria-label="Vessel 1 DWT" style="width:75px;"></td>
+                    <td><input type="text" name="sea_engine_1" placeholder="e.g. MAN B&amp;W" aria-label="Vessel 1 Engine Make" style="min-width:90px;"></td>
+                    <td><input type="text" name="sea_bhp_1" placeholder="BHP" aria-label="Vessel 1 BHP" style="width:70px;"></td>
+                    <td><input type="text" name="sea_rank_1" placeholder="Rank" aria-label="Vessel 1 Rank" style="min-width:80px;"></td>
+                    <td><input type="date" name="sea_from_1" class="sea-date-from" aria-label="Vessel 1 Sign-On From Date"></td>
+                    <td><input type="date" name="sea_to_1" class="sea-date-to" aria-label="Vessel 1 Sign-Off To Date"></td>
+                    <td><input type="text" name="sea_total_1" class="sea-duration-calc" placeholder="e.g. 6M 0D" aria-label="Vessel 1 Sea Service Duration" readonly style="width:76px;background:#f8fafc;font-weight:600;"></td>
+                    <td><input type="text" name="sea_reason_1" placeholder="Reason for S/Off" aria-label="Vessel 1 Sign-Off Reason" style="min-width:110px;"></td>
+                    <td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row" aria-label="Delete sea service row 1">×</button></td>
                   </tr>
 
                   <tr class="sea-row">
                     <td style="text-align:center;font-weight:700;">2</td>
-                    <td><input type="text" name="sea_owner_2" placeholder="Owner / Manager"></td>
-                    <td><input type="text" name="sea_vessel_2" placeholder="Vessel Name"></td>
-                    <td><input type="text" name="sea_built_2" placeholder="Year" style="width:65px;"></td>
+                    <td><input type="text" name="sea_owner_2" placeholder="Owner / Manager" aria-label="Vessel 2 Owners or Manager"></td>
+                    <td><input type="text" name="sea_vessel_2" placeholder="Vessel Name" aria-label="Vessel 2 Name"></td>
+                    <td><input type="text" name="sea_built_2" placeholder="Year" aria-label="Vessel 2 Year Built" style="width:65px;"></td>
                     <td>
-                      <select name="sea_type_2" style="min-width:110px;">
+                      <select name="sea_type_2" aria-label="Vessel 2 Type" style="min-width:110px;">
                         <option value="">Type</option>
                         <option value="Bulk Carrier">Bulk</option>
                         <option value="Oil Tanker">Oil Tanker</option>
@@ -1336,25 +1362,25 @@
                         <option value="Tug/Barge">Tug</option>
                       </select>
                     </td>
-                    <td><input type="text" name="sea_grt_2" placeholder="GRT" style="width:75px;"></td>
-                    <td><input type="text" name="sea_dwt_2" placeholder="DWT" style="width:75px;"></td>
-                    <td><input type="text" name="sea_engine_2" placeholder="e.g. MAN B&amp;W" style="min-width:90px;"></td>
-                    <td><input type="text" name="sea_bhp_2" placeholder="BHP" style="width:70px;"></td>
-                    <td><input type="text" name="sea_rank_2" placeholder="Rank" style="min-width:80px;"></td>
-                    <td><input type="date" name="sea_from_2" class="sea-date-from"></td>
-                    <td><input type="date" name="sea_to_2" class="sea-date-to"></td>
-                    <td><input type="text" name="sea_total_2" class="sea-duration-calc" placeholder="MM/DD" readonly style="width:70px;background:#f8fafc;font-weight:600;"></td>
-                    <td><input type="text" name="sea_reason_2" placeholder="Reason for S/Off" style="min-width:110px;"></td>
-                    <td style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row">×</button></td>
+                    <td><input type="text" name="sea_grt_2" placeholder="GRT" aria-label="Vessel 2 GRT" style="width:75px;"></td>
+                    <td><input type="text" name="sea_dwt_2" placeholder="DWT" aria-label="Vessel 2 DWT" style="width:75px;"></td>
+                    <td><input type="text" name="sea_engine_2" placeholder="e.g. MAN B&amp;W" aria-label="Vessel 2 Engine Make" style="min-width:90px;"></td>
+                    <td><input type="text" name="sea_bhp_2" placeholder="BHP" aria-label="Vessel 2 BHP" style="width:70px;"></td>
+                    <td><input type="text" name="sea_rank_2" placeholder="Rank" aria-label="Vessel 2 Rank" style="min-width:80px;"></td>
+                    <td><input type="date" name="sea_from_2" class="sea-date-from" aria-label="Vessel 2 Sign-On From Date"></td>
+                    <td><input type="date" name="sea_to_2" class="sea-date-to" aria-label="Vessel 2 Sign-Off To Date"></td>
+                    <td><input type="text" name="sea_total_2" class="sea-duration-calc" placeholder="e.g. 6M 0D" aria-label="Vessel 2 Sea Service Duration" readonly style="width:76px;background:#f8fafc;font-weight:600;"></td>
+                    <td><input type="text" name="sea_reason_2" placeholder="Reason for S/Off" aria-label="Vessel 2 Sign-Off Reason" style="min-width:110px;"></td>
+                    <td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row" aria-label="Delete sea service row 2">×</button></td>
                   </tr>
 
                   <tr class="sea-row">
                     <td style="text-align:center;font-weight:700;">3</td>
-                    <td><input type="text" name="sea_owner_3" placeholder="Owner / Manager"></td>
-                    <td><input type="text" name="sea_vessel_3" placeholder="Vessel Name"></td>
-                    <td><input type="text" name="sea_built_3" placeholder="Year" style="width:65px;"></td>
+                    <td><input type="text" name="sea_owner_3" placeholder="Owner / Manager" aria-label="Vessel 3 Owners or Manager"></td>
+                    <td><input type="text" name="sea_vessel_3" placeholder="Vessel Name" aria-label="Vessel 3 Name"></td>
+                    <td><input type="text" name="sea_built_3" placeholder="Year" aria-label="Vessel 3 Year Built" style="width:65px;"></td>
                     <td>
-                      <select name="sea_type_3" style="min-width:110px;">
+                      <select name="sea_type_3" aria-label="Vessel 3 Type" style="min-width:110px;">
                         <option value="">Type</option>
                         <option value="Bulk Carrier">Bulk</option>
                         <option value="Oil Tanker">Oil Tanker</option>
@@ -1366,16 +1392,16 @@
                         <option value="Tug/Barge">Tug</option>
                       </select>
                     </td>
-                    <td><input type="text" name="sea_grt_3" placeholder="GRT" style="width:75px;"></td>
-                    <td><input type="text" name="sea_dwt_3" placeholder="DWT" style="width:75px;"></td>
-                    <td><input type="text" name="sea_engine_3" placeholder="e.g. MAN B&amp;W" style="min-width:90px;"></td>
-                    <td><input type="text" name="sea_bhp_3" placeholder="BHP" style="width:70px;"></td>
-                    <td><input type="text" name="sea_rank_3" placeholder="Rank" style="min-width:80px;"></td>
-                    <td><input type="date" name="sea_from_3" class="sea-date-from"></td>
-                    <td><input type="date" name="sea_to_3" class="sea-date-to"></td>
-                    <td><input type="text" name="sea_total_3" class="sea-duration-calc" placeholder="MM/DD" readonly style="width:70px;background:#f8fafc;font-weight:600;"></td>
-                    <td><input type="text" name="sea_reason_3" placeholder="Reason for S/Off" style="min-width:110px;"></td>
-                    <td style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row">×</button></td>
+                    <td><input type="text" name="sea_grt_3" placeholder="GRT" aria-label="Vessel 3 GRT" style="width:75px;"></td>
+                    <td><input type="text" name="sea_dwt_3" placeholder="DWT" aria-label="Vessel 3 DWT" style="width:75px;"></td>
+                    <td><input type="text" name="sea_engine_3" placeholder="e.g. MAN B&amp;W" aria-label="Vessel 3 Engine Make" style="min-width:90px;"></td>
+                    <td><input type="text" name="sea_bhp_3" placeholder="BHP" aria-label="Vessel 3 BHP" style="width:70px;"></td>
+                    <td><input type="text" name="sea_rank_3" placeholder="Rank" aria-label="Vessel 3 Rank" style="min-width:80px;"></td>
+                    <td><input type="date" name="sea_from_3" class="sea-date-from" aria-label="Vessel 3 Sign-On From Date"></td>
+                    <td><input type="date" name="sea_to_3" class="sea-date-to" aria-label="Vessel 3 Sign-Off To Date"></td>
+                    <td><input type="text" name="sea_total_3" class="sea-duration-calc" placeholder="e.g. 6M 0D" aria-label="Vessel 3 Sea Service Duration" readonly style="width:76px;background:#f8fafc;font-weight:600;"></td>
+                    <td><input type="text" name="sea_reason_3" placeholder="Reason for S/Off" aria-label="Vessel 3 Sign-Off Reason" style="min-width:110px;"></td>
+                    <td class="no-print" style="text-align:center;"><button type="button" class="btn-remove-row" title="Delete row" aria-label="Delete sea service row 3">×</button></td>
                   </tr>
                 </tbody>
               </table>
@@ -1391,7 +1417,7 @@
           <!-- =================================================================
                STEP 7: TECHNICAL EXPERIENCE & CARGO HANDLING
                ================================================================= -->
-          <div class="step-content" data-step="7" style="display:none;">
+          <div class="step-content" id="stepPanel7" data-step="7" role="tabpanel" aria-labelledby="stepTab7" style="display:none;">
             <div class="step-header">
               <div>
                 <h2>Section 7: Miscellaneous &amp; Technical Experience</h2>
@@ -1491,8 +1517,8 @@
 
             <div class="form-grid-3">
               <div class="form-group">
-                <label>CDI Inspection Experienced?</label>
-                <div class="radio-group">
+                <label id="cdiPrompt">CDI Inspection Experienced?</label>
+                <div class="radio-group" role="radiogroup" aria-labelledby="cdiPrompt">
                   <input type="radio" name="cdi_inspection" id="cdiYes" value="Yes">
                   <label for="cdiYes" class="radio-label">Yes</label>
                   <input type="radio" name="cdi_inspection" id="cdiNo" value="No" checked>
@@ -1512,14 +1538,14 @@
             </div>
 
             <!-- Additional template fields: generated from the inspected cell map -->
-<div class="form-section-title">Additional Inspection and Dry Docking Records</div><div class="form-grid-3"><div class="form-group"><label for="extra_cdi_details">Cdi details</label><input id="extra_cdi_details" class="form-input" name="cdi_details" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_vessel_1">Drydock vessel 1</label><input id="extra_drydock_vessel_1" class="form-input" name="drydock_vessel_1" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_nature_1">Drydock nature 1</label><input id="extra_drydock_nature_1" class="form-input" name="drydock_nature_1" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_vessel_2">Drydock vessel 2</label><input id="extra_drydock_vessel_2" class="form-input" name="drydock_vessel_2" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_nature_2">Drydock nature 2</label><input id="extra_drydock_nature_2" class="form-input" name="drydock_nature_2" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_vessel_3">Drydock vessel 3</label><input id="extra_drydock_vessel_3" class="form-input" name="drydock_vessel_3" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_nature_3">Drydock nature 3</label><input id="extra_drydock_nature_3" class="form-input" name="drydock_nature_3" type="text" maxlength="120"></div></div>
+<div class="form-section-title">5. Additional Inspection &amp; Dry-Docking Records</div><div class="form-grid-3"><div class="form-group"><label for="extra_cdi_details">CDI Inspection Details</label><input id="extra_cdi_details" class="form-input" name="cdi_details" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_vessel_1">Dry-Dock Vessel 1</label><input id="extra_drydock_vessel_1" class="form-input" name="drydock_vessel_1" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_nature_1">Dry-Dock Nature / Scope 1</label><input id="extra_drydock_nature_1" class="form-input" name="drydock_nature_1" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_vessel_2">Dry-Dock Vessel 2</label><input id="extra_drydock_vessel_2" class="form-input" name="drydock_vessel_2" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_nature_2">Dry-Dock Nature / Scope 2</label><input id="extra_drydock_nature_2" class="form-input" name="drydock_nature_2" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_vessel_3">Dry-Dock Vessel 3</label><input id="extra_drydock_vessel_3" class="form-input" name="drydock_vessel_3" type="text" maxlength="120"></div><div class="form-group"><label for="extra_drydock_nature_3">Dry-Dock Nature / Scope 3</label><input id="extra_drydock_nature_3" class="form-input" name="drydock_nature_3" type="text" maxlength="120"></div></div>
           </div>
 
 
           <!-- =================================================================
                STEP 8: SALARY, BANK, CV UPLOAD & DECLARATION
                ================================================================= -->
-          <div class="step-content" data-step="8" style="display:none;">
+          <div class="step-content" id="stepPanel8" data-step="8" role="tabpanel" aria-labelledby="stepTab8" style="display:none;">
             <div class="step-header">
               <div>
                 <h2>Section 8: Wages, Bank Details, CV &amp; Declarations</h2>
@@ -1557,14 +1583,14 @@
 
               <div class="form-group">
                 <label for="bankAccount">Account Number <span class="req">*</span></label>
-                <input type="text" id="bankAccount" name="bank_account_no" class="form-input" placeholder="Account Number" required>
+                <input type="text" id="bankAccount" name="bank_account_no" class="form-input" placeholder="Account Number" autocomplete="off" required>
               </div>
             </div>
 
             <div class="form-grid-3">
               <div class="form-group">
                 <label for="bankIfsc">IFSC Code of the Bank <span class="req">*</span></label>
-                <input type="text" id="bankIfsc" name="bank_ifsc" class="form-input" placeholder="e.g. SBIN0001234" required>
+                <input type="text" id="bankIfsc" name="bank_ifsc" class="form-input" placeholder="e.g. SBIN0001234" autocomplete="off" required>
               </div>
 
               <div class="form-group">
@@ -1578,11 +1604,22 @@
               </div>
             </div>
 
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="extra_bank_post_salary">Salary Remittance / Post Instruction</label>
+                <input id="extra_bank_post_salary" class="form-input" name="bank_post_salary" type="text" maxlength="120" placeholder="e.g. Monthly allotment / Self">
+              </div>
+              <div class="form-group">
+                <label for="extra_bank_account_type">Savings Account Type</label>
+                <input id="extra_bank_account_type" class="form-input" name="bank_account_type" type="text" maxlength="120" placeholder="e.g. Savings / Joint">
+              </div>
+            </div>
+
             <!-- Optional NRI Account -->
             <div class="form-section-title">3. NRI / NRE Account (Optional)</div>
-            <div class="form-grid-4">
+            <div class="form-grid-3">
               <div class="form-group">
-                <label for="nriType">Account Type</label>
+                <label for="nriType">Account Type <span class="req nri-req" style="display:none;">*</span></label>
                 <select id="nriType" name="nri_account_type" class="form-select">
                   <option value="">None</option>
                   <option value="NRE">NRE (Non-Resident External)</option>
@@ -1592,18 +1629,30 @@
               </div>
 
               <div class="form-group">
-                <label for="nriBank">NRI Bank Name</label>
+                <label for="extra_nri_holder_name">NRI Account Holder Name <span class="req nri-req" style="display:none;">*</span></label>
+                <input id="extra_nri_holder_name" class="form-input" name="nri_holder_name" type="text" maxlength="120" placeholder="Full name on NRI account">
+              </div>
+
+              <div class="form-group">
+                <label for="nriBank">NRI Bank Name <span class="req nri-req" style="display:none;">*</span></label>
                 <input type="text" id="nriBank" name="nri_bank_name" class="form-input" placeholder="Bank Name">
               </div>
+            </div>
 
+            <div class="form-grid-3">
               <div class="form-group">
                 <label for="nriAcc">NRI Account Number</label>
-                <input type="text" id="nriAcc" name="nri_account_no" class="form-input" placeholder="A/C Number">
+                <input type="text" id="nriAcc" name="nri_account_no" class="form-input" placeholder="A/C Number" autocomplete="off">
               </div>
 
               <div class="form-group">
-                <label for="nriIfsc">IFSC / SWIFT Code</label>
-                <input type="text" id="nriIfsc" name="nri_ifsc_swift" class="form-input" placeholder="IFSC / SWIFT">
+                <label for="nriIfsc">IFSC / SWIFT Code <span class="req nri-req" style="display:none;">*</span></label>
+                <input type="text" id="nriIfsc" name="nri_ifsc_swift" class="form-input" placeholder="IFSC / SWIFT" autocomplete="off">
+              </div>
+
+              <div class="form-group">
+                <label for="extra_nri_bank_address">NRI Bank Branch Address</label>
+                <input id="extra_nri_bank_address" class="form-input" name="nri_bank_address" type="text" maxlength="120" placeholder="Branch City &amp; Address">
               </div>
             </div>
 
@@ -1611,8 +1660,8 @@
             <div class="form-section-title application-upload">4. Curriculum Vitae &amp; Document Upload</div>
             <div class="form-group application-upload">
               <label for="cvFile">Attached Seafarer CV / Resume (PDF / DOC / DOCX) <span class="req">*</span> <span class="hint">Max 10MB</span></label>
-              <label class="file-upload-box" id="fileDropBox" for="cvFile" tabindex="0" role="button" aria-label="Upload CV file in PDF or DOCX format">
-                <input type="file" id="cvFile" name="cv_file" style="display:none;" accept=".pdf,.doc,.docx" required>
+              <input type="file" id="cvFile" name="cv_file" class="sr-only-file" accept=".pdf,.doc,.docx" aria-label="Upload CV file in PDF, DOC, or DOCX format (Max 10MB)" required>
+              <label class="file-upload-box" id="fileDropBox" for="cvFile">
                 <span id="fileNameDisplay" style="display:inline-flex;align-items:center;gap:6px;">
                   <svg class="meta-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                   Click or drag &amp; drop your CV (PDF/DOCX)
@@ -1691,8 +1740,8 @@
 
               <!-- Upload Signature Panel -->
               <div class="sig-panel" id="sigUploadPanel" role="tabpanel" aria-labelledby="tabUploadSig" style="display:none;">
-                <label class="file-upload-box sig-upload-dropzone" id="sigDropBox" for="signatureFile" tabindex="0" role="button" aria-label="Upload signature image">
-                  <input type="file" id="signatureFile" name="signature_file" accept="image/png,image/jpeg,image/webp" style="display:none;">
+                <input type="file" id="signatureFile" name="signature_file" class="sr-only-file" accept="image/png,image/jpeg,image/webp" aria-label="Upload signature image (PNG, JPG, or WebP, max 2MB)">
+                <label class="file-upload-box sig-upload-dropzone" id="sigDropBox" for="signatureFile">
                   <span id="sigFileNameDisplay" style="display:inline-flex;align-items:center;gap:6px;">
                     <svg class="meta-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     Click or drag &amp; drop signature image (PNG, JPG, WebP)
@@ -1701,7 +1750,7 @@
                 </label>
                 <div class="sig-upload-preview-wrap" id="sigUploadPreviewWrap" style="display:none;">
                   <div class="sig-upload-preview-frame">
-                    <img id="sigUploadPreviewImg" src="" alt="Uploaded signature preview">
+                    <img id="sigUploadPreviewImg" alt="Uploaded signature preview">
                   </div>
                   <button type="button" id="removeSigUploadBtn" class="btn btn-outline btn-sm">Change Image</button>
                 </div>
@@ -1752,8 +1801,7 @@
               </div>
             </div>
 
-            <!-- Additional template fields: generated from the inspected cell map -->
-<div class="form-section-title">Additional Account Details</div><div class="form-grid-3"><div class="form-group"><label for="extra_bank_post_salary">Bank post salary</label><input id="extra_bank_post_salary" class="form-input" name="bank_post_salary" type="text" maxlength="120"></div><div class="form-group"><label for="extra_bank_account_type">Bank account type</label><input id="extra_bank_account_type" class="form-input" name="bank_account_type" type="text" maxlength="120"></div><div class="form-group"><label for="extra_nri_holder_name">NRI holder name</label><input id="extra_nri_holder_name" class="form-input" name="nri_holder_name" type="text" maxlength="120"></div><div class="form-group"><label for="extra_nri_bank_address">NRI bank address</label><input id="extra_nri_bank_address" class="form-input" name="nri_bank_address" type="text" maxlength="120"></div></div><p class="hint">Your typed name acknowledges this application. Company receiving and interview fields are completed by staff.</p>
+            <p class="hint">Your typed name acknowledges this application. Company receiving and interview fields are completed by staff.</p>
           </div>
 
           <!-- =================================================================
@@ -1791,15 +1839,15 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-col footer-col--brand">
-          <a href="index.html" class="footer-brand" aria-label="Sea &amp; Seas Shipping Home">
-            <img src="logo11.png" alt="Sea &amp; Seas Shipping Logo" width="160" height="46" style="height:46px;width:auto;object-fit:contain;">
+          <a href="/index.html" class="footer-brand" aria-label="Sea &amp; Seas Shipping Home">
+            <img src="/logo11.png" alt="Sea &amp; Seas Shipping Logo" width="160" height="46" style="height:46px;width:auto;object-fit:contain;">
           </a>
           <p class="footer-desc">
             Sea &amp; Seas Shipping Private Limited is an ISO 9001:2015 certified global maritime services organization specializing in seafarer crew management, technical superintendence, and ship agency services across Indian and Middle Eastern ports.
           </p>
           <div style="display:flex;gap:12px;margin-top:14px;align-items:center;">
-            <img src="image/maccia.jpg" alt="MACCIA" style="height:32px;background:#fff;padding:2px 6px;border-radius:2px;">
-            <img src="IMFLogo.png" alt="IMF" style="height:32px;background:#fff;padding:2px 6px;border-radius:2px;">
+            <img src="/image/maccia.jpg" alt="MACCIA" style="height:32px;background:#fff;padding:2px 6px;border-radius:2px;">
+            <img src="/IMFLogo.png" alt="IMF" style="height:32px;background:#fff;padding:2px 6px;border-radius:2px;">
           </div>
         </div>
 
@@ -1818,8 +1866,8 @@
           <ul class="footer-links">
             <li><a href="mailto:crewing@seasshipping.com">crewing@seasshipping.com</a></li>
             <li><a href="mailto:admin@seasshipping.com">admin@seasshipping.com</a></li>
-            <li><a href="apply.html">Seafarer Bio-Data (Form RPS 01-A)</a></li>
-            <li><a href="index.html#contact">Quick CV Drop</a></li>
+            <li><a href="/apply.html">Seafarer Bio-Data (Form RPS 01-A)</a></li>
+            <li><a href="/index.html#contact">Quick CV Drop</a></li>
           </ul>
         </div>
       </div>
@@ -1836,9 +1884,9 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/application-validation.js?v=20261110_2"></script>
-  <script src="js/face-detector.js?v=20261117_1"></script>
-  <script src="js/signature-pad.js?v=20261013"></script>
-  <script src="js/apply.js?v=20261117_2"></script>
+  <script src="/js/application-validation.js?v=20261212_1"></script>
+  <script src="/js/face-detector.js?v=20261212_1"></script>
+  <script src="/js/signature-pad.js?v=20261212_1"></script>
+  <script src="/js/apply.js?v=20261212_1"></script>
 </body>
 </html>

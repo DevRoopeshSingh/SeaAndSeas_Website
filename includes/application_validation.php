@@ -120,6 +120,34 @@ function app_validate_photo(?array $file): ?string {
         default => throw new InvalidArgumentException('Unsupported photo image format.')
     };
 }
+function app_normalize_signature_png(string $raw): string {
+    $info = @getimagesizefromstring($raw);
+    if (!$info || $info[0] < 40 || $info[1] < 15) {
+        throw new InvalidArgumentException('Signature dimensions are too small.');
+    }
+    if ($info[0] > 4096 || $info[1] > 4096) {
+        throw new InvalidArgumentException('Signature dimensions exceed maximum allowed limit (4096x4096 px).');
+    }
+    if (!in_array($info[2] ?? 0, [IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_WEBP], true)) {
+        throw new InvalidArgumentException('Unsupported signature image format.');
+    }
+    if (function_exists('imagecreatefromstring') && function_exists('imagepng')) {
+        $img = @imagecreatefromstring($raw);
+        if (!$img) {
+            throw new InvalidArgumentException('Corrupted or unreadable signature image.');
+        }
+        imagesavealpha($img, true);
+        ob_start();
+        $ok = imagepng($img);
+        $png = ob_get_clean();
+        imagedestroy($img);
+        if (!$ok || !is_string($png) || strlen($png) < 50) {
+            throw new InvalidArgumentException('Failed to normalize signature image.');
+        }
+        return $png;
+    }
+    return $raw;
+}
 function app_validate_signature(?string $dataUrl, ?array $file = null): ?string {
     if ($dataUrl !== null && trim($dataUrl) !== '') {
         $trimmed = trim($dataUrl);
@@ -133,13 +161,12 @@ function app_validate_signature(?string $dataUrl, ?array $file = null): ?string 
         if (strlen($raw) > 2 * 1024 * 1024) {
             throw new InvalidArgumentException('Signature size exceeds 2 MB limit.');
         }
-        $info = @getimagesizefromstring($raw);
-        if (!$info || $info[0] < 40 || $info[1] < 15) {
-            throw new InvalidArgumentException('Signature dimensions are too small.');
-        }
-        return $raw;
+        return app_normalize_signature_png($raw);
     }
-    if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_OK && is_uploaded_file($file['tmp_name'] ?? '')) {
+    if ($file && ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
+        if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name'] ?? '')) {
+            throw new InvalidArgumentException('Upload a valid signature image (maximum 2 MB).');
+        }
         if (($file['size'] ?? 0) < 50 || $file['size'] > 2 * 1024 * 1024) {
             throw new InvalidArgumentException('Signature file must be between 50 bytes and 2 MB.');
         }
@@ -148,11 +175,10 @@ function app_validate_signature(?string $dataUrl, ?array $file = null): ?string 
             throw new InvalidArgumentException('Signature must be a PNG, JPG or WebP image.');
         }
         $raw = file_get_contents($file['tmp_name']);
-        $info = @getimagesizefromstring($raw);
-        if (!$info || $info[0] < 40 || $info[1] < 15) {
-            throw new InvalidArgumentException('Signature dimensions are too small.');
+        if (!is_string($raw) || strlen($raw) < 50) {
+            throw new InvalidArgumentException('Corrupted or empty signature image.');
         }
-        return $raw;
+        return app_normalize_signature_png($raw);
     }
     return null;
 }

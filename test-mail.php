@@ -6,7 +6,7 @@
  * Use this script to verify that your Plesk SMTP mailbox (website@seasshipping.com)
  * can authenticate and send outgoing emails to the administrative address.
  *
- * URL: https://seasshipping.com/test-mail.php?key=seas2026
+ * URL: https://seasshipping.com/test-mail.php (requires DIAGNOSTIC_KEY env var)
  */
 
 declare(strict_types=1);
@@ -22,11 +22,11 @@ use PHPMailer\PHPMailer\Exception;
 // 1. Gather Mailer Configuration
 $config = get_mailer_config();
 
-// 2. Security Guard: Access Key Authorization
+// 2. Security Guard: Access Key Authorization (fail closed when DIAGNOSTIC_KEY is unset)
 // Prevents search crawlers and external bots from triggering mail tests or viewing logs
-$expectedKey = get_env_var('DIAGNOSTIC_KEY', 'seas2026');
+$expectedKey = trim((string) get_env_var('DIAGNOSTIC_KEY', ''));
 $providedKey = $_REQUEST['key'] ?? '';
-$isAuthorized = (PHP_SAPI === 'cli' || (!empty($providedKey) && hash_equals($expectedKey, (string)$providedKey)));
+$isAuthorized = (PHP_SAPI === 'cli' || ($expectedKey !== '' && $providedKey !== '' && hash_equals($expectedKey, (string)$providedKey)));
 
 // If not authorized in browser mode, display password/key gatekeeper
 if (!$isAuthorized && PHP_SAPI !== 'cli') {
@@ -66,33 +66,23 @@ if (!$isAuthorized && PHP_SAPI !== 'cli') {
     <body>
       <div class="login-card">
         <h2>🔒 Diagnostic Access Guard</h2>
-        <p>Access key required to view SMTP status and execute mail relay tests.</p>
-        <?php if (!empty($providedKey)): ?>
-          <div class="error">Invalid access key. Please try again.</div>
+        <?php if ($expectedKey === ''): ?>
+          <p>Diagnostic tool is disabled because <code>DIAGNOSTIC_KEY</code> is not configured in the server environment.</p>
+        <?php else: ?>
+          <p>Access key required to view SMTP status and execute mail relay tests.</p>
+          <?php if (!empty($providedKey)): ?>
+            <div class="error">Invalid access key. Please try again.</div>
+          <?php endif; ?>
+          <form method="POST" action="test-mail.php">
+            <input type="password" name="key" placeholder="Enter Access Key" autofocus required autocomplete="off">
+            <button type="submit">Unlock Diagnostic Suite</button>
+          </form>
         <?php endif; ?>
-        <form method="GET" action="test-mail.php">
-          <input type="password" name="key" placeholder="Enter Access Key (default: seas2026)" autofocus required>
-          <button type="submit">Unlock Diagnostic Suite</button>
-        </form>
       </div>
     </body>
     </html>
     <?php
     exit;
-}
-
-// 2b. Allow authorized admin to test alternative host, port, and encryption on the fly
-if (!empty($_REQUEST['mailer'])) {
-    $config['mailer'] = strtolower(trim($_REQUEST['mailer']));
-}
-if (!empty($_REQUEST['host'])) {
-    $config['host'] = trim($_REQUEST['host']);
-}
-if (!empty($_REQUEST['port'])) {
-    $config['port'] = (int) $_REQUEST['port'];
-}
-if (isset($_REQUEST['enc'])) {
-    $config['encryption'] = strtolower(trim($_REQUEST['enc']));
 }
 
 // 3. Security: Destination Recipient Enforcement (Prevent Open Relay)

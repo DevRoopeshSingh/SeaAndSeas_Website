@@ -102,6 +102,7 @@ header.nav.solid {
 
 /* Subtle Integrated Top Bar (High Contrast WCAG AA/AAA) */
 .top-bar {
+  display: block;
   background: var(--midnight) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
   padding: 9px 0 !important;
@@ -171,6 +172,14 @@ header.nav.solid {
 @media (max-width: 768px) {
   .top-bar-cert {
     display: none;
+  }
+  .top-bar .wrap {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+  .top-bar-right {
+    flex-wrap: wrap;
+    gap: 6px 10px;
   }
 }
 
@@ -338,6 +347,19 @@ header.nav.solid {
   gap: 8px;
 }
 
+@media (min-width: 769px) and (max-width: 1180px) {
+  .wizard-steps {
+    overflow-x: auto;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+  .wizard-step-btn {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+  }
+}
+
 /* Inactive Stepper Button (High Contrast & Clear Readability - WCAG AAA) */
 .wizard-step-btn {
   background: rgba(255, 255, 255, 0.06);
@@ -439,8 +461,26 @@ header.nav.solid {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   margin-bottom: 8px;
   font-size: 13px;
+}
+
+.mobile-step-select {
+  background: #10233c;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  max-width: 66%;
+  min-height: 36px;
+}
+
+.mobile-step-select:focus-visible {
+  outline: 2px solid var(--brand-lime);
+  outline-offset: 2px;
 }
 
 .mobile-step-counter {
@@ -593,6 +633,7 @@ header.nav.solid {
   border-left: 3px solid var(--brand-blue); /* Delicate 3px visual anchor */
   margin: 34px 0 24px 0; /* Expanded margin for visual grouping */
   border-radius: 0 3px 3px 0;
+  scroll-margin-top: 68px;
 }
 
 .step-header + .form-section-title,
@@ -680,6 +721,7 @@ header.nav.solid {
   box-sizing: border-box;
   box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
   transition: all 0.2s ease;
+  scroll-margin-top: 68px;
 }
 
 .form-input::placeholder,
@@ -783,6 +825,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
 }
 
 .radio-group {
+  position: relative;
   display: inline-flex;
   border: 1.5px solid #94a3b8;
   border-radius: 4px;
@@ -791,6 +834,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
   min-height: 44px;
   box-sizing: border-box;
   box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  scroll-margin-top: 68px;
 }
 
 .radio-label {
@@ -818,7 +862,21 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
 }
 
 .radio-group input[type="radio"] {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.radio-group input[type="radio"]:focus-visible + .radio-label {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: -2px;
 }
 
 .radio-group input[type="radio"]:checked + .radio-label {
@@ -847,6 +905,10 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
   border-collapse: collapse;
   min-width: 720px;
   font-size: 12.5px;
+}
+
+.sea-service-table {
+  min-width: 1200px;
 }
 
 .data-entry-table th {
@@ -1160,6 +1222,26 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
 }
 
 /* ---------------- APPLICATION CV & FILE UPLOAD DROPZONE (HIGH CONTRAST & ACCESSIBLE) ---------------- */
+.sr-only-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  opacity: 0;
+}
+
+.sr-only-file:focus-visible + .photo-upload-btn,
+.sr-only-file:focus-visible + .file-upload-box {
+  outline: 2px solid var(--brand-blue, #2458a6) !important;
+  outline-offset: 3px !important;
+  border-color: var(--brand-blue, #2458a6) !important;
+}
+
 .apply-container .file-upload-box,
 .apply-card .file-upload-box {
   display: flex !important;
@@ -1176,6 +1258,7 @@ input[type="date"].form-input::-webkit-calendar-picker-indicator:hover {
   transition: all 0.2s ease !important;
   min-height: 105px !important;
   box-sizing: border-box !important;
+  scroll-margin-top: 68px;
 }
 
 .apply-container .file-upload-box:hover,
@@ -1421,17 +1504,67 @@ footer .wrap {
   }
 }
 
+@media (max-width: 768px) {
+  .form-input,
+  .form-select,
+  .form-textarea,
+  .data-entry-table input,
+  .data-entry-table select {
+    font-size: 16px;
+  }
+
+  .wizard-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .wizard-footer .btn-prev,
+  .wizard-footer .btn-next,
+  .wizard-footer .btn-submit-app,
+  .wizard-footer .footer-draft-box {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+.print-doc-header {
+  display: none;
+}
+
 /* ---------------- PRINT MEDIA STYLESHEET (FORM RPS 01-A COMPLIANCE) ---------------- */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
   body {
     background: #fff !important;
     color: #000 !important;
-    font-size: 10pt;
+    font-size: 9.5pt;
     line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
-  .top-bar, .nav, .apply-hero, .draft-bar, .wizard-nav-wrap, .mobile-stepper, .wizard-footer, footer, .btn, .btn-add-row, .btn-remove-row, .file-upload-box, .application-upload, .application-success-view {
+  .top-bar, .nav, .apply-hero, .draft-bar, .wizard-nav-wrap, .mobile-stepper, .wizard-footer, footer, .btn, .btn-add-row, .btn-remove-row, .file-upload-box, .application-upload, .form-alert, .photo-guidelines, .photo-actions-wrap, .photo-status-box, .photo-scan-overlay, .sig-header-bar, .sig-canvas-toolbar, .sig-status-bar, .no-print {
     display: none !important;
+  }
+
+  .application-success-view {
+    display: none !important;
+  }
+
+  .print-doc-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    font-size: 9pt;
+    color: #000;
   }
 
   .application-print-copy {
@@ -1463,12 +1596,35 @@ footer .wrap {
 
   .step-content {
     display: block !important;
-    page-break-after: always;
+    page-break-after: auto;
   }
 
-  table {
+  .step-content + .step-content {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .form-section-title,
+  .photo-upload-card,
+  .signature-component-card,
+  .declaration-box,
+  .office-use-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .table-responsive {
+    overflow: visible !important;
+    border: none !important;
+    margin: 6px 0 !important;
+  }
+
+  table,
+  .data-entry-table,
+  .sea-service-table {
     border-collapse: collapse !important;
     width: 100% !important;
+    min-width: 0 !important;
     page-break-inside: auto;
   }
 
@@ -1479,8 +1635,8 @@ footer .wrap {
 
   th, td {
     border: 1px solid #333 !important;
-    padding: 4px 6px !important;
-    font-size: 8.5pt !important;
+    padding: 4px 5px !important;
+    font-size: 8pt !important;
   }
 
   th {
@@ -1488,12 +1644,24 @@ footer .wrap {
     color: #000 !important;
   }
 
+  .radio-group {
+    border-color: #333 !important;
+    background: #fff !important;
+  }
+
+  .radio-group input[type="radio"]:checked + .radio-label {
+    background: #183358 !important;
+    color: #ffffff !important;
+    border: 1.5px solid #000 !important;
+    text-decoration: underline;
+  }
+
   .form-input, .form-select, .form-textarea {
     border: 1px solid #888 !important;
     background: transparent !important;
     color: #000 !important;
     padding: 3px 5px !important;
-    font-size: 9pt !important;
+    font-size: 8.5pt !important;
   }
 }
 /* Conditional details use the existing grid and error styling. */
@@ -1513,6 +1681,12 @@ footer .wrap {
   padding: 20px;
   margin-bottom: 24px;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  scroll-margin-top: 68px;
+}
+
+.photo-upload-card.dragover {
+  border-color: var(--brand-blue, #2458a6) !important;
+  background-color: #eff6ff !important;
 }
 
 .photo-upload-card.field-invalid {
@@ -1628,6 +1802,7 @@ footer .wrap {
 
 .photo-details-wrap {
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1781,6 +1956,7 @@ footer .wrap {
   padding: 20px;
   margin-bottom: 24px;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  scroll-margin-top: 68px;
 }
 
 .signature-component-card.field-invalid {
@@ -1802,6 +1978,7 @@ footer .wrap {
 
 .sig-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
   background: #e2e8f0;
   border: 1px solid #cbd5e1;
   border-radius: 4px;
@@ -1850,6 +2027,13 @@ footer .wrap {
   touch-action: none;
 }
 
+.signature-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
 .sig-canvas-container:focus-within {
   border-color: var(--brand-royal, #1e3a8a);
 }
@@ -1865,6 +2049,7 @@ footer .wrap {
 
 .sig-upload-preview-wrap {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
   margin-top: 12px;
