@@ -297,4 +297,29 @@ check('SignaturePad supports silent init, undo(), and returns strokeCount/inkPer
   assert.equal(pad.undo(),false);
 });
 
-console.log('\n'+passes+' frontend regression checks passed.');
+(async()=>{
+  const faceCtx=vm.createContext({
+    window:{},
+    fetch:async()=>{throw new Error('Network disabled');},
+    atob:b64=>Buffer.from(b64,'base64').toString('binary'),
+    Int8Array,Float32Array,Uint8Array,DataView,ArrayBuffer,Math,console,
+    document:{
+      createElement:()=>({
+        width:180,height:220,
+        getContext:()=>({
+          fillStyle:'',fillRect:()=>{},drawImage:()=>{},
+          getImageData:(x,y,w,h)=>({data:new Uint8ClampedArray(w*h*4).fill(240)})
+        })
+      })
+    }
+  });
+  faceCtx.window=faceCtx;
+  vm.runInContext(fs.readFileSync(path.join(root,'js/face-detector.js'),'utf8'),faceCtx,{filename:'js/face-detector.js'});
+  const classifier=await faceCtx.window.FaceDetectorEngine.init();
+  assert.equal(typeof classifier,'function');
+  const res=await faceCtx.window.FaceDetectorEngine.verifyPassportPhoto({naturalWidth:180,naturalHeight:220});
+  assert.notEqual(res.engineUnavailable,true);
+  passes++;
+  console.log('PASS FaceDetectorEngine initializes offline from embedded cascade without fetch');
+  console.log('\n'+passes+' frontend regression checks passed.');
+})().catch(err=>{console.error(err);process.exitCode=1;});
