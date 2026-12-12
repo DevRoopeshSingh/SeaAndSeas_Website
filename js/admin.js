@@ -922,7 +922,7 @@
     if (auditTableBody) auditTableBody.textContent = '';
     updateStats({});
     document.getElementById('applicationPager')?.replaceChildren();
-    loginScreen.style.display = 'block';
+    loginScreen.style.display = 'flex';
     adminApp.style.display = 'none';
   }
 

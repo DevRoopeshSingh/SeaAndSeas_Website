@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crewing Desk Admin Portal | Sea &amp; Seas Shipping</title>
   <link rel="icon" type="image/png" href="logo11.png">
+  <link rel="preload" as="image" href="image/admin-login-bg.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -509,25 +510,58 @@
       font-weight: 600;
       word-break: break-word;
     }
-    /* Login Box */
+    /* Login Box & Maritime Stage */
+    .login-stage {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      position: relative;
+      background-color: var(--admin-navy);
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(11, 25, 44, 0.56) 0%, rgba(7, 17, 31, 0.86) 100%),
+        linear-gradient(160deg, rgba(11, 25, 44, 0.72) 0%, rgba(11, 25, 44, 0.54) 50%, rgba(7, 17, 31, 0.84) 100%),
+        url("image/admin-login-bg.jpg");
+      background-image:
+        radial-gradient(circle at 50% 42%, rgba(11, 25, 44, 0.56) 0%, rgba(7, 17, 31, 0.86) 100%),
+        linear-gradient(160deg, rgba(11, 25, 44, 0.72) 0%, rgba(11, 25, 44, 0.54) 50%, rgba(7, 17, 31, 0.84) 100%),
+        image-set(
+          url("image/admin-login-bg.webp") type("image/webp"),
+          url("image/admin-login-bg.jpg") type("image/jpeg")
+        );
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
     .login-card {
-      max-width: 400px;
-      margin: 72px auto;
-      background: var(--admin-surface);
-      border: 1px solid var(--admin-border);
+      width: 100%;
+      max-width: 410px;
+      margin: 0;
+      background: rgba(18, 36, 62, 0.94);
+      border: 1px solid rgba(56, 98, 148, 0.68);
       padding: 32px;
-      border-radius: 8px;
-      box-shadow: 0 16px 32px rgba(0,0,0,0.4);
+      border-radius: 10px;
+      box-shadow: 0 24px 48px rgba(4, 10, 20, 0.65), 0 0 0 1px rgba(167, 219, 40, 0.08);
       text-align: center;
+    }
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      .login-card {
+        background: rgba(18, 36, 62, 0.86);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
     }
     .login-card h2 {
       margin: 12px 0 6px 0;
       font-size: 20px;
     }
     .login-card p {
-      color: var(--admin-sub);
+      color: #cbd5e1;
       font-size: 13px;
       margin-bottom: 24px;
+      line-height: 1.5;
     }
     .login-btn {
       width: 100%;
@@ -540,6 +574,14 @@
       font-size: 14px;
       cursor: pointer;
       margin-top: 12px;
+      transition: filter 0.15s, transform 0.15s;
+    }
+    .login-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+    .login-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
     }
     .login-error {
       background: rgba(239, 68, 68, 0.15);
@@ -597,7 +639,8 @@
       .modal-overlay { padding: 8px; }
       .modal-header { padding: 14px; }
       .modal-body { padding: 14px; }
-      .login-card { margin: 28px 14px; padding: 22px; }
+      .login-stage { padding: 16px 14px; }
+      .login-card { padding: 24px 20px; }
     }
   </style>
 </head>
@@ -721,23 +764,25 @@
   </div>
 
   <!-- LOGIN SCREEN -->
-  <div id="loginScreen" class="login-card">
-    <img src="logo11.png" alt="Sea &amp; Seas Logo" style="height:48px;width:auto;margin-bottom:12px;">
-    <h2>Crewing Desk Portal</h2>
-    <p>Sign in with authorized staff credentials to inspect seafarer applications &amp; Form RPS 01-A records.</p>
-    <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
-    <form id="loginForm">
-      <div style="margin-bottom:12px;text-align:left;">
-        <label for="usernameInput" style="font-size:11px;color:var(--admin-sub);display:block;margin-bottom:4px;">Username or Email</label>
-        <input type="text" id="usernameInput" class="admin-input" style="width:100%;box-sizing:border-box;min-width:0;" autocomplete="username" required>
-      </div>
-      <div style="margin-bottom:16px;text-align:left;">
-        <label for="passwordInput" style="font-size:11px;color:var(--admin-sub);display:block;margin-bottom:4px;">Password</label>
-        <input type="password" id="passwordInput" class="admin-input" style="width:100%;box-sizing:border-box;min-width:0;" autocomplete="current-password" required>
-      </div>
-      <button type="submit" class="login-btn">Authenticate &amp; Access Roster</button>
-    </form>
-  </div>
+  <section id="loginScreen" class="login-stage" aria-label="Staff Sign-In">
+    <div class="login-card">
+      <img src="logo11.png" alt="Sea &amp; Seas Logo" style="height:48px;width:auto;margin-bottom:12px;">
+      <h2>Crewing Desk Portal</h2>
+      <p>Sign in with authorized staff credentials to inspect seafarer applications &amp; Form RPS 01-A records.</p>
+      <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
+      <form id="loginForm">
+        <div style="margin-bottom:12px;text-align:left;">
+          <label for="usernameInput" style="font-size:11.5px;color:#cbd5e1;display:block;margin-bottom:4px;">Username or Email</label>
+          <input type="text" id="usernameInput" class="admin-input" style="width:100%;box-sizing:border-box;min-width:0;background:rgba(11,25,44,0.78);" autocomplete="username" required>
+        </div>
+        <div style="margin-bottom:16px;text-align:left;">
+          <label for="passwordInput" style="font-size:11.5px;color:#cbd5e1;display:block;margin-bottom:4px;">Password</label>
+          <input type="password" id="passwordInput" class="admin-input" style="width:100%;box-sizing:border-box;min-width:0;background:rgba(11,25,44,0.78);" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="login-btn">Authenticate &amp; Access Roster</button>
+      </form>
+    </div>
+  </section>
 
   <!-- DOSSIER DETAILS MODAL -->
   <div id="dossierModal" class="modal-overlay" style="display:none;">
@@ -1054,6 +1099,6 @@
     </div>
   </div>
 
-  <script src="js/admin.js?v=20261212-rbac"></script>
+  <script src="js/admin.js?v=20261212-rbac2"></script>
 </body>
 </html>
