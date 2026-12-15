@@ -56,7 +56,7 @@ function app_compact_spacer(DOMDocument $doc,DOMNode $p): void {
     $sp->setAttributeNS(APP_WORD_NS,'w:line','100');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','exact');
     if(!$sp->parentNode)$pPr->appendChild($sp);
 }
-function app_compact_table_rows(DOMDocument $doc,DOMNode $table,callable $heightForRow): void {
+function app_compact_table_rows(DOMDocument $doc,DOMNode $table,callable $heightForRow,int $padTB=15,int $line=210): void {
     foreach(app_children($table,'tr')as$ri=>$row){
         $trPr=app_children($row,'trPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:trPr');
         if(!$trPr->parentNode)$row->insertBefore($trPr,$row->firstChild);
@@ -72,7 +72,7 @@ function app_compact_table_rows(DOMDocument $doc,DOMNode $table,callable $height
             if(!$va->parentNode)$tcPr->appendChild($va);
             $tcMar=app_children($tcPr,'tcMar')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcMar');
             if(!$tcMar->parentNode)$tcPr->appendChild($tcMar);
-            foreach(['top'=>15,'bottom'=>15,'left'=>40,'right'=>40]as$side=>$val){
+            foreach(['top'=>$padTB,'bottom'=>$padTB,'left'=>40,'right'=>40]as$side=>$val){
                 $m=app_children($tcMar,$side)[0]??$doc->createElementNS(APP_WORD_NS,'w:'.$side);
                 $m->setAttributeNS(APP_WORD_NS,'w:w',(string)$val);$m->setAttributeNS(APP_WORD_NS,'w:type','dxa');
                 if(!$m->parentNode)$tcMar->appendChild($m);
@@ -82,7 +82,7 @@ function app_compact_table_rows(DOMDocument $doc,DOMNode $table,callable $height
                 if(!$pPr->parentNode)$p->insertBefore($pPr,$p->firstChild);
                 $sp=app_children($pPr,'spacing')[0]??$doc->createElementNS(APP_WORD_NS,'w:spacing');
                 $sp->setAttributeNS(APP_WORD_NS,'w:before','0');$sp->setAttributeNS(APP_WORD_NS,'w:after','0');
-                $sp->setAttributeNS(APP_WORD_NS,'w:line','210');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');
+                $sp->setAttributeNS(APP_WORD_NS,'w:line',(string)$line);$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');
                 if(!$sp->parentNode)$pPr->appendChild($sp);
             }
         }
@@ -196,11 +196,14 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
         // Page 1: Tables 0 & 1. Place a clean page break between Table 1 and Table 2.
         for($n=$tables[1]->nextSibling;$n&&$n!==$tables[2];$n=$next){$next=$n->nextSibling;$body->removeChild($n);}
         app_insert_page_break($doc,$body,$tables[2]);
-        for($n=$tables[2]->nextSibling;$n&&$n!==$tables[4];$n=$n->nextSibling)app_compact_spacer($doc,$n);
-        // Page 2: Tables 2, 3, 4. Compact empty row heights and vertical cell padding so Page 2 never spills onto Page 3.
-        app_compact_table_rows($doc,$tables[2],fn(int $ri)=>match($ri){5=>420,6=>440,11=>270,default=>240});
-        app_compact_table_rows($doc,$tables[3],fn(int $ri)=>$ri===0?300:250);
-        app_compact_table_rows($doc,$tables[4],fn(int $ri)=>$ri===0?300:(in_array($ri,[3,4,5,8,11,12,13],true)?290:240));
+        for($n=$tables[2]->nextSibling;$n&&$n!==$tables[4];$n=$next){
+            $next=$n->nextSibling;
+            if($n->nodeType===XML_ELEMENT_NODE&&$n->localName==='p'&&trim($n->textContent)==='')app_compact_spacer($doc,$n);
+        }
+        // Page 2: Tables 2, 3, 4. Tighten vertical row heights and cell padding so Section 3 (DNS/HND/TME) never spills an orphaned row onto Page 3.
+        app_compact_table_rows($doc,$tables[2],fn(int $ri)=>match($ri){5=>340,6=>360,11=>230,default=>210},8,185);
+        app_compact_table_rows($doc,$tables[3],fn(int $ri)=>$ri===0?260:215,8,185);
+        app_compact_table_rows($doc,$tables[4],fn(int $ri)=>$ri===0?260:(in_array($ri,[3,4,5,8,11,12,13],true)?240:210),8,185);
         // Place a clean page break between Table 4 and Table 5.
         for($n=$tables[4]->nextSibling;$n&&$n!==$tables[5];$n=$next){$next=$n->nextSibling;$body->removeChild($n);}
         app_insert_page_break($doc,$body,$tables[5]);
@@ -215,7 +218,28 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                 foreach(iterator_to_array($node->getElementsByTagNameNS(APP_WORD_NS,'br'))as$br)if($br->getAttributeNS(APP_WORD_NS,'type')==='page')$br->parentNode->removeChild($br);
             }
         }
-        $t7ColWidths=[800,2050,1500,800,1100,900,900,1100,850,1050,1250,1250,950,1506];
+        // Clean spacer paragraphs between Table 7 (Landscape) -> Table 8 -> Table 9 to prevent empty spillover pages.
+        for($n=$tables[7]->nextSibling;$n&&$n!==$tables[8];$n=$next){
+            $next=$n->nextSibling;
+            if($n->nodeType===XML_ELEMENT_NODE&&$n->localName==='p'){
+                if($n->getElementsByTagNameNS(APP_WORD_NS,'sectPr')->length>0)app_compact_spacer($doc,$n);
+                else if(trim($n->textContent)==='')$body->removeChild($n);
+            }
+        }
+        $seenT89=false;
+        for($n=$tables[8]->nextSibling;$n&&$n!==$tables[9];$n=$next){
+            $next=$n->nextSibling;
+            if($n->nodeType===XML_ELEMENT_NODE&&$n->localName==='p'&&trim($n->textContent)===''){
+                if($seenT89)$body->removeChild($n);
+                else{app_compact_spacer($doc,$n);$seenT89=true;}
+            }
+        }
+        $t7ColWidths=[520,1920,1480,660,1380,980,1040,1620,780,1040,1080,1080,840,1780];
+        $t7TblPr=app_children($tables[7],'tblPr')[0]??null;
+        if($t7TblPr){
+            $t7TblW=app_children($t7TblPr,'tblW')[0]??null;
+            if($t7TblW){$t7TblW->setAttributeNS(APP_WORD_NS,'w:w','16200');$t7TblW->setAttributeNS(APP_WORD_NS,'w:type','dxa');}
+        }
         $t7Grid=app_children($tables[7],'tblGrid')[0]??null;
         if($t7Grid){
             $gridCols=app_children($t7Grid,'gridCol');
@@ -241,13 +265,30 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             ['Reason for','S/Off']
         ];
         foreach(app_children($tables[7],'tr')as$rIdx=>$row){
-            if($rIdx<2)continue;
             $trPr=app_children($row,'trPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:trPr');
             if(!$trPr->parentNode)$row->insertBefore($trPr,$row->firstChild);
+            $cs=app_children($trPr,'cantSplit')[0]??$doc->createElementNS(APP_WORD_NS,'w:cantSplit');
+            $cs->removeAttributeNS(APP_WORD_NS,'val');
+            if(!$cs->parentNode)$trPr->appendChild($cs);
+            if($rIdx<=2){
+                $th=app_children($trPr,'tblHeader')[0]??$doc->createElementNS(APP_WORD_NS,'w:tblHeader');
+                $th->removeAttributeNS(APP_WORD_NS,'val');
+                if(!$th->parentNode)$trPr->appendChild($th);
+            }
+            if($rIdx<2){
+                foreach(app_children($row,'tc')as$tc){
+                    $tcPr=app_children($tc,'tcPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcPr');
+                    if(!$tcPr->parentNode)$tc->insertBefore($tcPr,$tc->firstChild);
+                    $tcW=app_children($tcPr,'tcW')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcW');
+                    $tcW->setAttributeNS(APP_WORD_NS,'w:w','16200');$tcW->setAttributeNS(APP_WORD_NS,'w:type','dxa');
+                    if(!$tcW->parentNode)$tcPr->appendChild($tcW);
+                }
+                continue;
+            }
             $trH=app_children($trPr,'trHeight')[0]??$doc->createElementNS(APP_WORD_NS,'w:trHeight');
             if(!$trH->parentNode)$trPr->appendChild($trH);
             if($rIdx===2){
-                $trH->setAttributeNS(APP_WORD_NS,'w:val','820');
+                $trH->setAttributeNS(APP_WORD_NS,'w:val','760');
                 $trH->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');
                 $cells=app_children($row,'tc');
                 foreach($cells as$cIdx=>$tc){
@@ -262,7 +303,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                     if(!$va->parentNode)$tcPr->appendChild($va);
                     $tcMar=app_children($tcPr,'tcMar')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcMar');
                     if(!$tcMar->parentNode)$tcPr->appendChild($tcMar);
-                    foreach(['top'=>'40','bottom'=>'40','left'=>'25','right'=>'25']as$side=>$val){
+                    foreach(['top'=>'35','bottom'=>'35','left'=>'20','right'=>'20']as$side=>$val){
                         $m=app_children($tcMar,$side)[0]??$doc->createElementNS(APP_WORD_NS,'w:'.$side);
                         $m->setAttributeNS(APP_WORD_NS,'w:w',$val);
                         $m->setAttributeNS(APP_WORD_NS,'w:type','dxa');
@@ -272,7 +313,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                     $p=$doc->createElementNS(APP_WORD_NS,'w:p');
                     $pPr=$doc->createElementNS(APP_WORD_NS,'w:pPr');
                     $jc=$doc->createElementNS(APP_WORD_NS,'w:jc');$jc->setAttributeNS(APP_WORD_NS,'w:val','center');$pPr->appendChild($jc);
-                    $sp=$doc->createElementNS(APP_WORD_NS,'w:spacing');$sp->setAttributeNS(APP_WORD_NS,'w:before','0');$sp->setAttributeNS(APP_WORD_NS,'w:after','0');$sp->setAttributeNS(APP_WORD_NS,'w:line','220');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');$pPr->appendChild($sp);
+                    $sp=$doc->createElementNS(APP_WORD_NS,'w:spacing');$sp->setAttributeNS(APP_WORD_NS,'w:before','0');$sp->setAttributeNS(APP_WORD_NS,'w:after','0');$sp->setAttributeNS(APP_WORD_NS,'w:line','210');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');$pPr->appendChild($sp);
                     $p->appendChild($pPr);
                     $lines=$t7Headers[$cIdx]??[''];
                     foreach($lines as$lIdx=>$lineText){
@@ -280,8 +321,8 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                         $rPr=$doc->createElementNS(APP_WORD_NS,'w:rPr');
                         $rf=$doc->createElementNS(APP_WORD_NS,'w:rFonts');$rf->setAttributeNS(APP_WORD_NS,'w:ascii','Arial Narrow');$rf->setAttributeNS(APP_WORD_NS,'w:hAnsi','Arial Narrow');$rPr->appendChild($rf);
                         $b=$doc->createElementNS(APP_WORD_NS,'w:b');$rPr->appendChild($b);
-                        $sz=$doc->createElementNS(APP_WORD_NS,'w:sz');$sz->setAttributeNS(APP_WORD_NS,'w:val','18');$rPr->appendChild($sz);
-                        $szCs=$doc->createElementNS(APP_WORD_NS,'w:szCs');$szCs->setAttributeNS(APP_WORD_NS,'w:val','18');$rPr->appendChild($szCs);
+                        $sz=$doc->createElementNS(APP_WORD_NS,'w:sz');$sz->setAttributeNS(APP_WORD_NS,'w:val','16');$rPr->appendChild($sz);
+                        $szCs=$doc->createElementNS(APP_WORD_NS,'w:szCs');$szCs->setAttributeNS(APP_WORD_NS,'w:val','16');$rPr->appendChild($szCs);
                         $r->appendChild($rPr);
                         if($lIdx>0){$br=$doc->createElementNS(APP_WORD_NS,'w:br');$r->appendChild($br);}
                         $t=$doc->createElementNS(APP_WORD_NS,'w:t');$t->textContent=$lineText;
@@ -292,7 +333,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                     $tc->appendChild($p);
                 }
             }else{
-                $trH->setAttributeNS(APP_WORD_NS,'w:val','380');
+                $trH->setAttributeNS(APP_WORD_NS,'w:val','340');
                 $trH->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');
                 $cells=app_children($row,'tc');
                 foreach($cells as$cIdx=>$tc){
@@ -309,11 +350,19 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                     if(!$va->parentNode)$tcPr->appendChild($va);
                     $tcMar=app_children($tcPr,'tcMar')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcMar');
                     if(!$tcMar->parentNode)$tcPr->appendChild($tcMar);
-                    foreach(['top'=>'30','bottom'=>'30','left'=>'25','right'=>'25']as$side=>$val){
+                    foreach(['top'=>'35','bottom'=>'35','left'=>'20','right'=>'20']as$side=>$val){
                         $m=app_children($tcMar,$side)[0]??$doc->createElementNS(APP_WORD_NS,'w:'.$side);
                         $m->setAttributeNS(APP_WORD_NS,'w:w',$val);
                         $m->setAttributeNS(APP_WORD_NS,'w:type','dxa');
                         if(!$m->parentNode)$tcMar->appendChild($m);
+                    }
+                    foreach(app_children($tc,'p')as$p){
+                        $pPr=app_children($p,'pPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:pPr');
+                        if(!$pPr->parentNode)$p->insertBefore($pPr,$p->firstChild);
+                        $sp=app_children($pPr,'spacing')[0]??$doc->createElementNS(APP_WORD_NS,'w:spacing');
+                        $sp->setAttributeNS(APP_WORD_NS,'w:before','0');$sp->setAttributeNS(APP_WORD_NS,'w:after','0');
+                        $sp->setAttributeNS(APP_WORD_NS,'w:line','200');$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');
+                        if(!$sp->parentNode)$pPr->appendChild($sp);
                     }
                 }
             }
@@ -366,11 +415,11 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                     if($group==='sea_service'){
                         $run=$cell->getElementsByTagNameNS(APP_WORD_NS,'r')->item(0);$pr=app_children($run,'rPr')[0]??null;
                         if(!$pr){$pr=$doc->createElementNS(APP_WORD_NS,'w:rPr');$run->insertBefore($pr,$run->firstChild);}
-                        $size=app_children($pr,'sz')[0]??$doc->createElementNS(APP_WORD_NS,'w:sz');$size->setAttributeNS(APP_WORD_NS,'w:val','18');if(!$size->parentNode)$pr->appendChild($size);
-                        $sizeCs=app_children($pr,'szCs')[0]??$doc->createElementNS(APP_WORD_NS,'w:szCs');$sizeCs->setAttributeNS(APP_WORD_NS,'w:val','18');if(!$sizeCs->parentNode)$pr->appendChild($sizeCs);
+                        $size=app_children($pr,'sz')[0]??$doc->createElementNS(APP_WORD_NS,'w:sz');$size->setAttributeNS(APP_WORD_NS,'w:val','16');if(!$size->parentNode)$pr->appendChild($size);
+                        $sizeCs=app_children($pr,'szCs')[0]??$doc->createElementNS(APP_WORD_NS,'w:szCs');$sizeCs->setAttributeNS(APP_WORD_NS,'w:val','16');if(!$sizeCs->parentNode)$pr->appendChild($sizeCs);
                         $tcPr=app_children($cell,'tcPr')[0];$margins=app_children($tcPr,'tcMar')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcMar');
                         if(!$margins->parentNode)$tcPr->appendChild($margins);
-                        foreach(['left','right']as$side){$margin=app_children($margins,$side)[0]??$doc->createElementNS(APP_WORD_NS,'w:'.$side);$margin->setAttributeNS(APP_WORD_NS,'w:w','20');$margin->setAttributeNS(APP_WORD_NS,'w:type','dxa');if(!$margin->parentNode)$margins->appendChild($margin);}
+                        foreach(['top'=>'35','bottom'=>'35','left'=>'20','right'=>'20']as$side=>$val){$margin=app_children($margins,$side)[0]??$doc->createElementNS(APP_WORD_NS,'w:'.$side);$margin->setAttributeNS(APP_WORD_NS,'w:w',$val);$margin->setAttributeNS(APP_WORD_NS,'w:type','dxa');if(!$margin->parentNode)$margins->appendChild($margin);}
                     }
                 }
             }
@@ -390,6 +439,17 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
             if(str_contains($text,'RECEIVED BY')){
                 $foundSignature=true;
                 $sigSlotParagraph=$paragraphs[$i-1]??$p;
+                $formattedSigDate=app_format_date((string)($data['signature_date']??''));
+                if($formattedSigDate!==''){
+                    $dateText=str_pad($formattedSigDate,11,' ',STR_PAD_BOTH);
+                    $replaced=false;
+                    foreach($p->getElementsByTagNameNS(APP_WORD_NS,'t')as$t){
+                        if(!$replaced&&str_contains($t->textContent,'___________')){
+                            $t->textContent=preg_replace('/_{11}/',$dateText,$t->textContent,1);
+                            $replaced=true;
+                        }
+                    }
+                }
             }
         }
         if(!$foundWages||!$foundSignature)throw new RuntimeException('Missing wage/signature slots.');
@@ -416,20 +476,33 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                 }
             }
         }
-        // Format Table 5 across Pages 3 and 4: utilize unused bottom space on Page 4 with 9pt text and comfortable 340 dxa row height
+        // Format Table 5 across Pages 3 and 4: keep 5. Dangerous Cargo Endorsements (Oil, Chemical, Liquefied Gas) together on Page 4 above 6. Indian Courses
         $isPage4=false;
         foreach(app_children($tables[5],'tr')as$row){
             $txt=app_doc_text($row);
-            if(str_contains($txt,'Liquefied Gas')||str_contains($txt,'6. INDIAN COURSES'))$isPage4=true;
+            $cells=app_children($row,'tc');
+            $firstCol=isset($cells[0])?trim(app_doc_text($cells[0])):'';
+            if(str_contains($txt,'5. DANGEROUS CARGO ENDORSEMENTS')||str_contains($txt,'6. INDIAN COURSES'))$isPage4=true;
+            $keepRowTogether=str_contains($txt,'1. CDC DETAILS')
+                ||str_contains($txt,'2. INDOS DETAILS')
+                ||str_contains($txt,'3. LICENSES')
+                ||str_contains($txt,'4.TANKER FAMILIARIZATION')
+                ||str_contains($txt,'5. DANGEROUS CARGO ENDORSEMENTS')
+                ||(str_contains($txt,'Types')&&str_contains($txt,'Grade'))
+                ||$firstCol==='Oil'
+                ||$firstCol==='Chemical'
+                ||str_contains($txt,'6. INDIAN COURSES')
+                ||(str_contains($txt,'Course Type')&&str_contains($txt,'Certificate Number'));
             $trPr=app_children($row,'trPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:trPr');
             if(!$trPr->parentNode)$row->insertBefore($trPr,$row->firstChild);
+            if(!app_children($trPr,'cantSplit'))$trPr->appendChild($doc->createElementNS(APP_WORD_NS,'w:cantSplit'));
             $trH=app_children($trPr,'trHeight')[0]??$doc->createElementNS(APP_WORD_NS,'w:trHeight');
-            $trH->setAttributeNS(APP_WORD_NS,'w:val',$isPage4?'340':'220');$trH->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');
+            $trH->setAttributeNS(APP_WORD_NS,'w:val',$isPage4?'300':'220');$trH->setAttributeNS(APP_WORD_NS,'w:hRule','atLeast');
             if(!$trH->parentNode)$trPr->appendChild($trH);
             $szVal=$isPage4?'18':'16';
-            $pad=$isPage4?25:12;
-            $lineVal=$isPage4?'230':'205';
-            foreach(app_children($row,'tc')as$tc){
+            $pad=$isPage4?18:12;
+            $lineVal=$isPage4?'215':'205';
+            foreach($cells as$tc){
                 $tcPr=app_children($tc,'tcPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:tcPr');
                 if(!$tcPr->parentNode)$tc->insertBefore($tcPr,$tc->firstChild);
                 $va=app_children($tcPr,'vAlign')[0]??$doc->createElementNS(APP_WORD_NS,'w:vAlign');
@@ -445,6 +518,7 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                 foreach(app_children($tc,'p')as$p){
                     $pPr=app_children($p,'pPr')[0]??$doc->createElementNS(APP_WORD_NS,'w:pPr');
                     if(!$pPr->parentNode)$p->insertBefore($pPr,$p->firstChild);
+                    if($keepRowTogether&&!app_children($pPr,'keepNext'))$pPr->appendChild($doc->createElementNS(APP_WORD_NS,'w:keepNext'));
                     $sp=app_children($pPr,'spacing')[0]??$doc->createElementNS(APP_WORD_NS,'w:spacing');
                     $sp->setAttributeNS(APP_WORD_NS,'w:after','0');$sp->setAttributeNS(APP_WORD_NS,'w:before','0');$sp->setAttributeNS(APP_WORD_NS,'w:line',$lineVal);$sp->setAttributeNS(APP_WORD_NS,'w:lineRule','auto');
                     if(!$sp->parentNode)$pPr->appendChild($sp);
@@ -536,6 +610,10 @@ function app_generate_docx(array $data,string $ref,string $output,?string $photo
                 $typesXml=str_replace('</Types>',$defs.'</Types>',$typesXml);
                 $zip->addFromString('[Content_Types].xml',$typesXml);
             }
+        }
+        $ftr1=$zip->getFromName('word/footer1.xml');
+        if(is_string($ftr1)&&str_contains($ftr1,'>Page</w:t>')){
+            $zip->addFromString('word/footer1.xml',str_replace('>Page</w:t>','>Page </w:t>',$ftr1));
         }
         $updated=$doc->saveXML();if(str_contains($updated,'{{'))throw new RuntimeException('Unresolved template placeholders.');
         if(!$zip->addFromString('word/document.xml',$updated))throw new RuntimeException('Document write failed.');

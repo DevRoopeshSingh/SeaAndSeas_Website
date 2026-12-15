@@ -234,9 +234,14 @@
         return { valid: false, error: 'Excessive scribble detected. Please provide a standard legible signature.' };
       }
 
+      const croppedDataUrl = SignaturePad.cropAndCleanCanvas(this.canvas, {
+        stripLightBackground: false,
+        padding: 6
+      }) || this.canvas.toDataURL('image/png');
+
       return {
         valid: true,
-        dataUrl: this.canvas.toDataURL('image/png'),
+        dataUrl: croppedDataUrl,
         pointCount: this.points.length,
         strokeCount: this.strokes.length,
         inkPixels: inkPixels,
@@ -327,12 +332,18 @@
               return;
             }
 
+            const cleaned = SignaturePad.cropAndCleanCanvas(c, {
+              stripLightBackground: true,
+              padding: 6,
+              returnMetrics: true
+            });
+
             resolve({
               valid: true,
-              dataUrl: c.toDataURL('image/png'),
+              dataUrl: cleaned ? cleaned.dataUrl : c.toDataURL('image/png'),
               inkPercent: Math.round(inkPercent * 10) / 10,
-              width: w,
-              height: h
+              width: cleaned ? cleaned.width : w,
+              height: cleaned ? cleaned.height : h
             });
           };
           img.onerror = () => resolve({ valid: false, error: 'Corrupt or unreadable image file.' });
@@ -341,6 +352,80 @@
         reader.onerror = () => resolve({ valid: false, error: 'Failed to read signature file.' });
         reader.readAsDataURL(file);
       });
+    }
+
+    /**
+     * Strips light paper background (when uploaded) and crops tightly around visible signature ink.
+     */
+    static cropAndCleanCanvas(sourceCanvas, { stripLightBackground = false, padding = 6, returnMetrics = false } = {}) {
+      if (typeof document === 'undefined' || !document.createElement) return null;
+      const w = sourceCanvas.width;
+      const h = sourceCanvas.height;
+      if (!w || !h) return null;
+
+      const work = document.createElement('canvas');
+      work.width = w;
+      work.height = h;
+      const wCtx = work.getContext('2d', { willReadFrequently: true });
+      wCtx.drawImage(sourceCanvas, 0, 0, w, h);
+
+      const imgData = wCtx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      let minX = w, minY = h, maxX = -1, maxY = -1;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          const r = d[i];
+          const g = d[i + 1];
+          const b = d[i + 2];
+          let a = d[i + 3];
+
+          if (stripLightBackground && a > 16) {
+            const maxC = Math.max(r, g, b);
+            const minC = Math.min(r, g, b);
+            const chroma = maxC - minC;
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+
+            if (chroma < 42 && lum >= 205) {
+              a = 0;
+            } else if (chroma < 42 && lum > 165) {
+              const factor = (205 - lum) / 40;
+              a = Math.round(a * Math.max(0, Math.min(1, factor)));
+            }
+            d[i + 3] = a;
+          }
+
+          if (a > 16) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (stripLightBackground) {
+        wCtx.putImageData(imgData, 0, 0);
+      }
+
+      if (maxX < minX || maxY < minY) {
+        return null;
+      }
+
+      const cropX = Math.max(0, minX - padding);
+      const cropY = Math.max(0, minY - padding);
+      const cropW = Math.min(w - cropX, (maxX - minX + 1) + padding * 2);
+      const cropH = Math.min(h - cropY, (maxY - minY + 1) + padding * 2);
+
+      const out = document.createElement('canvas');
+      out.width = cropW;
+      out.height = cropH;
+      const oCtx = out.getContext('2d');
+      oCtx.drawImage(work, cropX, cropY, cropW, cropH, 0, 0, cropW, cropH);
+
+      const dataUrl = out.toDataURL('image/png');
+      return returnMetrics ? { dataUrl, width: cropW, height: cropH } : dataUrl;
     }
   }
 

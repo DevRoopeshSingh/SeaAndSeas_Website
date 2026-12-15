@@ -1544,19 +1544,19 @@ footer .wrap {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 12mm;
+    margin: 9mm 10mm;
   }
 
   body {
     background: #fff !important;
     color: #000 !important;
-    font-size: 9.5pt;
-    line-height: 1.3;
+    font-size: 8.8pt;
+    line-height: 1.25;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .top-bar, .nav, .apply-hero, .draft-bar, .wizard-nav-wrap, .mobile-stepper, .wizard-footer, footer, .btn, .btn-add-row, .btn-remove-row, .file-upload-box, .application-upload, .form-alert, .photo-guidelines, .photo-actions-wrap, .photo-status-box, .photo-scan-overlay, .sig-header-bar, .sig-canvas-toolbar, .sig-status-bar, .no-print {
+  .top-bar, .nav, .apply-hero, .draft-bar, .wizard-nav-wrap, .mobile-stepper, .wizard-footer, footer, .btn, .btn-add-row, [data-add-repeat], .btn-remove-row, .file-upload-box, .application-upload, .form-alert, .photo-guidelines, .photo-actions-wrap, .photo-status-box, .photo-scan-overlay, .sig-header-bar, .sig-canvas-toolbar, .sig-canvas-baseline, .sig-status-bar, .step-badge, .no-print {
     display: none !important;
   }
 
@@ -1568,10 +1568,10 @@ footer .wrap {
     display: flex !important;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid #000;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
-    font-size: 9pt;
+    border-bottom: 1.5px solid #000;
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    font-size: 8.5pt;
     color: #000;
   }
 
@@ -1612,19 +1612,71 @@ footer .wrap {
     page-break-before: always;
   }
 
-  .form-section-title,
+  .step-header {
+    margin-bottom: 8px !important;
+    padding-bottom: 4px !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .form-section-title {
+    margin: 10px 0 6px !important;
+    padding-bottom: 2px !important;
+    font-size: 9.5pt !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
   .photo-upload-card,
-  .signature-component-card,
   .declaration-box,
   .office-use-card {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
+  .signature-component-card {
+    border: none !important;
+    background: transparent !important;
+    padding: 4px 0 !important;
+    margin: 6px 0 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sig-canvas-container {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    height: auto !important;
+    max-height: 75px !important;
+  }
+
+  .sig-upload-preview-wrap {
+    margin-top: 4px !important;
+  }
+
+  .sig-upload-preview-frame {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    max-height: 75px !important;
+  }
+
+  .signature-canvas,
+  #sigUploadPreviewImg {
+    max-height: 75px !important;
+    width: auto !important;
+    background: transparent !important;
+  }
+
   .table-responsive {
     overflow: visible !important;
     border: none !important;
-    margin: 6px 0 !important;
+    margin: 4px 0 !important;
   }
 
   table,
@@ -1637,14 +1689,16 @@ footer .wrap {
   }
 
   tr {
+    break-inside: avoid;
     page-break-inside: avoid;
     page-break-after: auto;
   }
 
   th, td {
     border: 1px solid #333 !important;
-    padding: 4px 5px !important;
-    font-size: 8pt !important;
+    padding: 2.5px 4px !important;
+    font-size: 7.8pt !important;
+    line-height: 1.2 !important;
   }
 
   th {
@@ -1668,8 +1722,8 @@ footer .wrap {
     border: 1px solid #888 !important;
     background: transparent !important;
     color: #000 !important;
-    padding: 3px 5px !important;
-    font-size: 8.5pt !important;
+    padding: 2px 4px !important;
+    font-size: 8pt !important;
   }
 }
 /* Conditional details use the existing grid and error styling. */

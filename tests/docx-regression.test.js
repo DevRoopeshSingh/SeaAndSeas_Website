@@ -116,8 +116,30 @@ async function main(){
   for(const row of headerRows)assert.equal(row.getElementsByTagNameNS(wordNamespace,'tblHeader').length,1);
  });
 
- for(const name of Object.keys(source.files).filter(name=>!source.files[name].dir&&name!=='word/document.xml'))assert.deepEqual(await maxDocument.zip.file(name).async('nodebuffer'),await source.file(name).async('nodebuffer'),name);
- check('Logos, styles, relationships and legal declaration remain unchanged',()=>{assert.deepEqual(declaration(maxDocument.document),declaration(original));assert.deepEqual(declarationBlock(maxDocument.document),declarationBlock(original));});
+ for(const name of Object.keys(source.files).filter(name=>!source.files[name].dir&&name!=='word/document.xml'&&name!=='word/footer1.xml'))assert.deepEqual(await maxDocument.zip.file(name).async('nodebuffer'),await source.file(name).async('nodebuffer'),name);
+ const maxFooter=await maxDocument.zip.file('word/footer1.xml').async('string');
+ check('Logos, styles, relationships, footer spacing and legal declaration remain unchanged',()=>{
+   assert.deepEqual(declaration(maxDocument.document),declaration(original));
+   const expectedDecl=declarationBlock(original).map(line=>line.includes('RECEIVED BY')?line.replace('___________','01-Jan-2020'):line);
+   assert.deepEqual(declarationBlock(maxDocument.document),expectedDecl);
+   assert.ok(maxFooter.includes('>Page </w:t>'));
+ });
+ check('Table 5 keeps Dangerous Cargo Endorsements (Oil, Chemical, Liquefied Gas) together without splitting',()=>{
+   const body=children(empty.document.documentElement,'body')[0];
+   const allTbls=Array.from(body.childNodes).filter(n=>n.localName==='tbl');
+   const t5Rows=children(allTbls[5],'tr');
+   const findRow=label=>t5Rows.find(r=>cellText(r).includes(label));
+   for(const label of['5. DANGEROUS CARGO ENDORSEMENTS','Oil','Chemical','Liquefied Gas']){
+     const row=findRow(label);
+     assert.ok(row,label);
+     assert.equal(row.getElementsByTagNameNS(wordNamespace,'trHeight')[0]?.getAttributeNS(wordNamespace,'val'),'300',label);
+     assert.equal(row.getElementsByTagNameNS(wordNamespace,'cantSplit').length,1,label);
+   }
+   for(const label of['5. DANGEROUS CARGO ENDORSEMENTS','Oil','Chemical']){
+     const row=findRow(label);
+     assert.ok(row.getElementsByTagNameNS(wordNamespace,'keepNext').length>=1,label);
+   }
+ });
  check('Section break before Landscape Sea Service avoids duplicate page break and Page 7->8 avoids spacer spillover',()=>{
   const body=children(empty.document.documentElement,'body')[0];
   const nodes=Array.from(body.childNodes).filter(n=>n.nodeType===1);
@@ -136,8 +158,44 @@ async function main(){
   const tbl6Height=tbl6Rows.reduce((s,r)=>{const h=r.getElementsByTagNameNS(wordNamespace,'trHeight')[0];return s+(h?parseInt(h.getAttributeNS(wordNamespace,'val')||'0',10):260);},0);
   assert.ok(tbl6Height<=9000,'Table 6 height too tall: '+tbl6Height);
   const allTbls=Array.from(body.childNodes).filter(n=>n.localName==='tbl');
-  const page2Height=[2,3,4].reduce((sum,ti)=>sum+children(allTbls[ti],'tr').reduce((rs,r)=>{const h=r.getElementsByTagNameNS(wordNamespace,'trHeight')[0];return rs+(h?parseInt(h.getAttributeNS(wordNamespace,'val')||'0',10):240);},0),0);
-  assert.ok(page2Height<=9600,'Page 2 combined Tables 2-4 height too tall: '+page2Height);
+  const page2Height=[2,3,4].reduce((sum,ti)=>sum+children(allTbls[ti],'tr').reduce((rs,r)=>{const h=r.getElementsByTagNameNS(wordNamespace,'trHeight')[0];return rs+(h?parseInt(h.getAttributeNS(wordNamespace,'val')||'0',10):210);},0),0);
+  assert.ok(page2Height<=8200,'Page 2 combined Tables 2-4 height too tall: '+page2Height);
+  const tbl8Idx=nodes.indexOf(allTbls[8]);
+  assert.ok(tbl8Idx>tbl7Idx);
+  assert.equal(tbl8Idx-tbl7Idx,2,'Expected only sectPr paragraph between Table 7 and Table 8');
+  assert.equal(tbl9Idx-tbl8Idx,2,'Expected at most 1 compact spacer between Table 8 and Table 9');
+ });
+ const seaRich=await generate('sea-service-layout',{
+   ...sample(),
+   sea_service_json:JSON.stringify([
+     {sea_owner:'Pacific Tanker Management Pte Ltd',sea_vessel:'MT Chem Orion',sea_built:'2019',sea_type:'Chemical Tanker',sea_grt:'65000',sea_dwt:'115000',sea_engine:'MAN B&W 6S60ME',sea_bhp:'14800',sea_rank:'Chief Officer',sea_from:'2024-01-01',sea_to:'2024-08-01',sea_reason:'Contract completed'},
+     {sea_owner:'Global Gas Carriers Ltd',sea_vessel:'MV Nordic Explorer',sea_built:'2021',sea_type:'LPG Carrier',sea_grt:'54000',sea_dwt:'115000',sea_engine:'Wartsila 6RT-flex50',sea_bhp:'13500',sea_rank:'2nd Officer',sea_from:'2023-01-01',sea_to:'2023-07-01',sea_reason:'Contract completed'},
+     {sea_owner:'Meridian Maritime',sea_vessel:'MV Horizon Star',sea_built:'2017',sea_type:'Chemical Tanker',sea_grt:'42000',sea_dwt:'75000',sea_engine:'MAN B&W 6S60MC',sea_bhp:'12200',sea_rank:'2nd Officer',sea_from:'2022-01-01',sea_to:'2022-06-01',sea_reason:'Sign off'}
+   ])
+ });
+ check('Sea Service uses atLeast row height, widened Type/DWT/Engine Type columns, and 8pt cells without clipping',()=>{
+   assert.deepEqual(seaRich.errors,{});
+   const t7=seaRich.document.getElementsByTagNameNS(wordNamespace,'tbl').item(7);
+   const gridCols=Array.from(children(t7,'tblGrid')[0].childNodes).filter(n=>n.localName==='gridCol').map(c=>parseInt(c.getAttributeNS(wordNamespace,'w')||'0',10));
+   assert.ok(gridCols[4]>=1380,'Type col too narrow: '+gridCols[4]);
+   assert.ok(gridCols[6]>=1040,'DWT col too narrow: '+gridCols[6]);
+   assert.ok(gridCols[7]>=1620,'Engine Type col too narrow: '+gridCols[7]);
+   const t7Rows=children(t7,'tr');
+   for(const r of t7Rows.slice(3)){
+     const trPr=children(r,'trPr')[0];
+     const trH=children(trPr,'trHeight')[0];
+     assert.equal(trH.getAttributeNS(wordNamespace,'hRule'),'atLeast');
+     const cs=children(trPr,'cantSplit')[0];
+     assert.ok(cs&&!cs.getAttributeNS(wordNamespace,'val'),'cantSplit must be enabled');
+   }
+   assert.equal(seaRich.matrix[7][3][4],'Chemical Tanker');
+   assert.equal(seaRich.matrix[7][3][6],'115000');
+   assert.equal(seaRich.matrix[7][3][7],'MAN B&W 6S60ME');
+   assert.equal(seaRich.matrix[7][4][7],'Wartsila 6RT-flex50');
+   assert.equal(seaRich.matrix[7][5][7],'MAN B&W 6S60MC');
+   const engCell=children(t7Rows[3],'tc')[7];
+   const sz=engCell.getElementsByTagNameNS(wordNamespace,'sz').item(0);
+   assert.equal(sz?.getAttributeNS(wordNamespace,'val'),'16');
  });
  console.log('\n'+passes+' DOCX regression checks passed.');
 }

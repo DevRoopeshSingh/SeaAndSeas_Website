@@ -417,5 +417,52 @@ check('Step 8 surfaces specific CV, signature, and multi-blocker checklist messa
   passes++;
   console.log('PASS Studio vignette backdrops pass while pitch-dark backgrounds are rejected');
 
+  // Verify SignaturePad.cropAndCleanCanvas strips white paper backgrounds and crops tightly
+  const createdCanvases=[];
+  const makePixels=(w,h,paintFn)=>{
+    const data=new Uint8ClampedArray(w*h*4);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const i=(y*w+x)*4;const [r,g,b,a]=paintFn(x,y);
+      data[i]=r;data[i+1]=g;data[i+2]=b;data[i+3]=a;
+    }
+    return data;
+  };
+  const srcPixels=makePixels(200,80,(x,y)=>(x>=60&&x<=119&&y>=30&&y<=44)?[10,25,60,255]:[250,250,250,255]);
+  const sigPadCtx=vm.createContext({
+    window:{devicePixelRatio:1},
+    console,Math,Uint8ClampedArray,
+    document:{
+      createElement:()=>{
+        const obj={
+          width:0,height:0,
+          _data:null,
+          getContext:()=>({
+            drawImage:()=>{
+              if(!obj._data)obj._data=new Uint8ClampedArray(srcPixels);
+            },
+            getImageData:()=>({data:obj._data}),
+            putImageData:(imgData)=>{obj._data=imgData.data;}
+          }),
+          toDataURL:()=>`data:image/png;base64,cropped_${obj.width}x${obj.height}`
+        };
+        createdCanvases.push(obj);
+        return obj;
+      }
+    }
+  });
+  sigPadCtx.window.window=sigPadCtx.window;
+  vm.runInContext(fs.readFileSync(path.join(root,'js/signature-pad.js'),'utf8'),sigPadCtx,{filename:'js/signature-pad.js'});
+  const cleaned=sigPadCtx.window.SignaturePad.cropAndCleanCanvas(
+    {width:200,height:80},
+    {stripLightBackground:true,padding:6,returnMetrics:true}
+  );
+  assert.equal(cleaned.width,72); // 60px ink + 6px*2 padding
+  assert.equal(cleaned.height,27); // 15px ink + 6px*2 padding
+  const workData=createdCanvases[0]._data;
+  assert.equal(workData[3],0,'Corner white paper pixel should become transparent');
+  assert.equal(workData[(35*200+80)*4+3],255,'Ink pixel should remain opaque');
+  passes++;
+  console.log('PASS SignaturePad strips paper background and crops tightly around signature ink');
+
   console.log('\n'+passes+' frontend regression checks passed.');
 })().catch(err=>{console.error(err);process.exitCode=1;});

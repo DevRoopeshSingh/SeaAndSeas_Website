@@ -132,15 +132,81 @@ function app_normalize_signature_png(string $raw): string {
         throw new InvalidArgumentException('Unsupported signature image format.');
     }
     if (function_exists('imagecreatefromstring') && function_exists('imagepng')) {
-        $img = @imagecreatefromstring($raw);
-        if (!$img) {
+        $src = @imagecreatefromstring($raw);
+        if (!$src) {
             throw new InvalidArgumentException('Corrupted or unreadable signature image.');
         }
-        imagesavealpha($img, true);
+        $origW = imagesx($src);
+        $origH = imagesy($src);
+        if ($origW > 900) {
+            $targetH = max(15, (int)round($origH * (900 / $origW)));
+            $scaled = imagescale($src, 900, $targetH);
+            if ($scaled) {
+                imagedestroy($src);
+                $src = $scaled;
+            }
+        }
+        $w = imagesx($src);
+        $h = imagesy($src);
+        $work = imagecreatetruecolor($w, $h);
+        imagealphablending($work, false);
+        imagesavealpha($work, true);
+        $transparent = imagecolorallocatealpha($work, 0, 0, 0, 127);
+        imagefilledrectangle($work, 0, 0, $w - 1, $h - 1, $transparent);
+
+        $minX = $w; $minY = $h; $maxX = -1; $maxY = -1;
+        for ($y = 0; $y < $h; $y++) {
+            for ($x = 0; $x < $w; $x++) {
+                $rgba = imagecolorat($src, $x, $y);
+                $r = ($rgba >> 16) & 0xFF;
+                $g = ($rgba >> 8) & 0xFF;
+                $b = $rgba & 0xFF;
+                $gdAlpha = ($rgba >> 24) & 0x7F; // 0 = opaque, 127 = transparent
+
+                if ($gdAlpha < 120) {
+                    $chroma = max($r, $g, $b) - min($r, $g, $b);
+                    $lum = 0.299 * $r + 0.587 * $g + 0.114 * $b;
+                    if ($chroma < 42 && $lum >= 210) {
+                        $gdAlpha = 127;
+                    } elseif ($chroma < 42 && $lum > 170) {
+                        $opacity = (210.0 - $lum) / 40.0;
+                        $origOpacity = (127 - $gdAlpha) / 127.0;
+                        $gdAlpha = (int)round(127 - (127 * $origOpacity * max(0.0, min(1.0, $opacity))));
+                    }
+                }
+                if ($gdAlpha < 120) {
+                    if ($x < $minX) $minX = $x;
+                    if ($x > $maxX) $maxX = $x;
+                    if ($y < $minY) $minY = $y;
+                    if ($y > $maxY) $maxY = $y;
+                }
+                $col = imagecolorallocatealpha($work, $r, $g, $b, min(127, max(0, $gdAlpha)));
+                imagesetpixel($work, $x, $y, $col);
+            }
+        }
+        imagedestroy($src);
+
+        $out = $work;
+        if ($maxX >= $minX && $maxY >= $minY) {
+            $pad = 6;
+            $cropX = max(0, $minX - $pad);
+            $cropY = max(0, $minY - $pad);
+            $cropW = min($w - $cropX, ($maxX - $minX + 1) + ($pad * 2));
+            $cropH = min($h - $cropY, ($maxY - $minY + 1) + ($pad * 2));
+            $cropped = imagecreatetruecolor($cropW, $cropH);
+            imagealphablending($cropped, false);
+            imagesavealpha($cropped, true);
+            $cTrans = imagecolorallocatealpha($cropped, 0, 0, 0, 127);
+            imagefilledrectangle($cropped, 0, 0, $cropW - 1, $cropH - 1, $cTrans);
+            imagecopy($cropped, $work, 0, 0, $cropX, $cropY, $cropW, $cropH);
+            imagedestroy($work);
+            $out = $cropped;
+        }
+
         ob_start();
-        $ok = imagepng($img);
+        $ok = imagepng($out);
         $png = ob_get_clean();
-        imagedestroy($img);
+        imagedestroy($out);
         if (!$ok || !is_string($png) || strlen($png) < 50) {
             throw new InvalidArgumentException('Failed to normalize signature image.');
         }

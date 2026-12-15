@@ -45,9 +45,12 @@ async function main(){
  const source=await Zip.loadAsync(fs.readFileSync(path.join(root,schema.template)));const generated=await Zip.loadAsync(buffer);const xml=await generated.file('word/document.xml').async('string');const doc=new DOMParser().parseFromString(xml,'text/xml');const m=matrix(doc);
  check('Correct cells, optional blanks, family, visas, wages and bank',()=>{assert.equal(text(m[1][2][1]),'Arjun Nair');assert.equal(text(m[3][4][4]),'');assert.equal(text(m[3][4][5]),'');assert.equal(text(m[1][22][1]),'Meera Nair');assert.equal(text(m[1][23][1]),'Anaya Nair');assert.equal(text(m[7][3][12]),'6M 0D');assert.equal(text(m[7][4][2]),'MV Coral Wave');assert.equal(text(m[10][6][2]),'123456789012');assert.equal(text(m[11][3][2]),'');assert.ok(xml.includes('USD 4800/month'));assert.ok(xml.includes('REF-001'));assert.ok(xml.includes('Schengen crew visa'));assert.equal(text(m[5][23][2]),'COC-SG-009');assert.ok(!xml.includes('{{'));});
  const original=new DOMParser().parseFromString(await source.file('word/document.xml').async('string'),'text/xml');
- check('Logo, headers, footers, styles, relationships and declaration preserved',()=>{const declarations=d=>Array.from(d.getElementsByTagName('w:p')).map(text).filter(t=>t.startsWith('I declare')||t.startsWith('I hereby')||t.startsWith('I understand'));assert.deepEqual(declarations(doc),declarations(original));assert.ok(xml.includes('FOR SEA &amp; SEAS SHIPPING PRIVATE LIMITED'));});
- for(const name of Object.keys(source.files).filter(n=>!source.files[n].dir&&n!=='word/document.xml'))assert.deepEqual(await generated.file(name).async('nodebuffer'),await source.file(name).async('nodebuffer'),name);
- passes++;console.log('PASS All non-document package parts are byte-identical');
+ check('Logo, headers, footers, styles, relationships and declaration preserved',()=>{const declarations=d=>Array.from(d.getElementsByTagName('w:p')).map(text).filter(t=>t.startsWith('I declare')||t.startsWith('I hereby')||t.startsWith('I understand'));assert.deepEqual(declarations(doc),declarations(original));assert.ok(xml.includes('FOR SEA &amp; SEAS SHIPPING PRIVATE LIMITED'));assert.ok(xml.includes('06-Oct-2026'));});
+ const footerGen=await generated.file('word/footer1.xml').async('string');
+ const footerSrc=await source.file('word/footer1.xml').async('string');
+ check('Footer fixes Page number spacing cleanly',()=>{assert.ok(footerGen.includes('>Page </w:t>'));assert.equal(footerGen,footerSrc.replace('>Page</w:t>','>Page </w:t>'));});
+ for(const name of Object.keys(source.files).filter(n=>!source.files[n].dir&&n!=='word/document.xml'&&n!=='word/footer1.xml'))assert.deepEqual(await generated.file(name).async('nodebuffer'),await source.file(name).async('nodebuffer'),name);
+ passes++;console.log('PASS All other non-document package parts are byte-identical');
  const retry=await submit(basic,key);check('Idempotent retry returns same application',()=>assert.equal(retry.body.refNumber,result.body.refNumber));
  const altered=await submit({...basic,pob:'Mumbai'},key);check('Changed retry payload rejected',()=>assert.equal(altered.status,409));
  const invalid=await submit({...basic,medical_signoff:'Yes',phone:'wrong',passport_doi:'2035-01-01',nri_ifsc_swift:'invalid-code',declaration_truth:''});check('Server rejects conditional, phone, dates and declaration errors',()=>{assert.equal(invalid.status,422);for(const k of['med_description','phone','passport_doe','nri_ifsc_swift','declaration_truth'])assert.ok(invalid.body.errors[k],k);});
@@ -104,9 +107,14 @@ async function main(){
  const mediaZip=await Zip.loadAsync(Buffer.from(await mediaDocResp.arrayBuffer()));
  const mediaXml=await mediaZip.file('word/document.xml').async('string');
  const mediaRelsXml=await mediaZip.file('word/_rels/document.xml.rels').async('string');
- check('DOCX embeds applicant photo and signature media',()=>{
+ const sigEntry=mediaZip.file('word/media/applicant_signature.png');
+ const sigOutBuf=sigEntry?await sigEntry.async('nodebuffer'):Buffer.alloc(0);
+ const sigMeta=sigOutBuf.length?JSON.parse(spawnSync('php',['-r',"$im=imagecreatefromstring(file_get_contents('php://stdin'));$rgba=imagecolorat($im,0,0);$alpha=($rgba>>24)&0x7F;echo json_encode(['w'=>imagesx($im),'h'=>imagesy($im),'alpha'=>$alpha]);"],{input:sigOutBuf,encoding:'utf8'}).stdout):{};
+ check('DOCX embeds cropped transparent applicant photo and signature media',()=>{
    assert.ok(mediaZip.file('word/media/applicant_photo.jpg'));
-   assert.ok(mediaZip.file('word/media/applicant_signature.png'));
+   assert.ok(sigEntry);
+   assert.ok(sigMeta.w<200&&sigMeta.h<60,JSON.stringify(sigMeta));
+   assert.equal(sigMeta.alpha,127,'Expected transparent background alpha=127, got '+sigMeta.alpha);
    assert.ok(mediaRelsXml.includes('Id="rIdPhoto"'));
    assert.ok(mediaRelsXml.includes('Id="rIdSignature"'));
    assert.equal((mediaXml.match(/rIdPhoto/g)||[]).length,2);
